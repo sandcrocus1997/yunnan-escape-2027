@@ -1,0 +1,91 @@
+{
+  "verifiedAt": "2026-11-27",
+  "notes": [
+    "2027-01-16 及之后的航班、车次、票价和余票当前不能视为已确认。所有数值是两人、单程、门到门的规划估算，状态均明确标记。",
+    "铁路票通常按12306公布的15天预售期查询，可能临时调整。航班应以航空公司官网或官方App的实际日期搜索结果为准。",
+    "分钟和费用区间包含机场/车站接驳、提前到达、取行李和换乘缓冲，不是单纯运行时间。",
+    "费用未包含住宿、餐饮、门票和行李额外购买。",
+    "returnOptions 为三座初步候选城市的返程结构化比较。A/C 在目标日期没有可复核结果时保持 null，B 使用当前门到门规划区间，不能替代实际购票。"
+  ],
+  "outbound": [
+    {
+      "mode": "air",
+      "title": "揭阳潮汕 SWA → 昆明长水 KMG",
+      "from": "SWA",
+      "to": "KMG",
+      "minutes": [310, 455],
+      "cost": [1000, 2400],
+      "status": "目标日期未在可复核公开结果中显示 / 参考班次",
+      "detail": "当前公开 OTA 页面只展示至 2026-12-11 的日期价格，未显示 2027-01-16 的可购买结果。这不能证明目标日期尚未售票，只能说明当前抓取页面无法复核。近期公开页面显示直飞参考班次，需在航空公司或 OTA 目标日期查询页面重新确认航班号、票价、行李额和是否直飞。",
+      "referenceSameWeekday": [
+        {"date": "2026-11-28", "weekday": "周六", "flightNo": "MU9700", "operator": "东方航空", "depart": "07:10", "arrive": "09:50", "durationMinutes": 160, "status": "参考班次", "sourceUrl": "https://m.ly.com/travel/flight/SWA-KMG"},
+        {"date": "2026-11-28", "weekday": "周六", "flightNo": "MU309 / FM9469", "operator": "东方航空 / 上海航空", "depart": "16:00", "arrive": "19:05", "durationMinutes": 185, "status": "参考班次", "sourceUrl": "https://m.ly.com/travel/flight/SWA-KMG"},
+        {"date": "2026-11-28", "weekday": "周六", "flightNo": "CZ1896 / DR6530", "operator": "南方航空 / 苏南瑞丽航空", "depart": "17:50", "arrive": "20:40", "durationMinutes": 170, "status": "参考班次", "sourceUrl": "https://m.ly.com/travel/flight/SWA-KMG"}
+      ],
+      "doorToDoorBreakdown": {"airportAccessAndCheckInMinutes": [90, 150], "airborneMinutes": [160, 185], "arrivalAndTransferMinutes": [60, 120]},
+      "sourceUrl": "https://m.ly.com/travel/flight/SWA-KMG",
+      "officialQueryUrl": "https://www.csair.com/cn/",
+      "checkedAt": "2026-11-27"
+    }
+  ],
+  "returnOptions": {
+    "dali": [
+      {"option": "A", "mode": "direct-air-if-available", "from": "大理机场/大理酒店", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "目标日期直飞可用性、时刻、票价和行李规则尚未取得可复核结果。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"},
+      {"option": "B", "mode": "high-speed-rail + air", "from": "大理酒店", "to": "大理/昆明接驳后经 KMG 飞 SWA", "minutes": [360, 540], "cost": [1600, 3200], "status": "参考估算", "overnightRequired": "可能", "detail": "大理至昆明南、昆明市内/机场接驳和 KMG→SWA 航段合并估算。若衔接过早或航班取消，可能需要昆明额外住宿。", "sourceUrls": ["https://www.12306.cn/", "https://www.csair.com/cn/"], "checkedAt": "2026-11-27"},
+      {"option": "C", "mode": "other-airport-connection", "from": "大理酒店", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "经其他城市中转未找到目标日期的可复核组合，只有在 A/B 明显不利时再比较。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "tengchong": [
+      {"option": "A", "mode": "direct-air-if-available", "from": "腾冲驼峰机场 TCG", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "目标日期直飞可用性和实际价格尚未取得可复核结果。", "sourceUrl": "https://www.ceair.com/", "checkedAt": "2026-11-27"},
+      {"option": "B", "mode": "air + air", "from": "腾冲酒店", "to": "TCG→KMG→SWA", "minutes": [300, 600], "cost": [1400, 3200], "status": "参考估算", "overnightRequired": "可能", "detail": "包含腾冲酒店到机场、TCG→KMG、昆明转场和 KMG→SWA 的衔接缓冲。若无合适同日组合，需安排昆明住宿。", "sourceUrls": ["https://www.ceair.com/", "https://www.csair.com/cn/"], "checkedAt": "2026-11-27"},
+      {"option": "C", "mode": "other-airport-connection", "from": "腾冲酒店", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "经其他城市中转未找到目标日期的可复核组合。", "sourceUrl": "https://www.ceair.com/", "checkedAt": "2026-11-27"}
+    ],
+    "xishuangbanna": [
+      {"option": "A", "mode": "direct-air-if-available", "from": "西双版纳嘎洒机场 JHG", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "目标日期直飞可用性、时刻、票价和行李规则尚未取得可复核结果。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"},
+      {"option": "B", "mode": "rail-or-air + air", "from": "景洪酒店", "to": "JHG/西双版纳站→KMG→SWA", "minutes": [300, 600], "cost": [1400, 3400], "status": "参考估算", "overnightRequired": "可能", "detail": "比较景洪机场或西双版纳站到昆明，再衔接 KMG→SWA。需给昆明转场和航班延误预留缓冲。", "sourceUrls": ["https://www.12306.cn/", "https://www.csair.com/cn/"], "checkedAt": "2026-11-27"},
+      {"option": "C", "mode": "other-airport-connection", "from": "景洪酒店", "to": "SWA", "minutes": null, "cost": null, "status": "待核实", "overnightRequired": "未知", "detail": "经其他城市中转未找到目标日期的可复核组合，只有在 A/B 明显不利时再比较。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ]
+  },
+  "cities": {
+    "dali": [
+      {"mode": "high-speed rail + taxi", "title": "昆明南 → 大理站", "from": "昆明市区/昆明南", "to": "大理古城或海东酒店", "minutes": [180, 260], "cost": [220, 420], "status": "参考估算", "detail": "铁路运行时间之外加入市内到昆明南、候车、到大理站后接驳。适合跨城日，抵达后只安排入住和湖边散步。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "self-drive", "title": "昆明 → 大理", "from": "昆明酒店", "to": "大理酒店", "roadKm": [330, 350], "minutes": [270, 360], "cost": [500, 900], "status": "参考估算", "detail": "独立路线资料给出约 340 公里、约 3 小时 20 分至 4.5 小时的公路范围。此处另加取车、城市出发和停车缓冲，不含异地还车费。两人旅行更推荐铁路，租车只在需要环洱海多点移动时考虑。", "sourceUrl": "https://www.autohome.com.cn/ask/23192431.html", "checkedAt": "2026-11-27"},
+      {"mode": "rail + air", "title": "大理 → 昆明 → 揭阳潮汕", "from": "大理酒店", "to": "SWA", "minutes": [360, 540], "cost": [1600, 3200], "status": "待核实", "detail": "当前作为返程保底方案。需在1月22、23、24日分别查询大理至昆明接驳与昆明至SWA航班，防止跨城延误造成误机。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "tengchong": [
+      {"mode": "air + taxi", "title": "昆明 → 腾冲驼峰机场 TCG", "from": "昆明酒店", "to": "和顺或热海酒店", "minutes": [180, 300], "cost": [700, 1800], "status": "参考估算", "detail": "含机场提前到达、取行李和到酒店接驳。具体航班密度和行李政策在目标日期开售后核实。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"},
+      {"mode": "road transfer", "title": "昆明 → 腾冲", "from": "昆明酒店", "to": "腾冲酒店", "roadKm": [620, 650], "minutes": [480, 600], "cost": [700, 1300], "status": "参考估算", "detail": "独立路线资料给出约 620–645 公里、正常驾驶约 7–9.5 小时，保山至腾冲段弯坡较多。长距离公路日会显著降低游玩强度，仅作为航班价格过高或取消时的备用。", "sourceUrl": "https://m-cha.zuzuche.com/lu/kunming/2584.html", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "腾冲 → 揭阳潮汕", "from": "腾冲酒店", "to": "SWA", "minutes": [300, 600], "cost": [1400, 3200], "status": "待核实", "detail": "是否存在合适直飞、经昆明衔接以及是否需要额外住宿均待核实。若只能经昆明，建议保留交通缓冲并避免安排最后一晚远离机场。", "sourceUrl": "https://www.ceair.com/", "checkedAt": "2026-11-27"}
+    ],
+    "lijiang": [
+      {"mode": "high-speed rail + taxi", "title": "昆明南 → 丽江站", "from": "昆明市区/昆明南", "to": "丽江古城或束河酒店", "minutes": [240, 330], "cost": [300, 520], "status": "参考估算", "detail": "包含进站、到站接驳和古城外围换乘。适合安排一整天低强度跨城交通。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "air + taxi", "title": "昆明 → 丽江三义 LJG", "from": "昆明酒店", "to": "丽江酒店", "minutes": [180, 270], "cost": [700, 1600], "status": "参考估算", "detail": "飞行时间短但机场提前到达和古城接驳占比高，只有在铁路时刻或价格明显不利时才有优势。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "丽江 → 揭阳潮汕", "from": "丽江酒店", "to": "SWA", "minutes": [300, 600], "cost": [1400, 3400], "status": "待核实", "detail": "直飞可用性和经昆明转机衔接待目标日期查询。若选择雪山日，返程前应保留天气缓冲。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "shangrila": [
+      {"mode": "rail + taxi", "title": "昆明 → 香格里拉", "from": "昆明市区/昆明站或昆明南", "to": "香格里拉酒店", "minutes": [420, 600], "cost": [450, 850], "status": "参考估算", "detail": "可经丽江衔接铁路或公路。高原与冬季天气需要额外缓冲，不建议把跨城日与核心景区安排在同一天。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "road transfer", "title": "丽江 → 香格里拉", "from": "丽江酒店", "to": "香格里拉酒店", "minutes": [180, 300], "cost": [500, 1000], "status": "参考估算", "detail": "适合与丽江组合，但冬季道路和身体适应风险必须单列。", "sourceUrl": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "香格里拉 → 揭阳潮汕", "from": "香格里拉酒店", "to": "SWA", "minutes": [360, 720], "cost": [1800, 4000], "status": "待核实", "detail": "通常需要一次或多次衔接，受天气和高原机场运行影响较大，不符合本项目的舒适度优先。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "xishuangbanna": [
+      {"mode": "high-speed rail + taxi", "title": "昆明南 → 西双版纳站", "from": "昆明市区/昆明南", "to": "景洪酒店", "minutes": [240, 330], "cost": [300, 550], "status": "参考估算", "detail": "含昆明南接驳、候车和版纳站到景洪酒店的接驳。铁路较舒适但需要核对当日班次。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "air + taxi", "title": "昆明 → 西双版纳嘎洒 JHG", "from": "昆明酒店", "to": "景洪酒店", "minutes": [180, 270], "cost": [700, 1800], "status": "参考估算", "detail": "飞行时间短，但机场提前到达和取行李会压缩优势。优先比较与铁路的总价和抵达时段。", "sourceUrl": "https://www.ceair.com/", "checkedAt": "2026-11-27"},
+      {"mode": "self-drive", "title": "昆明 → 景洪", "from": "昆明酒店", "to": "景洪酒店", "roadKm": [520, 550], "minutes": [360, 450], "cost": [800, 1500], "status": "参考估算", "detail": "独立路线资料给出约 530 公里、约 6–7 小时纯驾驶范围。加上休息、取车和停车后不建议作为两人默认跨城方案，适合多人包车或沿途安排茶山停留。", "sourceUrl": "https://www.inxiang.cn/Article-List/A07552.html", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "西双版纳 → 揭阳潮汕", "from": "景洪酒店", "to": "SWA", "minutes": [300, 600], "cost": [1400, 3400], "status": "待核实", "detail": "先查询是否存在合适直飞，再比较经昆明返程。跨城交通与航班应留足衔接，避免把最后半天排成景区日。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "puer": [
+      {"mode": "high-speed rail + taxi", "title": "昆明南 → 普洱站", "from": "昆明市区/昆明南", "to": "普洱酒店", "minutes": [210, 300], "cost": [260, 500], "status": "参考估算", "detail": "到站后茶山和森林体验通常还需当地包车，建议将接驳单列预算。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "road transfer", "title": "昆明 → 普洱", "from": "昆明酒店", "to": "普洱酒店", "roadKm": [420, 430], "minutes": [360, 450], "cost": [650, 1200], "status": "参考估算", "detail": "独立路线资料给出约 423 公里、约 6 小时 8 分纯驾驶范围。适合多人包车或需要沿途停留的版本，两人单独租车的性价比需与铁路比较。", "sourceUrl": "https://m-cha.zuzuche.com/lu/kunming/2605.html", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "普洱 → 揭阳潮汕", "from": "普洱酒店", "to": "SWA", "minutes": [300, 660], "cost": [1600, 3600], "status": "待核实", "detail": "返程航班和衔接时间待目标日期查询。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ],
+    "mangshi": [
+      {"mode": "air + taxi", "title": "昆明 → 芒市德宏机场 LUM", "from": "昆明酒店", "to": "芒市酒店", "minutes": [210, 330], "cost": [800, 1800], "status": "参考估算", "detail": "航班可用性与价格是主要变量，机场到市区接驳时间较短。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"},
+      {"mode": "road transfer", "title": "昆明 → 芒市", "from": "昆明酒店", "to": "芒市酒店", "roadKm": [720, 750], "minutes": [600, 720], "cost": [1000, 1800], "status": "参考估算", "detail": "独立路线资料给出约 730 公里、约 9–10 小时纯驾驶范围。两人不建议把长途自驾作为默认方案，冬季驾驶疲劳和异地还车费用需要另计。", "sourceUrl": "https://www.autohome.com.cn/ask/23183015.html", "checkedAt": "2026-11-27"},
+      {"mode": "air / via Kunming", "title": "芒市 → 揭阳潮汕", "from": "芒市酒店", "to": "SWA", "minutes": [300, 660], "cost": [1500, 3400], "status": "待核实", "detail": "是否有合适直飞和经昆明衔接待目标日期查询。", "sourceUrl": "https://www.ceair.com/", "checkedAt": "2026-11-27"}
+    ],
+    "jianshui": [
+      {"mode": "high-speed rail + taxi", "title": "昆明南 → 建水站", "from": "昆明市区/昆明南", "to": "建水古城酒店", "minutes": [180, 270], "cost": [180, 360], "status": "参考估算", "detail": "到站后需接驳至古城，适合把文化散步安排在抵达下午。", "sourceUrl": "https://www.12306.cn/", "checkedAt": "2026-11-27"},
+      {"mode": "self-drive", "title": "昆明 → 建水", "from": "昆明酒店", "to": "建水酒店", "roadKm": [190, 210], "minutes": [210, 300], "cost": [450, 800], "status": "参考估算", "detail": "独立路线资料给出约 192 公里、约 2.7 小时纯驾驶范围。适合顺路安排石屏或乡村餐饮，但对两人短假日不一定比铁路更舒适。", "sourceUrl": "https://www.autohome.com.cn/ask/23238952.html", "checkedAt": "2026-11-27"},
+      {"mode": "rail + air", "title": "建水 → 昆明 → 揭阳潮汕", "from": "建水古城酒店", "to": "SWA", "minutes": [360, 600], "cost": [1400, 3000], "status": "待核实", "detail": "需要把建水到昆明南的铁路衔接和昆明机场提前到达时间一起核对。", "sourceUrl": "https://www.csair.com/cn/", "checkedAt": "2026-11-27"}
+    ]
+  }
+}

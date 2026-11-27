@@ -1,0 +1,25 @@
+{
+  "name": "yunnan-escape-2027",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yunnan Escape 2027 static travel planner",
+  "type": "module",
+  "scripts": {
+    "dev": "node tooling/serve.mjs",
+    "serve": "node tooling/serve.mjs",
+    "validate": "node tooling/validate.mjs",
+    "build": "node tooling/build.mjs",
+    "test:e2e": "node tests/e2e/smoke.mjs",
+    "artifacts": "node tooling/generate-artifacts.mjs",
+    "test": "npm run validate && npm run artifacts && npm run build && npm run test:e2e",
+    "ci": "npm run validate && npm run artifacts && npm run build && npm run test:e2e"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "playwright": "1.65.1",
+    "qrcode": "1.5.4"
+  }
+}

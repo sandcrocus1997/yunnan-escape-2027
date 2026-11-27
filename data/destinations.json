@@ -1,0 +1,240 @@
+{
+  "dimensions": [
+    {"id": "transport", "label": "交通便利性与门到门耗时", "weight": 22},
+    {"id": "relaxation", "label": "休闲度假舒适度", "weight": 18},
+    {"id": "winter_nature", "label": "冬季自然风景与季节适宜性", "weight": 15},
+    {"id": "hot_springs", "label": "温泉及特色度假体验", "weight": 12},
+    {"id": "food", "label": "美食丰富度", "weight": 12},
+    {"id": "climate_altitude", "label": "气候、海拔及身体负担", "weight": 10},
+    {"id": "hotels", "label": "精品酒店与景观住宿资源", "weight": 6},
+    {"id": "value", "label": "综合性价比", "weight": 5}
+  ],
+  "scoringRule": {
+    "scale": "0-10",
+    "formula": "sum(score * activeWeight) / sum(activeWeight) * 10",
+    "notes": [
+      "交通分按昆明出发的门到门时间、可替代交通和返程复杂度估计。",
+      "气候与身体负担分同时考虑冬季体感、昼夜温差、海拔和高强度活动风险。",
+      "评分是规划辅助判断，不是客观测量，也不代表2027年1月的天气预报。",
+      "所有默认评分均需在交通、价格和开放状态临近出发时复核。"
+    ]
+  },
+  "destinations": [
+    {
+      "id": "dali",
+      "name": "大理",
+      "summary": "洱海、古城与苍山形成低强度慢游组合，适合作为昆明之后的主度假城市。",
+      "pros": ["昆明至大理有成熟铁路替代方案", "湖边散步、古城闲逛和景观酒店容易组成松弛节奏", "冬半年通常为干季，适合安排户外景观"],
+      "cons": ["海风和日照会放大昼夜温差", "洱海环线若安排过满会增加交通疲劳", "热门湖景房的价格和景观差异较大"],
+      "elimination": "暂不淘汰。默认综合排名第一，需复核湖景酒店冬季保暖、房型景观和返程衔接。",
+      "scores": {"transport": 8, "relaxation": 8, "winter_nature": 8, "hot_springs": 7, "food": 9, "climate_altitude": 7, "hotels": 8, "value": 7},
+      "overallScoreDefault": 78.5,
+      "preliminaryRank": 1,
+      "evidence": {
+        "transport": "铁路和公路替代路径成熟，门到门估算仍需按实际班次核对。",
+        "relaxation": "洱海、古城和喜洲可按半日拆分，容易保留自由时间。",
+        "winter_nature": "大理官方气候背景说明冬半年为干季，适合湖山景观。",
+        "hot_springs": "周边有温泉与酒店型疗愈产品，但具体私汤需逐店核实。",
+        "food": "白族菜、乳扇、饵丝和烧烤等品类完整，餐饮密度较高。",
+        "climate_altitude": "高原昼夜温差和风力是主要负担，适合控制早起和长途环湖。",
+        "hotels": "古城、海东、双廊和喜洲有不同层级住宿，景观需按房型验证。",
+        "value": "淡季可获得较好的房价选择，但湖景房溢价波动明显。"
+      },
+      "confidence": "medium",
+      "sources": [
+        {"label": "大理气候背景（中国天气网）", "url": "https://www.weather.com.cn/cityintro/101290201.shtml?lang=en", "checkedAt": "2026-11-27"},
+        {"label": "大理市A级景区基本信息（大理市政府）", "url": "https://www.yndali.gov.cn/dlsrmzf/c106716/pc/content/1983786742782726144/content_1983786742782726144.html", "checkedAt": "2026-11-27"},
+        {"label": "云南旅游服务（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "tengchong",
+      "name": "腾冲",
+      "summary": "火山、热海、温泉与和顺古镇组成偏疗愈型的双城方案，适合把预算集中在泡汤和酒店。",
+      "pros": ["温泉和热海体验辨识度高", "和顺古镇适合慢走和留白", "冬季避寒与度假酒店组合有吸引力"],
+      "cons": ["昆明至腾冲门到门时间和价格波动高于大理", "返程直飞揭阳需要临近出发核实", "热海等项目存在景区预约和临时开放风险"],
+      "elimination": "暂不淘汰。默认综合排名第二，主要不确定性是跨城交通和返程可用性。",
+      "scores": {"transport": 5, "relaxation": 8, "winter_nature": 7, "hot_springs": 10, "food": 8, "climate_altitude": 8, "hotels": 8, "value": 7},
+      "overallScoreDefault": 73.8,
+      "preliminaryRank": 2,
+      "evidence": {
+        "transport": "昆明至腾冲通常需要省内航班或较长公路段，门到门疲劳应计入方案。",
+        "relaxation": "和顺古镇、热海和酒店泡汤可以按低密度日程安排。",
+        "winter_nature": "火山地貌、热海蒸汽和古镇冬季氛围适合慢游，但具体开放需复核。",
+        "hot_springs": "热海是该候选的核心竞争力，私汤和温泉是否独立、是否另收费必须逐店验证。",
+        "food": "滇西地方菜、饵丝和烧烤选择较多，餐饮研究需要落到具体营业店。",
+        "climate_altitude": "腾冲市政府资料记录城区1月平均气温约7.5℃、极端最低约-4.2℃，平均风速约1.6m/s。相对北部高原城市身体负担较低，但早晚温差和冬季客房供暖需核实。",
+        "hotels": "和顺及热海周边有精品住宿，偏远酒店需要确认接驳和周边用餐。",
+        "value": "温泉度假花费集中，普通住宿和高端温泉房之间需要做套餐拆分。"
+      },
+      "confidence": "medium",
+      "sources": [
+        {"label": "云南旅游服务与景区信息（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"},
+        {"label": "云南A级景区名录（云南省文化和旅游厅）", "url": "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf", "checkedAt": "2026-11-27"},
+        {"label": "腾冲市生物多样性保护规划（腾冲市政府）", "url": "https://www.tengchong.gov.cn/virtual_attach_file.vsb?afc=8Ml-iZMm7bnRGYMDmA2Mm9iUmT7ol-sYM4CPM4vbLmr2Ll-0gihFp2hmCIa0MYysoSyZMkysnlWkM8LsM8rRMmW7MzAknRCZMNUYMN-iL7MFM4n2LRGbL8MFLll4MzW7gjfNQmOeE-I7bCqYbp1kbg%2FEbKknbXSBbp%2FvbC%2F_bCIObqENbCI4bg%2FobCDabC3nE-I3bCqYbp1kbbSFbZtXbqSqb%2Fksbwkjbg36bw%2FNEH_7bC1SeeY-LmGYL_HGTR-aLm5TJpz00-jjtwzX9WKjjElJv2nto4x8CihsQI-agDTJQty0ozGDokyYM4N8ozU4gtA8pUZcc", "checkedAt": "2026-11-27"},
+        {"label": "云南天气预报入口（中国天气网）", "url": "https://www.weather.com.cn/textFC/yunnan.shtml", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "lijiang",
+      "name": "丽江",
+      "summary": "古城、玉龙雪山远眺和高品质酒店资源突出，适合自然景观优先的情侣方案。",
+      "pros": ["冬季晴天和雪山景观具有吸引力", "酒店与餐饮选择丰富", "昆明至丽江有铁路和航班两类方案"],
+      "cons": ["高海拔和寒冷会增加身体负担", "雪山核心体验天气依赖明显", "古城商业化和景区排队需要避开高峰"],
+      "elimination": "暂不淘汰，但当前默认分位列第四。若两人更重视雪山和酒店，可通过权重调整进入前三。",
+      "scores": {"transport": 7, "relaxation": 7, "winter_nature": 9, "hot_springs": 6, "food": 8, "climate_altitude": 5, "hotels": 9, "value": 6},
+      "overallScoreDefault": 71.7,
+      "preliminaryRank": 4,
+      "evidence": {
+        "transport": "昆明至丽江铁路与航班选择较多，机场/车站到酒店仍要计入接驳。",
+        "relaxation": "古城和酒店休闲容易安排，但雪山日若排队或早起会降低舒适度。",
+        "winter_nature": "玉龙雪山和高原冬季光照是强项，景观可见性取决于天气。",
+        "hot_springs": "可选温泉酒店和周边体验，但温泉质量、私汤和收费需单店核实。",
+        "food": "纳西菜、腊排骨、菌菇和小吃选择多，需区分游客店和本地店。",
+        "climate_altitude": "中国天气网提示丽江早晚温差大。文化和旅游部资料记载玉龙雪山主峰5596米，景区最低海拔和高反风险需单独提示，对轻松度假有扣分。",
+        "hotels": "景观酒店和设计酒店丰富，房型景观、供暖和隔音必须看近期评价。",
+        "value": "淡季可能有性价比，但雪山相关交通和门票会拉高总预算。"
+      },
+      "confidence": "medium",
+      "sources": [
+        {"label": "丽江气候背景（中国天气网）", "url": "https://www.weather.com.cn/cityintro/101291401.shtml", "checkedAt": "2026-11-27"},
+        {"label": "玉龙雪山景区资料（生态中国）", "url": "https://eco.gov.cn/news_info/40499.html", "checkedAt": "2026-11-27"},
+        {"label": "玉龙雪山景区数据（文化和旅游部）", "url": "https://sjfw.mct.gov.cn/site/dataservice/culdetails?curId=10&id=35075", "checkedAt": "2026-11-27"},
+        {"label": "玉龙雪山高原风险提示（云南长安网）", "url": "https://www.yncaw.gov.cn/html/2024/jjcz_1012/127100.html", "checkedAt": "2026-11-27"},
+        {"label": "云南A级景区名录（云南省文化和旅游厅）", "url": "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "shangrila",
+      "name": "香格里拉",
+      "summary": "雪原、藏地文化和高原自然景观鲜明，适合景观优先而不是低负担温泉度假。",
+      "pros": ["冬季雪景辨识度最高", "自然和民族文化体验独特", "可与丽江铁路或公路串联"],
+      "cons": ["海拔和寒冷明显增加身体负担", "天气对景区可达和景观影响大", "不符合本次尽量避免高海拔和高强度活动的偏好"],
+      "elimination": "默认淘汰出前三。主要原因是高海拔、低温和交通疲劳与本次轻松情侣度假目标冲突。",
+      "scores": {"transport": 4, "relaxation": 5, "winter_nature": 10, "hot_springs": 4, "food": 7, "climate_altitude": 2, "hotels": 7, "value": 4},
+      "overallScoreDefault": 54.2,
+      "preliminaryRank": 8,
+      "evidence": {
+        "transport": "需经丽江或昆明衔接，冬季公路与高原天气应预留缓冲。",
+        "relaxation": "景观很强，但早起、保暖和高原适应会占用休息资源。",
+        "winter_nature": "冬季雪景是核心优势，景观天气依赖也最高。",
+        "hot_springs": "温泉不是该目的地的主导体验。",
+        "food": "藏地和滇西北饮食有特色，但选择密度不如大理、丽江和版纳。",
+        "climate_altitude": "香格里拉市政府资料显示当地有多座4000米以上雪山，文化和旅游部当前服务页面的普达措冬季参考低温为-11℃。高海拔和低温风险需单独提示。",
+        "hotels": "高原精品酒店存在，但需重点核实供暖、氧气和夜间就医可达性。",
+        "value": "交通和保暖配置会提高成本，性价比取决于是否把雪景作为首要目标。"
+      },
+      "confidence": "medium",
+      "sources": [
+        {"label": "云南旅游服务与普达措信息（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"},
+        {"label": "香格里拉市生态环境概况（香格里拉市政府）", "url": "https://xianggelila.gov.cn/mlxgll/STHJ.html", "checkedAt": "2026-11-27"},
+        {"label": "云南A级景区名录（云南省文化和旅游厅）", "url": "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "xishuangbanna",
+      "name": "西双版纳",
+      "summary": "热带植物、傣族饮食和避寒酒店构成反差感强的冬季度假方案。",
+      "pros": ["冬季体感最舒适，适合避寒", "热带自然与傣族文化能形成完整主题", "景洪住宿和餐饮选择丰富"],
+      "cons": ["昆明至景洪距离较远，铁路或航班均需完整比较", "部分热门项目商业化明显", "热带景观与雪山湖泊路线风格差异较大"],
+      "elimination": "暂不淘汰。默认综合排名第三，需验证返程机票和热带酒店冬季价格。",
+      "scores": {"transport": 5, "relaxation": 9, "winter_nature": 8, "hot_springs": 5, "food": 8, "climate_altitude": 10, "hotels": 8, "value": 6},
+      "overallScoreDefault": 72.6,
+      "preliminaryRank": 3,
+      "evidence": {
+        "transport": "昆明至景洪可比较高铁和省内航班，门到门时间需结合机场/车站位置。",
+        "relaxation": "温暖天气、热带植物园和度假酒店适合安排自然醒与半日活动。",
+        "winter_nature": "1–2月为相对干季，热带植物和森林体验具有季节优势。",
+        "hot_springs": "温泉不是主场景，可将预算转向酒店 SPA、茶山和自然体验。",
+        "food": "傣味、烧烤、热带水果和茶饮形成强饮食特色，需按季节核实具体食材。",
+        "climate_altitude": "官方气候资料显示冬季平均气温较高，海拔负担低，符合避寒偏好。",
+        "hotels": "景洪及澜沧江周边有度假酒店，但需核实房间隔音、蚊虫和距离市区的取舍。",
+        "value": "淡季体感好，但高品质度假酒店和热门植物园活动可能有溢价。"
+      },
+      "confidence": "medium",
+      "sources": [
+        {"label": "西双版纳冬季气候资料（中国天气网）", "url": "https://e.weather.com.cn/news/2025/01/4039263.shtml", "checkedAt": "2026-11-27"},
+        {"label": "西双版纳热带植物园与云南景区信息（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"},
+        {"label": "云南A级景区名录（云南省文化和旅游厅）", "url": "https://dct.yn.gov.cn/ggfw/wldt/202510/P020251023702702006221.pdf", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "puer",
+      "name": "普洱",
+      "summary": "茶山、森林和较低密度的城市节奏适合安静度假，适合作为西双版纳之外的温暖备选。",
+      "pros": ["茶文化和森林体验独特", "冬季身体负担相对低", "餐饮和住宿成本通常比头部目的地温和"],
+      "cons": ["标志性景观传播力不如大理、丽江和版纳", "精品酒店和夜间餐饮密度较低", "返程和跨城交通需要更多衔接"],
+      "elimination": "默认不进入前三，主要因景观与情侣记忆点的确定性略弱，若偏好茶山和安静可上升。",
+      "scores": {"transport": 5, "relaxation": 8, "winter_nature": 7, "hot_springs": 6, "food": 8, "climate_altitude": 9, "hotels": 7, "value": 8},
+      "overallScoreDefault": 69.9,
+      "preliminaryRank": 5,
+      "evidence": {
+        "transport": "昆明至普洱可比较动车和公路，部分茶山体验还需要当地接驳。",
+        "relaxation": "茶园、森林和酒店休闲可降低行程密度。",
+        "winter_nature": "冬季温暖和森林景观稳定，雪山湖泊型景观较少。",
+        "hot_springs": "可研究温泉或酒店 SPA，但不是城市的绝对优势。",
+        "food": "普洱茶饮、云南地方菜和烧烤构成可研究的饮食线。",
+        "climate_altitude": "相对北部高原城市更温和，仍需关注昼夜温差和日晒。",
+        "hotels": "城市住宿够用，特色茶园住宿需要逐家核验位置与冬季保暖。",
+        "value": "整体成本可控，适合将预算投入体验和包车。"
+      },
+      "confidence": "low-medium",
+      "sources": [
+        {"label": "云南天气与气候入口（中国天气网）", "url": "https://www.weather.com.cn/textFC/yunnan.shtml", "checkedAt": "2026-11-27"},
+        {"label": "云南旅游服务（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "mangshi",
+      "name": "芒市",
+      "summary": "德宏热带边地、美食和温暖气候适合做轻松小众方案，但交通和素材核验成本较高。",
+      "pros": ["冬季温暖，身体负担低", "傣族与德昂族饮食、热带风景有差异化", "城市节奏比热门目的地慢"],
+      "cons": ["昆明到芒市通常更依赖航班", "跨城返程方案需要临近核验", "酒店和景点的公开资料密度不如热门城市"],
+      "elimination": "默认不进入前三，主要因交通可替代性、公开资料和景观组合完整度不足。",
+      "scores": {"transport": 4, "relaxation": 8, "winter_nature": 7, "hot_springs": 7, "food": 8, "climate_altitude": 9, "hotels": 7, "value": 8},
+      "overallScoreDefault": 68.9,
+      "preliminaryRank": 7,
+      "evidence": {
+        "transport": "昆明至芒市更依赖省内航班，航班密度和票价波动直接影响计划。",
+        "relaxation": "热带城市慢游和美食线可以做低强度安排。",
+        "winter_nature": "热带景观在冬季有优势，但代表性自然景点需逐项核实。",
+        "hot_springs": "德宏周边可研究温泉和酒店 SPA，不能先假定私汤设施。",
+        "food": "傣味、烧烤和边地小吃有特色，餐厅地址和营业状态需现场前复核。",
+        "climate_altitude": "低海拔和温暖气候符合身体负担偏好。",
+        "hotels": "有精品住宿潜力，但公开评价和冬季设施证据较少。",
+        "value": "住宿与餐饮可能有性价比，航班成本会改变总预算。"
+      },
+      "confidence": "low-medium",
+      "sources": [
+        {"label": "云南天气预报与城市信息（中国天气网）", "url": "https://www.weather.com.cn/textFC/yunnan.shtml", "checkedAt": "2026-11-27"},
+        {"label": "云南旅游服务（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"}
+      ]
+    },
+    {
+      "id": "jianshui",
+      "name": "建水",
+      "summary": "古城、古建、豆腐和乡土饮食形成文化慢游路线，适合短距离、低压力的备用方案。",
+      "pros": ["古城与饮食体验密度高", "昆明方向交通相对容易安排", "冬季文化慢游不依赖雪山可见性"],
+      "cons": ["高端度假酒店和私汤选择少于腾冲、大理", "自然景观的震撼度不如雪山或热带森林", "更适合文化休闲，情侣度假感需通过住宿设计补足"],
+      "elimination": "默认不进入前三，主要因特色酒店与度假型体验不足。",
+      "scores": {"transport": 6, "relaxation": 7, "winter_nature": 7, "hot_springs": 5, "food": 9, "climate_altitude": 8, "hotels": 7, "value": 8},
+      "overallScoreDefault": 69.3,
+      "preliminaryRank": 6,
+      "evidence": {
+        "transport": "昆明至建水可采用动车或公路，门到门时间通常比滇西和滇南长线更可控。",
+        "relaxation": "古城、朱家花园和乡土餐饮可拆成半日活动。",
+        "winter_nature": "冬季文化景观稳定，但湖泊、雪山和热带景观较弱。",
+        "hot_springs": "温泉与私汤不是核心卖点，不能用其他城市的温泉优势替代。",
+        "food": "建水豆腐、烧烤和地方小吃是明显优势，需用官方或近期店铺信息核验。",
+        "climate_altitude": "相对高海拔目的地身体负担较低，冬季仍需准备昼夜温差。",
+        "hotels": "古城精品客栈有选择，但隔音、供暖和停车需逐家看近期评价。",
+        "value": "交通和餐饮成本可控，适合做预算友好版本。"
+      },
+      "confidence": "low-medium",
+      "sources": [
+        {"label": "云南旅游服务（文化和旅游部）", "url": "https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1", "checkedAt": "2026-11-27"},
+        {"label": "云南天气预报入口（中国天气网）", "url": "https://www.weather.com.cn/textFC/yunnan.shtml", "checkedAt": "2026-11-27"}
+      ]
+    }
+  ]
+}

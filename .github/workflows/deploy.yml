@@ -1,0 +1,65 @@
+name: Build and deploy Yunnan Escape
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7.0.1
+      - name: Set up Node.js
+        uses: actions/setup-node@v7.1.0
+        with:
+          node-version: 24
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Install Chromium for browser checks
+        run: npx playwright install --with-deps chromium
+      - name: Validate source and data
+        run: npm run validate
+      - name: Build static site
+        run: npm run build
+      - name: Generate share cards, cover and printable PDF
+        run: npm run artifacts
+      - name: Rebuild static site with generated artifacts
+        run: npm run build
+      - name: Run browser smoke checks
+        run: npm run test:e2e
+      - name: Upload browser screenshots
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: yunnan-escape-playwright
+          path: output/playwright
+          if-no-files-found: error
+      - name: Configure Pages
+        uses: actions/configure-pages@v6.0.0
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v5.0.0
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5.0.1
