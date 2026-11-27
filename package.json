@@ -1,18 +1,18 @@
 {
   "name": "yunnan-escape-2027",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
-  "description": "Yunnan Escape 2027 static travel planner",
+  "description": "Yunnan Escape 2027 travel album",
   "type": "module",
   "scripts": {
-    "dev": "node tooling/serve.mjs",
-    "serve": "node tooling/serve.mjs",
+    "dev": "npm run build && node tooling/serve.mjs --root dist",
+    "serve": "node tooling/serve.mjs --root dist",
     "validate": "node tooling/validate.mjs",
     "build": "node tooling/build.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
     "artifacts": "node tooling/generate-artifacts.mjs",
-    "test": "npm run validate && node --test tests/core.test.mjs tests/data.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs",
-    "ci": "npm run validate && node --test tests/core.test.mjs tests/data.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs"
+    "test": "npm run validate && node --test tests/*.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs",
+    "ci": "npm run validate && node --test tests/*.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs"
   },
   "engines": {
     "node": ">=20"

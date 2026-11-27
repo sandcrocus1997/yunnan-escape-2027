@@ -1,0 +1,24 @@
+[
+  {
+    "id": "hotel-dali-linden-centre", "cityId": "dali", "name": "喜林苑·杨品相宅", "category": "院落酒店",
+    "area": "喜洲古镇", "summary": "住进白族老院，早上可以慢慢逛喜洲早市。", "price": [1080,1080],
+    "address": "云南省大理市喜洲镇城北村五号", "sourceUrl": "https://zh.linden-centre.com/index.php?a=show&c=index&catid=78&id=14&m=content",
+    "albumPhoto": "album-day-dali-xizhou", "caption": "喜林苑入口实景"
+  },
+  {
+    "id": "hotel-tengchong-huadamen", "cityId": "tengchong", "name": "和顺花大门古民居", "category": "古镇民居",
+    "area": "和顺古镇", "summary": "在和顺老院小住，傍晚回院子坐一会儿。",
+    "address": "云南省腾冲市和顺镇十字路村十五社23号", "sourceUrl": "https://cn.tripadvisor.com/Hotel_Review-g1203543-d1742616-Reviews-Huadamen_Hostel-Tengchong_County_Yunnan.html",
+    "albumPhoto": {
+      "id": "album-huadamen-exterior", "src": "assets/images/album-places/huadamen.jpg", "jpeg": "assets/images/album-places/huadamen.jpg",
+      "title": "花大门古民居", "alt": "2003年拍摄的和顺花大门古民居外观", "author": "oldhouse.yin", "license": "CC BY-SA 3.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/", "sourceUrl": "https://commons.wikimedia.org/wiki/File:Huadamen_Hostel_(Heshun,_Tengchong_County,_Yunnan).jpg", "season": "2003-01", "width": 1500, "height": 1000
+    }, "caption": "老宅外观 · 2003 年"
+  },
+  {
+    "id": "food-dali-yangji-rushan", "cityId": "dali", "name": "杨记乳扇·雕梅", "category": "小吃甜品", "area": "大理古城",
+    "summary": "走累了就分一串烤乳扇，尝尝微酸奶香。", "dish": "烤乳扇",
+    "address": "云南省大理市大理古城复兴路", "sourceUrl": "https://gs.ctrip.com/html5/you/foods/fooddetail/1445616/121105308.html",
+    "albumPhoto": "food-rushan", "caption": "菜式参考"
+  }
+]

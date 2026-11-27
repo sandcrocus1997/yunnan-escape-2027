@@ -2,55 +2,55 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build as esbuild } from 'esbuild';
+import { createAlbum } from './album-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
-const sourceDirectories = ['assets', 'data', 'scripts', 'styles'];
-const rootFiles = ['404.html', 'favicon.ico', 'favicon.svg', 'index.html', 'noindex.html', 'robots.txt'];
+const sourceDirectories = ['styles'];
+const rootFiles = [
+  '404.html',
+  'favicon.ico',
+  'favicon.svg',
+  'index.html',
+  'noindex.html',
+  'robots.txt',
+];
 
 function copyRecursive(source, target) {
   const stat = fs.statSync(source);
   if (stat.isDirectory()) {
     fs.mkdirSync(target, { recursive: true });
-    for (const entry of fs.readdirSync(source)) copyRecursive(path.join(source, entry), path.join(target, entry));
+    for (const entry of fs.readdirSync(source))
+      copyRecursive(path.join(source, entry), path.join(target, entry));
     return;
   }
   fs.mkdirSync(path.dirname(target), { recursive: true });
   fs.copyFileSync(source, target);
 }
 
-function collectFiles(directory) {
-  if (!fs.existsSync(directory)) return [];
-  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
-    const filePath = path.join(directory, entry.name);
-    return entry.isDirectory() ? collectFiles(filePath) : [filePath];
-  });
-}
-
-function dataMap() {
-  const dataDirectory = path.join(root, 'data');
+function imageMap(publicFiles) {
   const result = {};
-  for (const filePath of collectFiles(dataDirectory).filter((file) => file.endsWith('.json'))) {
-    const relative = path.relative(dataDirectory, filePath).split(path.sep).join('/');
-    const value = JSON.parse(fs.readFileSync(filePath, 'utf8'));
-    result[relative] = value;
-    result[path.basename(relative)] = value;
-  }
-  return result;
-}
-
-function imageMap() {
-  const result = {};
-  const imageDirectory = path.join(root, 'assets', 'images');
   const allowed = new Set(['.gif', '.jpeg', '.jpg', '.png', '.svg', '.webp']);
-  for (const filePath of collectFiles(imageDirectory)) {
+  for (const relativePath of publicFiles.filter((name) =>
+    name.startsWith('assets/images/'),
+  )) {
+    const filePath = path.join(root, relativePath);
     const extension = path.extname(filePath).toLowerCase();
     if (!allowed.has(extension)) continue;
     const size = fs.statSync(filePath).size;
     if (size > 768 * 1024) continue;
-    const mime = extension === '.svg' ? 'image/svg+xml' : extension === '.jpg' || extension === '.jpeg' ? 'image/jpeg' : 'image/' + extension.slice(1);
+    const mime =
+      extension === '.svg'
+        ? 'image/svg+xml'
+        : extension === '.jpg' || extension === '.jpeg'
+          ? 'image/jpeg'
+          : 'image/' + extension.slice(1);
     const relative = path.relative(root, filePath).split(path.sep).join('/');
-    result[relative] = 'data:' + mime + ';base64,' + fs.readFileSync(filePath).toString('base64');
+    result[relative] =
+      'data:' +
+      mime +
+      ';base64,' +
+      fs.readFileSync(filePath).toString('base64');
   }
   return result;
 }
@@ -58,19 +58,7 @@ function imageMap() {
 function offlinePrelude(data, images) {
   const serializedData = JSON.stringify(data).replace(/</g, '\\u003c');
   const serializedImages = JSON.stringify(images).replace(/</g, '\\u003c');
-  return '<script>\n' +
-    'globalThis.YUNNAN_DATA = ' + serializedData + ';\n' +
-    'globalThis.YUNNAN_IMAGES = ' + serializedImages + ';\n' +
-    'globalThis.__YUNNAN_NATIVE_FETCH = globalThis.fetch?.bind(globalThis);\n' +
-    'globalThis.fetch = async function yunnanOfflineFetch(input, init) {\n' +
-    '  const raw = typeof input === "string" ? input : input?.url || "";\n' +
-    '  const key = raw.split("?")[0].split("#")[0].replace(/^\\.\\//, "").replace(/^data\\//, "");\n' +
-    '  if (Object.prototype.hasOwnProperty.call(globalThis.YUNNAN_DATA, key)) {\n' +
-    '    return new Response(JSON.stringify(globalThis.YUNNAN_DATA[key]), { headers: { "Content-Type": "application/json" } });\n' +
-    '  }\n' +
-    '  if (globalThis.__YUNNAN_NATIVE_FETCH) return globalThis.__YUNNAN_NATIVE_FETCH(input, init);\n' +
-    '  throw new TypeError("Offline resource unavailable: " + raw);\n' +
-    '};\n</script>';
+  return `<script>globalThis.YUNNAN_DATA = ${serializedData}; globalThis.YUNNAN_IMAGES = ${serializedImages};</script>`;
 }
 
 async function bundle(entry, format, write, outfile) {
@@ -83,7 +71,7 @@ async function bundle(entry, format, write, outfile) {
     outfile,
     platform: 'browser',
     target: ['es2020'],
-    write
+    write,
   });
   return write ? '' : result.outputFiles[0].text;
 }
@@ -91,14 +79,31 @@ async function bundle(entry, format, write, outfile) {
 async function createOfflineHtml(indexHtml, bundledApp, css, data, images) {
   let html = indexHtml;
   const styleTag = '<style data-offline="site-css">' + css + '</style>';
-  const scriptTag = '<script type="module" data-offline="app">' + bundledApp + '</script>';
-  html = html.replace(/<link[^>]+href=["'][^"']*styles\/site\.css[^"']*["'][^>]*>/gi, styleTag);
-  html = html.replace(/<script[^>]+src=["'][^"']*scripts\/app\.mjs[^"']*["'][^>]*><\/script>/gi, scriptTag);
-  html = html.replace(/<\/head>/i, () => offlinePrelude(data, images) + '</head>');
-  return '<!-- Generated by npm run build. Source of truth remains the project files. -->\n' + html;
+  const scriptTag =
+    '<script type="module" data-offline="app">' + bundledApp + '</script>';
+  html = html.replace(
+    /<link[^>]+href=["'][^"']*styles\/site\.css[^"']*["'][^>]*>/gi,
+    styleTag,
+  );
+  html = html.replace(
+    /<script[^>]+src=["'][^"']*scripts\/app\.mjs[^"']*["'][^>]*><\/script>/gi,
+    scriptTag,
+  );
+  html = html.replace(
+    /<\/head>/i,
+    () => offlinePrelude(data, images) + '</head>',
+  );
+  for (const name of ['assets/images/hero.jpg', 'assets/images/hero.webp']) {
+    if (images[name]) html = html.replaceAll('./' + name, images[name]);
+  }
+  return (
+    '<!-- Generated by npm run build. Source of truth remains the project files. -->\n' +
+    html
+  );
 }
 
-if (!fs.existsSync(path.join(root, 'index.html'))) throw new Error('Cannot build without index.html');
+if (!fs.existsSync(path.join(root, 'index.html')))
+  throw new Error('Cannot build without index.html');
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
@@ -117,18 +122,52 @@ if (fs.existsSync(appEntry)) {
   await bundle(appEntry, 'esm', true, path.join(dist, 'scripts', 'app.mjs'));
 }
 
-const data = dataMap();
-const images = imageMap();
+const album = createAlbum(root);
+const data = { 'album-public.json': album };
+const mediaFiles = [
+  ...new Set(album.photos.flatMap((photo) => [photo.src, photo.jpeg])),
+];
+const publicFiles = [
+  ...mediaFiles,
+  'assets/favicon.svg',
+  'assets/site-qr.png',
+  'assets/images/hero.jpg',
+  'assets/images/hero.webp',
+];
+for (const file of new Set(publicFiles))
+  copyRecursive(path.join(root, file), path.join(dist, file));
+const images = imageMap([...new Set(publicFiles)]);
+fs.mkdirSync(path.join(dist, 'data'), { recursive: true });
+fs.writeFileSync(
+  path.join(dist, 'data', 'album-public.json'),
+  JSON.stringify(album),
+);
 const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
 const cssPath = path.join(root, 'styles', 'site.css');
 const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
-const appBundle = fs.existsSync(appEntry) ? await bundle(appEntry, 'iife', false) : '';
-const offlineHtml = await createOfflineHtml(indexHtml, appBundle, css, data, images);
+const appBundle = fs.existsSync(appEntry)
+  ? await bundle(appEntry, 'iife', false)
+  : '';
+const offlineHtml = await createOfflineHtml(
+  indexHtml,
+  appBundle,
+  css,
+  data,
+  images,
+);
 const deliverablesDirectory = path.join(root, 'deliverables');
 fs.mkdirSync(deliverablesDirectory, { recursive: true });
-fs.writeFileSync(path.join(deliverablesDirectory, 'Yunnan_Escape_2027_Offline.html'), offlineHtml);
-fs.writeFileSync(path.join(dist, 'Yunnan_Escape_2027_Offline.html'), offlineHtml);
+fs.writeFileSync(
+  path.join(deliverablesDirectory, 'Yunnan_Escape_2027_Offline.html'),
+  offlineHtml,
+);
+fs.writeFileSync(
+  path.join(dist, 'Yunnan_Escape_2027_Offline.html'),
+  offlineHtml,
+);
 if (fs.existsSync(deliverablesDirectory)) {
   copyRecursive(deliverablesDirectory, path.join(dist, 'deliverables'));
 }
-console.log('build: OK dist=dist offline=deliverables/Yunnan_Escape_2027_Offline.html');
+console.log(
+  'build: OK dist=dist offline=deliverables/Yunnan_Escape_2027_Offline.html',
+);

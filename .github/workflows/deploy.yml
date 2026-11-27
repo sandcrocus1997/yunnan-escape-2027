@@ -37,7 +37,7 @@ jobs:
       - name: Validate source and data
         run: |
           npm run validate
-          node --test tests/core.test.mjs tests/data.test.mjs
+          node --test tests/*.test.mjs
       - name: Build static site
         run: npm run build
       - name: Generate share cards, cover and printable PDF

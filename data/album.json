@@ -1,0 +1,996 @@
+{
+  "version": 1,
+  "checkedAt": "2026-11-27",
+  "title": "山野、烟火与慢时光",
+  "subtitle": "Yunnan Escape 2027 · 我们的云南双城度假计划",
+  "cover": {
+    "title": "把风景留给慢慢看",
+    "description": "从揭阳出发，在昆明放慢两晚，再去一座喜欢的云南城市。",
+    "highlights": [
+      "两人同行",
+      "8天7晚",
+      "昆明＋一座第二目的地",
+      "每日只留一两件重要的事"
+    ],
+    "ambiance": "晨光、热汤、湖风和一顿不用赶的晚饭",
+    "imageId": "hero"
+  },
+  "editorialPrinciples": [
+    "行程卡只写真实可执行的松弛节奏，景区开放与票价仍以临近出发核实为准。",
+    "餐厅和酒店只引用已有数据中的稳定 ID，照片加载前先通过图片资产台账检查对象与许可。",
+    "交通文案说明舒适度取舍，预算文案说明钱花在哪里，不把参考价格写成订单。"
+  ],
+  "editorialPlans": [
+    {
+      "id": "dali",
+      "itineraryId": "dali",
+      "route": "昆明 2 晚 → 大理 5 晚",
+      "title": "洱海风起，苍山慢下来",
+      "dek": "湖边散步、喜洲午餐和一晚景观酒店，把大理留成真正的度假段。",
+      "mood": "湖风清亮，白天有光，夜里适合早早回到房间。",
+      "coverHighlights": [
+        "洱海就近散步",
+        "喜洲田野午餐",
+        "苍山低强度观景",
+        "景观房留半天"
+      ],
+      "transportTradeoff": "昆明南到大理以动车为默认，门到门约 180–260 分钟；租车只为需要环洱海多点移动时考虑。",
+      "budgetTradeoff": "最值得加预算的是大理连住中的一晚景观或私汤房；普通城市交通日不必升级。",
+      "curatedHotelIds": [
+        "hotel-kunming-intercontinental",
+        "hotel-dali-hilton",
+        "hotel-dali-hilton-garden",
+        "hotel-dali-yunshu"
+      ],
+      "curatedFoodIds": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-dali-meizijing",
+        "food-dali-duangongzi",
+        "food-dali-zaihuishou"
+      ],
+      "photoGate": {
+        "imageIds": [
+          "hero",
+          "kunming-city",
+          "dali-erhai"
+        ],
+        "hotelIds": [
+          "hotel-kunming-intercontinental",
+          "hotel-dali-hilton",
+          "hotel-dali-hilton-garden",
+          "hotel-dali-yunshu"
+        ],
+        "foodIds": [
+          "food-kunming-jianxinyuan-baoshan",
+          "food-kunming-fuzhaolou-jinjiang",
+          "food-dali-meizijing",
+          "food-dali-duangongzi",
+          "food-dali-zaihuishou"
+        ]
+      },
+      "days": [
+        {
+          "itineraryDayId": "dali-d1",
+          "title": "落地昆明，先喝碗热汤",
+          "morning": "抵达昆明，先入住，行李放下再决定要不要出门。",
+          "afternoon": "在酒店休息；精神好时，只去近处走一小段。",
+          "evening": "小锅米线或汽锅鸡，早一点睡。",
+          "foodId": "food-kunming-jianxinyuan-baoshan",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "weather": "阴雨或风大时完整留在室内。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "dali-kunming-d2",
+          "title": "翠湖边的慢半日",
+          "morning": "翠湖边走一圈，天气合适再看讲武堂周边。",
+          "afternoon": "吃一顿离酒店不远的热饭，午后回房间整理行李。",
+          "evening": "昆明家常菜，不为一间网红店穿城。",
+          "foodId": "food-kunming-fuzhaolou-jinjiang",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "步行和短途网约车，全天只留一处片区。",
+          "weather": "雨天缩短湖边，讲武堂周边与咖啡店替代。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "dali-d2",
+          "title": "动车驶向洱海一侧",
+          "morning": "从昆明南出发，车次和票价待 12306 开放后查询。",
+          "afternoon": "到大理后入住，沿住处附近的湖岸走一小段。",
+          "evening": "白族酸辣鱼或砂锅鱼，回房间看天色。",
+          "foodId": "food-dali-meizijing",
+          "hotelId": "hotel-dali-hilton-garden",
+          "transport": "动车＋到店接驳，门到门约 180–260 分钟。",
+          "weather": "大风或雨天取消湖岸散步，直接休息。",
+          "attractionIds": [
+            "attr-dali-ersea"
+          ],
+          "imageId": "dali-erhai"
+        },
+        {
+          "itineraryDayId": "dali-d3",
+          "title": "喜洲田野与白族午餐",
+          "morning": "喜洲古镇看白族院落和田野，不追全镇打卡。",
+          "afternoon": "回酒店午休，傍晚在海西廊道择近处散步。",
+          "evening": "梅子井酒家或附近白族菜，鲜菌不作一月当季保证。",
+          "foodId": "food-dali-meizijing",
+          "hotelId": "hotel-dali-hilton-garden",
+          "transport": "短途包车或网约车，减少换车。",
+          "weather": "雨天改为古城室内空间、茶馆和甜品。",
+          "attractionIds": [
+            "attr-dali-xizhou"
+          ],
+          "imageId": "dali-erhai"
+        },
+        {
+          "itineraryDayId": "dali-d4",
+          "title": "苍山只看一段风景",
+          "morning": "按官方开放情况选择低强度索道或山脚公园。",
+          "afternoon": "回景观酒店，把阳台、午睡和热饮当作主节目。",
+          "evening": "就近吃白族家常菜，晚上不再跨区。",
+          "foodId": "food-dali-shanhaihui",
+          "hotelId": "hotel-dali-yunshu",
+          "transport": "短途车＋索道，索道和开放状态待核实。",
+          "weather": "风雪或能见度差时改古城和酒店休闲。",
+          "attractionIds": [
+            "attr-dali-santa"
+          ],
+          "imageId": "dali-erhai"
+        },
+        {
+          "itineraryDayId": "dali-d5",
+          "title": "海东一日不赶路",
+          "morning": "海东只选一段观景，留时间给一间咖啡店。",
+          "afternoon": "回酒店安排私汤、按摩或阳台时间。",
+          "evening": "景观酒店晚餐或附近烧烤，按风力决定是否外出。",
+          "foodId": "food-dali-duangongzi",
+          "hotelId": "hotel-dali-yunshu",
+          "transport": "包车或网约车，避免把环湖开成任务。",
+          "weather": "雨雾时取消海东，改为酒店下午茶。",
+          "attractionIds": [
+            "attr-dali-ersea"
+          ],
+          "imageId": "dali-erhai"
+        },
+        {
+          "itineraryDayId": "dali-d6",
+          "title": "古城晚风与慢晚餐",
+          "morning": "古城只走两条安静街巷，顺路吃小吃。",
+          "afternoon": "回酒店休息，傍晚再决定是否出门。",
+          "evening": "情侣餐厅或住处附近慢吃，把最后一晚的松弛并到今天。",
+          "foodId": "food-dali-duangongzi",
+          "hotelId": "hotel-dali-hilton-garden",
+          "transport": "步行＋短途网约车，少移动一段就是舒适。",
+          "weather": "雨天改为茶馆、扎染店和餐厅。",
+          "attractionIds": [
+            "attr-dali-ancient-town"
+          ],
+          "imageId": "dali-erhai"
+        },
+        {
+          "itineraryDayId": "dali-d8",
+          "title": "留给返程一段缓冲",
+          "morning": "按实际航班或动车时间倒推，不在返程日安排景点。",
+          "afternoon": "大理机场直返或回昆明衔接，路径待目标日核实。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "foodId": "food-dali-zaihuishou",
+          "hotelId": "hotel-dali-hilton-garden",
+          "transport": "预留至少 3 小时离开住宿地，防止衔接过紧。",
+          "weather": "恶劣天气时提前回昆明或加一晚缓冲。",
+          "attractionIds": [],
+          "imageId": "dali-erhai"
+        }
+      ],
+      "flexible": {
+        "days7": {
+          "removeItineraryDayId": "dali-d5",
+          "title": "删去海东观景",
+          "note": "保留昆明两晚、喜洲、苍山和古城，把海东作为最先删减的非核心段。"
+        },
+        "days9": {
+          "extraItineraryDayId": "dali-d-extra",
+          "title": "湖边再住一晚看晚霞",
+          "note": "把新增的一晚留给景观房、私汤和睡到自然醒，不增加远距离景点。"
+        }
+      }
+    },
+    {
+      "id": "tengchong",
+      "itineraryId": "tengchong",
+      "route": "昆明 2 晚 → 腾冲 5 晚",
+      "title": "火山热海，冬日泡进温泉",
+      "dek": "把腾冲的温泉、古镇和地热景观排得松一点，真正留出一整个酒店下午。",
+      "mood": "热气从水面升起，边地小店和早睡都成为旅程的一部分。",
+      "coverHighlights": [
+        "玛御谷泡汤",
+        "和顺古镇慢逛",
+        "火山地质半日",
+        "酒店休息日"
+      ],
+      "transportTradeoff": "昆明到腾冲优先比较省内航班，门到门约 180–300 分钟；长途汽车只作为备用。",
+      "budgetTradeoff": "预算应优先放在真正独立的私汤、客房供暖和少一次长途折返。",
+      "curatedHotelIds": [
+        "hotel-kunming-intercontinental",
+        "hotel-tengchong-banyan-tree",
+        "hotel-tengchong-angsana"
+      ],
+      "curatedFoodIds": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-tengchong-kuilong",
+        "food-tengchong-yunli",
+        "food-tengchong-yuechun"
+      ],
+      "photoGate": {
+        "imageIds": [
+          "hero",
+          "kunming-city",
+          "tengchong-rehai"
+        ],
+        "hotelIds": [
+          "hotel-kunming-intercontinental",
+          "hotel-tengchong-banyan-tree",
+          "hotel-tengchong-angsana"
+        ],
+        "foodIds": [
+          "food-kunming-jianxinyuan-baoshan",
+          "food-kunming-fuzhaolou-jinjiang",
+          "food-tengchong-kuilong",
+          "food-tengchong-yunli",
+          "food-tengchong-yuechun"
+        ]
+      },
+      "days": [
+        {
+          "itineraryDayId": "tengchong-d1",
+          "title": "落地昆明，先睡个好觉",
+          "morning": "从揭阳落地昆明，先入住和休息。",
+          "afternoon": "附近短走可选，不把抵达日排满。",
+          "evening": "昆明家常菜，整理温泉用品。",
+          "foodId": "food-kunming-jianxinyuan-baoshan",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "weather": "阴雨或风大时不出门。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "tengchong-kunming-d2",
+          "title": "翠湖边先把行李放下",
+          "morning": "翠湖与讲武堂周边轻走，按天气只选一处。",
+          "afternoon": "热饭、午休、整理行李，给第二天留体力。",
+          "evening": "就近吃饭，早睡。",
+          "foodId": "food-kunming-fuzhaolou-jinjiang",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "步行和短途网约车，保持一处片区。",
+          "weather": "雨天改为室内展馆、咖啡和酒店。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "tengchong-d2",
+          "title": "转入腾冲泡一池热气",
+          "morning": "按省内航班或汽车时间前往腾冲，班次待核实。",
+          "afternoon": "入住玛御谷或和顺一侧，先泡温泉再休息。",
+          "evening": "大救驾、土锅子或酒店餐厅，减少夜间移动。",
+          "foodId": "food-tengchong-yuechun",
+          "hotelId": "hotel-tengchong-angsana",
+          "transport": "省内航班/汽车＋专车，门到门约 180–300 分钟。",
+          "weather": "到店后不受雨天影响，按温泉开放情况调整。",
+          "attractionIds": [
+            "attr-tengchong-hot-spring"
+          ],
+          "imageId": "tengchong-rehai"
+        },
+        {
+          "itineraryDayId": "tengchong-d3",
+          "title": "和顺巷子留给午后",
+          "morning": "睡到自然醒，再慢逛和顺古镇一段。",
+          "afternoon": "古镇小院喝茶，回酒店午休。",
+          "evening": "云里咖或家常菜，按现场座位决定。",
+          "foodId": "food-tengchong-yunli",
+          "hotelId": "hotel-tengchong-angsana",
+          "transport": "包车或短途车，古镇日不再加远线。",
+          "weather": "雨天保留古建与店铺，减少户外步行。",
+          "attractionIds": [
+            "attr-tengchong-heshun"
+          ],
+          "imageId": "tengchong-rehai"
+        },
+        {
+          "itineraryDayId": "tengchong-d4",
+          "title": "火山地貌看半日",
+          "morning": "去火山地质公园，选择开放且体力可控的观景点。",
+          "afternoon": "回酒店休息，不叠加第二条远线。",
+          "evening": "铜瓢牛肉或附近本地菜。",
+          "foodId": "food-tengchong-kuilong",
+          "hotelId": "hotel-tengchong-angsana",
+          "transport": "包车往返，具体开放路线临近出发核实。",
+          "weather": "风大、雨雾时改博物馆、古镇和温泉。",
+          "attractionIds": [
+            "attr-tengchong-volcano"
+          ],
+          "imageId": "tengchong-rehai"
+        },
+        {
+          "itineraryDayId": "tengchong-d5",
+          "title": "温泉酒店睡到自然醒",
+          "morning": "不设出发时间，房间、公共温泉和早餐慢慢选。",
+          "afternoon": "私汤、按摩、午睡，确认是否独立和另收费。",
+          "evening": "酒店餐厅或附近土锅子，泡后早睡。",
+          "foodId": "food-tengchong-yuechun",
+          "hotelId": "hotel-tengchong-banyan-tree",
+          "transport": "步行或酒店接驳，全天不换场。",
+          "weather": "雨天照常成立，寒潮时确认泡池与供暖。",
+          "attractionIds": [
+            "attr-tengchong-hot-spring"
+          ],
+          "imageId": "tengchong-rehai"
+        },
+        {
+          "itineraryDayId": "tengchong-d6",
+          "title": "边地小镇与下午茶",
+          "morning": "银杏村或边地小镇只在叶色和开放状态合适时选择。",
+          "afternoon": "回酒店喝下午茶并整理行李。",
+          "evening": "最后一顿边地菜，温泉和早睡并入今天。",
+          "foodId": "food-tengchong-kuilong",
+          "hotelId": "hotel-tengchong-banyan-tree",
+          "transport": "包车，季节性景观只作可选段。",
+          "weather": "一月叶色不保证，阴雨时直接回酒店。",
+          "attractionIds": [
+            "attr-tengchong-yinxing"
+          ],
+          "imageId": "tengchong-rehai"
+        },
+        {
+          "itineraryDayId": "tengchong-d8",
+          "title": "返程缓冲不赶路",
+          "morning": "按省内航班或经昆明返程方案倒推离店时间。",
+          "afternoon": "返程，不安排景点和必须预约的体验。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "foodId": "food-tengchong-yuechun",
+          "hotelId": "hotel-tengchong-angsana",
+          "transport": "腾冲返程路径待目标日核实，预留 3 小时以上缓冲。",
+          "weather": "天气影响航班时优先回昆明缓冲一晚。",
+          "attractionIds": [],
+          "imageId": "tengchong-rehai"
+        }
+      ],
+      "flexible": {
+        "days7": {
+          "removeItineraryDayId": "tengchong-d6",
+          "title": "删去季节性小线",
+          "note": "保留温泉酒店休闲、和顺和火山，把银杏/边地小镇放到最先删减的位置。"
+        },
+        "days9": {
+          "extraItineraryDayId": "tengchong-d-extra",
+          "title": "温泉多住一晚再出发",
+          "note": "增加一整天泡汤与午睡，不加远线景点。"
+        }
+      }
+    },
+    {
+      "id": "xishuangbanna",
+      "itineraryId": "xishuangbanna",
+      "route": "昆明 2 晚 → 景洪 5 晚",
+      "title": "暖阳雨林，去版纳过冬",
+      "dek": "用热带植物、傣味晚餐和酒店泳池把一月的冷留在身后。",
+      "mood": "阳光落在江边，下午不出门也能拥有完整的假期。",
+      "coverHighlights": [
+        "植物园慢游",
+        "傣味与烧烤",
+        "江边看天色",
+        "暖冬酒店休息日"
+      ],
+      "transportTradeoff": "昆明到景洪优先比较省内航班和动车，门到门约 180–270 分钟；自驾不作为两人默认方案。",
+      "budgetTradeoff": "值得增加预算的是安静的度假酒店和一顿约会餐，雨林远线只在天气和开放都合适时加。",
+      "curatedHotelIds": [
+        "hotel-kunming-intercontinental",
+        "hotel-xishuangbanna-intercontinental",
+        "hotel-xishuangbanna-crowne",
+        "hotel-xishuangbanna-anantara"
+      ],
+      "curatedFoodIds": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-xishuangbanna-manfeilong",
+        "food-xishuangbanna-muhao",
+        "food-xishuangbanna-yedena"
+      ],
+      "photoGate": {
+        "imageIds": [
+          "hero",
+          "kunming-city",
+          "xishuangbanna-tropical"
+        ],
+        "hotelIds": [
+          "hotel-kunming-intercontinental",
+          "hotel-xishuangbanna-intercontinental",
+          "hotel-xishuangbanna-crowne",
+          "hotel-xishuangbanna-anantara"
+        ],
+        "foodIds": [
+          "food-kunming-jianxinyuan-baoshan",
+          "food-kunming-fuzhaolou-jinjiang",
+          "food-xishuangbanna-manfeilong",
+          "food-xishuangbanna-muhao",
+          "food-xishuangbanna-yedena"
+        ]
+      },
+      "days": [
+        {
+          "itineraryDayId": "xishuangbanna-d1",
+          "title": "刚到昆明，吃碗热米线",
+          "morning": "落地昆明，先入住，把节奏放慢。",
+          "afternoon": "附近短走可选，更多时间留给房间。",
+          "evening": "清淡云南菜，准备轻薄衣物和防晒。",
+          "foodId": "food-kunming-jianxinyuan-baoshan",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "weather": "阴雨或风大时完整留在室内。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-kunming-d2",
+          "title": "翠湖边的慢半日",
+          "morning": "翠湖和讲武堂周边只走一处。",
+          "afternoon": "吃热饭、午休、整理行李，不安排跨区移动。",
+          "evening": "昆明本地菜，早睡。",
+          "foodId": "food-kunming-fuzhaolou-jinjiang",
+          "hotelId": "hotel-kunming-intercontinental",
+          "transport": "步行和短途网约车，保持轻松。",
+          "weather": "雨天以室内展馆、咖啡和酒店休息替代。",
+          "attractionIds": [
+            "attr-kunming-cuihu"
+          ],
+          "imageId": "kunming-city"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d2",
+          "title": "飞向景洪吃第一顿傣味",
+          "morning": "按航班或动车时间前往景洪，班次待核实。",
+          "afternoon": "入住江边或度假区，泳池、房间和短暂江边散步三选一。",
+          "evening": "曼飞龙烤鸡或近处傣味，少安排夜间移动。",
+          "foodId": "food-xishuangbanna-manfeilong",
+          "hotelId": "hotel-xishuangbanna-crowne",
+          "transport": "省内航班/动车＋网约车，门到门约 180–270 分钟。",
+          "weather": "雨天直接留店，晚餐换成附近餐厅。",
+          "attractionIds": [
+            "attr-xishuangbanna-gazhuang"
+          ],
+          "imageId": "xishuangbanna-tropical"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d3",
+          "title": "植物园里只走两片",
+          "morning": "去热带植物园，选核心片区，不追全园。",
+          "afternoon": "回酒店午休、泳池或按摩。",
+          "evening": "傣味餐厅，按当日菜单点菜。",
+          "foodId": "food-xishuangbanna-muhao",
+          "hotelId": "hotel-xishuangbanna-anantara",
+          "transport": "包车或景区接驳，园区开放和预约临近核实。",
+          "weather": "小雨可继续，雷雨时按园方公告调整。",
+          "attractionIds": [
+            "attr-xishuangbanna-botanical"
+          ],
+          "imageId": "xishuangbanna-tropical"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d4",
+          "title": "村寨午餐与江边晚风",
+          "morning": "选择距离可控的村寨或文化体验。",
+          "afternoon": "回酒店休息，傍晚去江边看天色。",
+          "evening": "傣味烧烤，表演不作硬预约。",
+          "foodId": "food-xishuangbanna-manfeilong",
+          "hotelId": "hotel-xishuangbanna-crowne",
+          "transport": "包车，村寨只选一处。",
+          "weather": "雨天改为市区市场、咖啡和餐厅。",
+          "attractionIds": [
+            "attr-xishuangbanna-manting"
+          ],
+          "imageId": "xishuangbanna-tropical"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d5",
+          "title": "暖冬留店晒太阳",
+          "morning": "睡到自然醒，早餐后在泳池、阳台或房间休息。",
+          "afternoon": "按摩、咖啡和午睡，全天不换场。",
+          "evening": "江边约会餐厅，留给两个人选择。",
+          "foodId": "food-xishuangbanna-yedena",
+          "hotelId": "hotel-xishuangbanna-intercontinental",
+          "transport": "步行或酒店接驳，全天不安排远线。",
+          "weather": "雨天照常成立，减少户外停留。",
+          "attractionIds": [
+            "attr-xishuangbanna-gazhuang"
+          ],
+          "imageId": "xishuangbanna-tropical"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d6",
+          "title": "雨林近线看天气",
+          "morning": "天气好时选择近线雨林或曼听公园，不追远处。",
+          "afternoon": "回酒店下午茶、按摩并整理行李。",
+          "evening": "最想吃的傣味或烧烤，把最后半日慢生活并入今天。",
+          "foodId": "food-xishuangbanna-muhao",
+          "hotelId": "hotel-xishuangbanna-intercontinental",
+          "transport": "包车或网约车，按天气灵活取消。",
+          "weather": "雨天取消雨林，改为市场与餐饮。",
+          "attractionIds": [
+            "attr-xishuangbanna-manting"
+          ],
+          "imageId": "xishuangbanna-tropical"
+        },
+        {
+          "itineraryDayId": "xishuangbanna-d8",
+          "title": "最后一顿傣味再返程",
+          "morning": "按景洪直飞或经昆明路径倒推离店时间。",
+          "afternoon": "返程，不安排返程日景点。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "foodId": "food-xishuangbanna-yedena",
+          "hotelId": "hotel-xishuangbanna-crowne",
+          "transport": "返程路径待目标日核实，离店至少预留 3 小时。",
+          "weather": "天气影响航班时优先回昆明缓冲一晚。",
+          "attractionIds": [],
+          "imageId": "xishuangbanna-tropical"
+        }
+      ],
+      "flexible": {
+        "days7": {
+          "removeItineraryDayId": "xishuangbanna-d6",
+          "title": "删去雨林近线",
+          "note": "保留植物园、村寨和暖冬酒店休闲，把远线自然体验作为首个删减项。"
+        },
+        "days9": {
+          "extraItineraryDayId": "xishuangbanna-d-extra",
+          "title": "景洪多留一晚看江灯",
+          "note": "增加一晚阳台、泳池和江边散步，不把假期填成更多景点。"
+        }
+      }
+    }
+  ],
+  "plans": {
+    "dali": {
+      "label": "昆明＋大理",
+      "title": "洱海风起，苍山慢下来",
+      "intro": "湖边散步、喜洲午餐和一晚景观酒店，把大理留成真正的度假段。",
+      "tags": [
+        "湖泊",
+        "白族烟火",
+        "景观住宿",
+        "低强度"
+      ],
+      "highlights": [
+        "洱海就近散步",
+        "喜洲田野午餐",
+        "苍山低强度观景",
+        "景观房留半天"
+      ],
+      "budgetNote": "均衡预算优先加在大理景观或私汤房，普通城市交通日不必升级。",
+      "staying": "昆明住两晚缓冲，大理连住五晚；晚数随 7/8/9 天切换。",
+      "hotels": [
+        "hotel-kunming-intercontinental",
+        "hotel-dali-hilton",
+        "hotel-dali-hilton-garden",
+        "hotel-dali-yunshu"
+      ],
+      "restaurants": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-dali-meizijing",
+        "food-dali-duangongzi",
+        "food-dali-zaihuishou"
+      ],
+      "days": {
+        "dali-d1": {
+          "title": "落地昆明，先喝碗热汤",
+          "morning": "抵达昆明，先入住，行李放下再决定要不要出门。",
+          "afternoon": "在酒店休息；精神好时，只去近处走一小段。",
+          "evening": "小锅米线或汽锅鸡，早一点睡。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-jianxinyuan-baoshan",
+          "travel": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "rain": "阴雨或风大时完整留在室内。",
+          "imageKey": "kunming-city"
+        },
+        "dali-kunming-d2": {
+          "title": "翠湖边的慢半日",
+          "morning": "翠湖边走一圈，天气合适再看讲武堂周边。",
+          "afternoon": "吃一顿离酒店不远的热饭，午后回房间整理行李。",
+          "evening": "昆明家常菜，不为一间网红店穿城。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-fuzhaolou-jinjiang",
+          "travel": "步行和短途网约车，全天只留一处片区。",
+          "rain": "雨天缩短湖边，讲武堂周边与咖啡店替代。",
+          "imageKey": "kunming-city"
+        },
+        "dali-d2": {
+          "title": "动车驶向洱海一侧",
+          "morning": "从昆明南出发，车次和票价待 12306 开放后查询。",
+          "afternoon": "到大理后入住，沿住处附近的湖岸走一小段。",
+          "evening": "白族酸辣鱼或砂锅鱼，回房间看天色。",
+          "stay": "hotel-dali-hilton-garden",
+          "food": "food-dali-meizijing",
+          "travel": "动车＋到店接驳，门到门约 180–260 分钟。",
+          "rain": "大风或雨天取消湖岸散步，直接休息。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d3": {
+          "title": "喜洲田野与白族午餐",
+          "morning": "喜洲古镇看白族院落和田野，不追全镇打卡。",
+          "afternoon": "回酒店午休，傍晚在海西廊道择近处散步。",
+          "evening": "梅子井酒家或附近白族菜，鲜菌不作一月当季保证。",
+          "stay": "hotel-dali-hilton-garden",
+          "food": "food-dali-meizijing",
+          "travel": "短途包车或网约车，减少换车。",
+          "rain": "雨天改为古城室内空间、茶馆和甜品。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d4": {
+          "title": "苍山只看一段风景",
+          "morning": "按官方开放情况选择低强度索道或山脚公园。",
+          "afternoon": "回景观酒店，把阳台、午睡和热饮当作主节目。",
+          "evening": "就近吃白族家常菜，晚上不再跨区。",
+          "stay": "hotel-dali-yunshu",
+          "food": "food-dali-shanhaihui",
+          "travel": "短途车＋索道，索道和开放状态待核实。",
+          "rain": "风雪或能见度差时改古城和酒店休闲。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d5": {
+          "title": "海东一日不赶路",
+          "morning": "海东只选一段观景，留时间给一间咖啡店。",
+          "afternoon": "回酒店安排私汤、按摩或阳台时间。",
+          "evening": "景观酒店晚餐或附近烧烤，按风力决定是否外出。",
+          "stay": "hotel-dali-yunshu",
+          "food": "food-dali-duangongzi",
+          "travel": "包车或网约车，避免把环湖开成任务。",
+          "rain": "雨雾时取消海东，改为酒店下午茶。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d6": {
+          "title": "古城晚风与慢晚餐",
+          "morning": "古城只走两条安静街巷，顺路吃小吃。",
+          "afternoon": "回酒店休息，傍晚再决定是否出门。",
+          "evening": "情侣餐厅或住处附近慢吃，把最后一晚的松弛并到今天。",
+          "stay": "hotel-dali-hilton-garden",
+          "food": "food-dali-duangongzi",
+          "travel": "步行＋短途网约车，少移动一段就是舒适。",
+          "rain": "雨天改为茶馆、扎染店和餐厅。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d8": {
+          "title": "留给返程一段缓冲",
+          "morning": "按实际航班或动车时间倒推，不在返程日安排景点。",
+          "afternoon": "大理机场直返或回昆明衔接，路径待目标日核实。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "stay": "hotel-dali-hilton-garden",
+          "food": "food-dali-zaihuishou",
+          "travel": "预留至少 3 小时离开住宿地，防止衔接过紧。",
+          "rain": "恶劣天气时提前回昆明或加一晚缓冲。",
+          "imageKey": "dali-erhai"
+        },
+        "dali-d-extra": {
+          "title": "湖边再住一晚看晚霞",
+          "morning": "睡到自然醒，早餐后只选阳台或湖边。",
+          "afternoon": "私汤、按摩、下午茶和午睡。",
+          "evening": "回住处附近用餐，夜里看湖面灯光。",
+          "stay": "hotel-dali-yunshu",
+          "food": "food-dali-duangongzi",
+          "travel": "步行或酒店接驳，不增加远线。",
+          "rain": "雨天照常留店。",
+          "imageKey": "dali-erhai"
+        }
+      },
+      "flexible": {
+        "days7": {
+          "removeDayId": "dali-d5",
+          "label": "删去海东观景"
+        },
+        "days9": {
+          "extraDayId": "dali-d-extra",
+          "label": "湖边多住一晚"
+        }
+      }
+    },
+    "tengchong": {
+      "label": "昆明＋腾冲",
+      "title": "火山热海，冬日泡进温泉",
+      "intro": "把腾冲的温泉、古镇和地热景观排得松一点，真正留出一整个酒店下午。",
+      "tags": [
+        "温泉",
+        "火山地质",
+        "边地小镇",
+        "酒店度假"
+      ],
+      "highlights": [
+        "玛御谷泡汤",
+        "和顺古镇慢逛",
+        "火山地质半日",
+        "温泉酒店休息日"
+      ],
+      "budgetNote": "均衡预算优先放在真正独立的私汤、客房供暖和少一次长途折返。",
+      "staying": "昆明住两晚缓冲，腾冲连住五晚；温泉酒店可安排核心纪念性入住。",
+      "hotels": [
+        "hotel-kunming-intercontinental",
+        "hotel-tengchong-banyan-tree",
+        "hotel-tengchong-angsana"
+      ],
+      "restaurants": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-tengchong-kuilong",
+        "food-tengchong-yunli",
+        "food-tengchong-yuechun"
+      ],
+      "days": {
+        "tengchong-d1": {
+          "title": "落地昆明，先睡个好觉",
+          "morning": "从揭阳落地昆明，先入住和休息。",
+          "afternoon": "附近短走可选，不把抵达日排满。",
+          "evening": "昆明家常菜，整理温泉用品。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-jianxinyuan-baoshan",
+          "travel": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "rain": "阴雨或风大时不出门。",
+          "imageKey": "kunming-city"
+        },
+        "tengchong-kunming-d2": {
+          "title": "翠湖边先把行李放下",
+          "morning": "翠湖与讲武堂周边轻走，按天气只选一处。",
+          "afternoon": "热饭、午休、整理行李，给第二天留体力。",
+          "evening": "就近吃饭，早睡。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-fuzhaolou-jinjiang",
+          "travel": "步行和短途网约车，保持一处片区。",
+          "rain": "雨天改为室内展馆、咖啡和酒店。",
+          "imageKey": "kunming-city"
+        },
+        "tengchong-d2": {
+          "title": "转入腾冲泡一池热气",
+          "morning": "按省内航班或汽车时间前往腾冲，班次待核实。",
+          "afternoon": "入住玛御谷或和顺一侧，先泡温泉再休息。",
+          "evening": "大救驾、土锅子或酒店餐厅，减少夜间移动。",
+          "stay": "hotel-tengchong-angsana",
+          "food": "food-tengchong-yuechun",
+          "travel": "省内航班/汽车＋专车，门到门约 180–300 分钟。",
+          "rain": "到店后按温泉开放情况调整。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d3": {
+          "title": "和顺巷子留给午后",
+          "morning": "睡到自然醒，再慢逛和顺古镇一段。",
+          "afternoon": "古镇小院喝茶，回酒店午休。",
+          "evening": "云里咖或家常菜，按现场座位决定。",
+          "stay": "hotel-tengchong-angsana",
+          "food": "food-tengchong-yunli",
+          "travel": "包车或短途车，古镇日不再加远线。",
+          "rain": "雨天保留古建与店铺，减少户外步行。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d4": {
+          "title": "火山地貌看半日",
+          "morning": "去火山地质公园，选择开放且体力可控的观景点。",
+          "afternoon": "回酒店休息，不叠加第二条远线。",
+          "evening": "铜瓢牛肉或附近本地菜。",
+          "stay": "hotel-tengchong-angsana",
+          "food": "food-tengchong-kuilong",
+          "travel": "包车往返，具体开放路线临近出发核实。",
+          "rain": "风大、雨雾时改博物馆、古镇和温泉。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d5": {
+          "title": "温泉酒店睡到自然醒",
+          "morning": "不设出发时间，房间、公共温泉和早餐慢慢选。",
+          "afternoon": "私汤、按摩、午睡，确认是否独立和另收费。",
+          "evening": "酒店餐厅或附近土锅子，泡后早睡。",
+          "stay": "hotel-tengchong-banyan-tree",
+          "food": "food-tengchong-yuechun",
+          "travel": "步行或酒店接驳，全天不换场。",
+          "rain": "雨天照常成立，寒潮时确认泡池与供暖。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d6": {
+          "title": "边地小镇与下午茶",
+          "morning": "银杏村或边地小镇只在叶色和开放状态合适时选择。",
+          "afternoon": "回酒店喝下午茶并整理行李。",
+          "evening": "最后一顿边地菜，温泉和早睡并入今天。",
+          "stay": "hotel-tengchong-banyan-tree",
+          "food": "food-tengchong-kuilong",
+          "travel": "包车，季节性景观只作可选段。",
+          "rain": "一月叶色不保证，阴雨时直接回酒店。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d8": {
+          "title": "返程缓冲不赶路",
+          "morning": "按省内航班或经昆明返程方案倒推离店时间。",
+          "afternoon": "返程，不安排景点和必须预约的体验。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "stay": "hotel-tengchong-angsana",
+          "food": "food-tengchong-yuechun",
+          "travel": "腾冲返程路径待目标日核实，预留 3 小时以上缓冲。",
+          "rain": "天气影响航班时优先回昆明缓冲一晚。",
+          "imageKey": "tengchong-rehai"
+        },
+        "tengchong-d-extra": {
+          "title": "温泉多住一晚再出发",
+          "morning": "睡到自然醒，早餐后只安排泡汤。",
+          "afternoon": "私汤、按摩、午睡和酒店下午茶。",
+          "evening": "酒店晚餐，早睡。",
+          "stay": "hotel-tengchong-banyan-tree",
+          "food": "food-tengchong-yuechun",
+          "travel": "步行或酒店接驳，不增加远线。",
+          "rain": "雨天照常留店。",
+          "imageKey": "tengchong-rehai"
+        }
+      },
+      "flexible": {
+        "days7": {
+          "removeDayId": "tengchong-d6",
+          "label": "删去季节性小线"
+        },
+        "days9": {
+          "extraDayId": "tengchong-d-extra",
+          "label": "温泉多住一晚"
+        }
+      }
+    },
+    "xishuangbanna": {
+      "label": "昆明＋景洪",
+      "title": "暖阳雨林，去版纳过冬",
+      "intro": "用热带植物、傣味晚餐和酒店泳池把一月的冷留在身后。",
+      "tags": [
+        "暖冬",
+        "雨林",
+        "傣味",
+        "江边散步"
+      ],
+      "highlights": [
+        "植物园慢游",
+        "傣味与烧烤",
+        "江边看天色",
+        "暖冬酒店休息日"
+      ],
+      "budgetNote": "均衡预算优先放在安静的度假酒店和一顿约会餐，雨林远线只在天气合适时加。",
+      "staying": "昆明住两晚缓冲，景洪连住五晚；把一整天留给暖冬酒店。",
+      "hotels": [
+        "hotel-kunming-intercontinental",
+        "hotel-xishuangbanna-intercontinental",
+        "hotel-xishuangbanna-crowne",
+        "hotel-xishuangbanna-anantara"
+      ],
+      "restaurants": [
+        "food-kunming-jianxinyuan-baoshan",
+        "food-kunming-fuzhaolou-jinjiang",
+        "food-xishuangbanna-manfeilong",
+        "food-xishuangbanna-muhao",
+        "food-xishuangbanna-yedena"
+      ],
+      "days": {
+        "xishuangbanna-d1": {
+          "title": "刚到昆明，吃碗热米线",
+          "morning": "落地昆明，先入住，把节奏放慢。",
+          "afternoon": "附近短走可选，更多时间留给房间。",
+          "evening": "清淡云南菜，准备轻薄衣物和防晒。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-jianxinyuan-baoshan",
+          "travel": "SWA→KMG 航班＋短途车，目标日航班待核实。",
+          "rain": "阴雨或风大时完整留在室内。",
+          "imageKey": "kunming-city"
+        },
+        "xishuangbanna-kunming-d2": {
+          "title": "翠湖边的慢半日",
+          "morning": "翠湖和讲武堂周边只走一处。",
+          "afternoon": "吃热饭、午休、整理行李，不安排跨区移动。",
+          "evening": "昆明本地菜，早睡。",
+          "stay": "hotel-kunming-intercontinental",
+          "food": "food-kunming-fuzhaolou-jinjiang",
+          "travel": "步行和短途网约车，保持轻松。",
+          "rain": "雨天以室内展馆、咖啡和酒店休息替代。",
+          "imageKey": "kunming-city"
+        },
+        "xishuangbanna-d2": {
+          "title": "飞向景洪吃第一顿傣味",
+          "morning": "按航班或动车时间前往景洪，班次待核实。",
+          "afternoon": "入住江边或度假区，泳池、房间和短暂江边散步三选一。",
+          "evening": "曼飞龙烤鸡或近处傣味，少安排夜间移动。",
+          "stay": "hotel-xishuangbanna-crowne",
+          "food": "food-xishuangbanna-manfeilong",
+          "travel": "省内航班/动车＋网约车，门到门约 180–270 分钟。",
+          "rain": "雨天直接留店，晚餐换成附近餐厅。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d3": {
+          "title": "植物园里只走两片",
+          "morning": "去热带植物园，选核心片区，不追全园。",
+          "afternoon": "回酒店午休、泳池或按摩。",
+          "evening": "傣味餐厅，按当日菜单点菜。",
+          "stay": "hotel-xishuangbanna-anantara",
+          "food": "food-xishuangbanna-muhao",
+          "travel": "包车或景区接驳，园区开放和预约临近核实。",
+          "rain": "小雨可继续，雷雨时按园方公告调整。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d4": {
+          "title": "村寨午餐与江边晚风",
+          "morning": "选择距离可控的村寨或文化体验。",
+          "afternoon": "回酒店休息，傍晚去江边看天色。",
+          "evening": "傣味烧烤，表演不作硬预约。",
+          "stay": "hotel-xishuangbanna-crowne",
+          "food": "food-xishuangbanna-manfeilong",
+          "travel": "包车，村寨只选一处。",
+          "rain": "雨天改为市区市场、咖啡和餐厅。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d5": {
+          "title": "暖冬留店晒太阳",
+          "morning": "睡到自然醒，早餐后在泳池、阳台或房间休息。",
+          "afternoon": "按摩、咖啡和午睡，全天不换场。",
+          "evening": "江边约会餐厅，留给两个人选择。",
+          "stay": "hotel-xishuangbanna-intercontinental",
+          "food": "food-xishuangbanna-yedena",
+          "travel": "步行或酒店接驳，全天不安排远线。",
+          "rain": "雨天照常成立，减少户外停留。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d6": {
+          "title": "雨林近线看天气",
+          "morning": "天气好时选择近线雨林或曼听公园，不追远处。",
+          "afternoon": "回酒店下午茶、按摩并整理行李。",
+          "evening": "最想吃的傣味或烧烤，把最后半日慢生活并入今天。",
+          "stay": "hotel-xishuangbanna-intercontinental",
+          "food": "food-xishuangbanna-muhao",
+          "travel": "包车或网约车，按天气灵活取消。",
+          "rain": "雨天取消雨林，改为市场与餐饮。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d8": {
+          "title": "最后一顿傣味再返程",
+          "morning": "按景洪直飞或经昆明路径倒推离店时间。",
+          "afternoon": "返程，不安排返程日景点。",
+          "evening": "抵达后简单吃饭，旅程收束。",
+          "stay": "hotel-xishuangbanna-crowne",
+          "food": "food-xishuangbanna-yedena",
+          "travel": "返程路径待目标日核实，离店至少预留 3 小时。",
+          "rain": "天气影响航班时优先回昆明缓冲一晚。",
+          "imageKey": "xishuangbanna-tropical"
+        },
+        "xishuangbanna-d-extra": {
+          "title": "景洪多留一晚看江灯",
+          "morning": "睡到自然醒，早餐后在泳池和阳台之间选择。",
+          "afternoon": "按摩、咖啡和江边短走。",
+          "evening": "再吃一顿傣味，慢慢收拾行李。",
+          "stay": "hotel-xishuangbanna-intercontinental",
+          "food": "food-xishuangbanna-yedena",
+          "travel": "步行或酒店接驳，不增加远线。",
+          "rain": "雨天照常留店。",
+          "imageKey": "xishuangbanna-tropical"
+        }
+      },
+      "flexible": {
+        "days7": {
+          "removeDayId": "xishuangbanna-d6",
+          "label": "删去雨林近线"
+        },
+        "days9": {
+          "extraDayId": "xishuangbanna-d-extra",
+          "label": "景洪多留一晚"
+        }
+      }
+    }
+  }
+}

@@ -6,22 +6,48 @@ import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
 const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
-const outputDirectory = path.join(projectRoot, 'output', 'playwright');
-fs.mkdirSync(outputDirectory, { recursive: true });
-const servedRoot = path.resolve(process.env.E2E_ROOT || (fs.existsSync(path.join(projectRoot, 'dist', 'index.html')) ? 'dist' : '.'));
-const viewports = [375, 390, 393, 414, 430, 768, 1024, 1440];
-const deepLinks = ['#/home', '#/plans', '#/plan/dali', '#/itinerary/dali', '#/hotels/dali', '#/food', '#/wishlist', '#/map/dali', '#/checklist/dali', '#/budget/dali', '#/print'];
+const publicSite = process.env.QA_URL || '';
+const outputDirectory = path.join(projectRoot, 'output', 'playwright', 'album-after');
+const routes = [
+  { name: 'home', hash: '#/home', view: 'home' },
+  { name: 'itinerary', hash: '#/itinerary', view: 'itinerary' },
+  { name: 'stay-food', hash: '#/stay-food', view: 'stay-food' },
+  { name: 'summary', hash: '#/summary', view: 'summary' },
+  { name: 'notes', hash: '#/notes', view: 'notes' },
+  { name: 'print', hash: '#/print', view: 'print' }
+];
+const viewports = [
+  { name: '390x844', width: 390, height: 844, mobile: true },
+  { name: '1440x900', width: 1440, height: 900, mobile: false }
+];
+const edgeViewports = [
+  { name: '375x844', width: 375, height: 844, mobile: true },
+  { name: '430x844', width: 430, height: 844, mobile: true }
+];
+const plans = ['dali', 'tengchong', 'xishuangbanna'];
 const failures = [];
 let server;
 let browser;
 
-function messageError(message) {
+function fail(message) {
   failures.push(message);
   console.error('FAIL ' + message);
 }
 
+function browserExecutable() {
+  const candidates = [
+    process.env.CHROME_PATH,
+    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+    '/usr/bin/google-chrome',
+    '/usr/bin/chromium',
+    '/usr/bin/chromium-browser'
+  ].filter(Boolean);
+  return candidates.find((candidate) => fs.existsSync(candidate));
+}
+
 function startServer() {
   return new Promise((resolve, reject) => {
+    const servedRoot = path.join(projectRoot, 'dist');
     const child = spawn(process.execPath, [path.join(projectRoot, 'tooling', 'serve.mjs')], {
       cwd: projectRoot,
       env: { ...process.env, SERVE_ROOT: servedRoot, PORT: '0', HOST: '127.0.0.1' },
@@ -48,238 +74,311 @@ function startServer() {
   });
 }
 
-function browserExecutable() {
-  const candidates = [
-    process.env.CHROME_PATH,
-    '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
-    '/usr/bin/google-chrome',
-    '/usr/bin/chromium',
-    '/usr/bin/chromium-browser'
-  ].filter(Boolean);
-  return candidates.find((candidate) => fs.existsSync(candidate));
+async function launch() {
+  const options = { headless: true };
+  const executablePath = browserExecutable();
+  if (executablePath) options.executablePath = executablePath;
+  try {
+    return await chromium.launch(options);
+  } catch (error) {
+    if (!executablePath) throw new Error('Chromium is unavailable. Run npx playwright install chromium. ' + error.message);
+    delete options.executablePath;
+    return chromium.launch(options);
+  }
 }
 
-async function waitForApp(page) {
-  await page.waitForFunction(() => document.querySelector('#main')?.getAttribute('aria-busy') === 'false', null, { timeout: 20000 });
-  const ready = await page.locator('#main[aria-busy="false"]').count();
-  if (!ready) throw new Error('main did not finish loading');
+function routeUrl(base, hash) {
+  return base.replace(/\/$/, '/') + hash;
 }
 
-async function inspectPage(page, label, options = {}) {
-  const { screenshot = true } = options;
-  await waitForApp(page);
-  const bodyText = await page.locator('body').innerText();
-  if (!bodyText.includes('Yunnan Escape 2027')) messageError(label + ': page title text missing');
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1);
-  if (overflow) messageError(label + ': horizontal overflow');
-  if (screenshot) await page.screenshot({ path: path.join(outputDirectory, label + '.png'), fullPage: true });
+async function waitForRoute(page, view) {
+  await page.waitForSelector('#main[data-view="' + view + '"]', { timeout: 20000 });
+  await page.waitForFunction(() => document.querySelector('#main')?.getAttribute('aria-busy') !== 'true', null, { timeout: 20000 });
+}
+
+async function decodeAllImages(page, label) {
+  await page.evaluate(() => {
+    for (const image of document.images) {
+      image.loading = 'eager';
+      image.decoding = 'sync';
+      image.scrollIntoView({ block: 'center' });
+    }
+    window.scrollTo(0, 0);
+  });
+  try {
+    await page.waitForFunction(
+      () => [...document.images].every((image) => image.complete && image.naturalWidth > 0),
+      null,
+      { timeout: 10000 }
+    );
+  } catch {
+    fail(label + ': one or more source images did not decode');
+  }
+  await page.evaluate(() => window.scrollTo(0, 0));
+}
+
+async function expandAndScan(page, label) {
+  const detail = page.locator('details.day-details, details').first();
+  if (await detail.count()) {
+    const open = await detail.getAttribute('open');
+    if (open === null) await detail.locator('summary').first().click();
+  }
+  const forbidden = ['LOW-MEDIUM', 'low-medium', 'null', '待核实', '无法复核', '待补充', 'high-speed rail'];
+  const text = await page.locator('body').innerText();
+  const hits = forbidden.filter((term) => text.includes(term));
+  if (hits.length) fail(label + ': forbidden user-facing language ' + hits.join(', '));
+}
+
+async function assertLayout(page, viewportName, routeName) {
+  const result = await page.evaluate(() => {
+    const mobile = document.querySelector('.mobile-nav');
+    const desktop = document.querySelector('.desktop-nav');
+    const visible = (element) => Boolean(element && getComputedStyle(element).display !== 'none' && getComputedStyle(element).visibility !== 'hidden');
+    const images = [...document.images].filter((image) => image.offsetParent !== null);
+    return {
+      width: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      headerVisible: [...document.querySelectorAll('header')].some(visible),
+      mobileNavVisible: visible(mobile),
+      desktopNavVisible: visible(desktop),
+      imageCount: images.length,
+      imagesDecoded: images.every((image) => image.complete && image.naturalWidth > 0),
+      legacySelectors: ['#rank-list', '.ranking-row', '[data-field]', '[data-action]', '[data-weight]', '[data-budget]']
+        .filter((selector) => document.querySelector(selector)),
+      legacyText: ['目的地决策中心', '归一化权重', '滑块数值', '综合第'].filter((text) => document.body.innerText.includes(text))
+    };
+  });
+  if (result.width > result.innerWidth + 1) fail(viewportName + '/' + routeName + ': horizontal overflow');
+  if (!result.headerVisible) fail(viewportName + '/' + routeName + ': header is hidden');
+  if (viewportName !== '1440x900' && !result.mobileNavVisible) fail(viewportName + '/' + routeName + ': mobile nav is hidden');
+  if (viewportName === '1440x900' && result.mobileNavVisible) fail(viewportName + '/' + routeName + ': mobile nav is visible on desktop');
+  if (viewportName === '1440x900' && !result.desktopNavVisible) fail(viewportName + '/' + routeName + ': desktop nav is hidden');
+  if (result.imageCount && !result.imagesDecoded) fail(viewportName + '/' + routeName + ': visible image did not decode');
+  if (result.legacySelectors.length) fail(viewportName + '/' + routeName + ': legacy selectors ' + result.legacySelectors.join(', '));
+  if (result.legacyText.length) fail(viewportName + '/' + routeName + ': legacy text ' + result.legacyText.join(', '));
+}
+
+async function choosePlan(page, routeName) {
+  const choices = page.locator('button[data-choice-plan]');
+  const count = await choices.count();
+  if (count < 3) {
+    fail(routeName + ': expected three [data-choice-plan] controls');
+    return;
+  }
+  for (const plan of plans) {
+    const choice = page.locator('button[data-choice-plan="' + plan + '"]').first();
+    if (!(await choice.count())) {
+      fail(routeName + ': missing plan choice ' + plan);
+      continue;
+    }
+    await choice.click();
+    const active = await page.locator('#main').getAttribute('data-active-plan');
+    if (active !== plan) fail(routeName + ': active plan did not become ' + plan);
+  }
+  await page.locator('button[data-choice-plan="dali"]').first().click();
+}
+
+async function captureHomePlanLinks(page, base, viewportName) {
+  const links = page.locator('.plan-card-link');
+  if (await links.count() < 3) {
+    fail(viewportName + '/home: expected three .plan-card-link controls');
+    return;
+  }
+  for (const plan of plans) {
+    const link = page.locator('.plan-card-link[data-choice-plan="' + plan + '"]').first();
+    if (!(await link.count())) {
+      fail(viewportName + '/home: missing plan card link ' + plan);
+      continue;
+    }
+    const href = await link.getAttribute('href');
+    if (!href || !href.includes('#/itinerary')) fail(viewportName + '/home: plan card link does not target itinerary');
+    await link.click();
+    await waitForRoute(page, 'itinerary');
+    await decodeAllImages(page, viewportName + '/home-' + plan);
+    if (await page.locator('#main').getAttribute('data-active-plan') !== plan) fail(viewportName + '/home: click did not activate ' + plan);
+    await page.screenshot({
+      path: path.join(outputDirectory, viewportName, 'home-choice-' + plan + '.png'),
+      fullPage: false
+    });
+    await page.goto(routeUrl(base, '#/home'), { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForRoute(page, 'home');
+  }
+}
+
+async function visit(page, base, route, viewportName) {
+  await page.goto(routeUrl(base, route.hash), { waitUntil: 'domcontentloaded', timeout: 30000 });
+  await waitForRoute(page, route.view);
+  await decodeAllImages(page, viewportName + '/' + route.name);
+  if (route.view === 'home') await captureHomePlanLinks(page, base, viewportName);
+  await expandAndScan(page, viewportName + '/' + route.name);
+  await assertLayout(page, viewportName, route.name);
+  if (['itinerary', 'stay-food', 'summary'].includes(route.view)) await choosePlan(page, route.name);
+  if (route.view === 'print' && await page.locator('.print-cover img').count()) {
+    const decoded = await page.locator('.print-cover img').first().evaluate((image) => image.complete && image.naturalWidth > 0);
+    if (!decoded) fail(viewportName + '/print: print cover did not decode');
+  }
 }
 
 async function run() {
-  const started = await startServer();
-  server = started.child;
-  browser = await (async () => {
-    const options = { headless: true };
-    const executablePath = browserExecutable();
-    if (executablePath) options.executablePath = executablePath;
-    try {
-      return await chromium.launch(options);
-    } catch (error) {
-      if (!executablePath) throw new Error('Chromium is unavailable. Run npx playwright install chromium. ' + error.message);
-      delete options.executablePath;
-      return chromium.launch(options);
-    }
-  })();
-
-  for (const width of viewports) {
-    const page = await browser.newPage({ viewport: { width, height: 900 } });
-    const pageErrors = [];
-    const consoleErrors = [];
-    const localRequestFailures = [];
-    page.on('pageerror', (error) => pageErrors.push(error.message));
-    page.on('console', (message) => {
-      if (message.type() === 'error') consoleErrors.push(message.text());
+  const started = publicSite ? null : await startServer();
+  server = started?.child;
+  const base = publicSite || started.url;
+  fs.mkdirSync(outputDirectory, { recursive: true });
+  browser = await launch();
+  for (const viewport of viewports) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: viewport.mobile,
+      hasTouch: viewport.mobile,
+      permissions: ['clipboard-read', 'clipboard-write']
     });
-    page.on('requestfailed', (request) => {
-      const url = request.url();
-      if (url.startsWith(started.url) && !/\.(?:jpg|jpeg|png|webp|gif|svg)(?:\?|$)/i.test(url)) {
-        localRequestFailures.push(url + ' ' + (request.failure()?.errorText || 'failed'));
-      }
-    });
-    try {
-      await page.goto(started.url + 'index.html#/home', { waitUntil: 'domcontentloaded' });
-      await inspectPage(page, 'home-' + width);
-      if (await page.locator('.nav-item').count()) {
-        await page.locator('.nav-item').first().click();
-        await waitForApp(page);
-      }
-      if (await page.locator('.plan-card').count() < 3) messageError('home-' + width + ': fewer than three plan cards');
-      if (await page.locator('[data-field="days"]').count()) {
-        const days = page.locator('[data-field="days"]').first();
-        for (const option of ['7', '8', '9']) {
-          if (await days.locator('option[value="' + option + '"]').count()) {
-            await days.selectOption(option);
-            await waitForApp(page);
-          }
+    await context.addInitScript(() => {
+      try {
+        if (navigator.clipboard) {
+          Object.defineProperty(navigator.clipboard, 'writeText', {
+            configurable: true,
+            value: async () => { throw new Error('clipboard stub'); }
+          });
         }
+      } catch {}
+    });
+    const page = await context.newPage();
+    const runtimeErrors = [];
+    page.on('pageerror', (error) => runtimeErrors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') runtimeErrors.push(message.text());
+    });
+    for (const route of routes) {
+      try {
+        await visit(page, base, route, viewport.name);
+        await page.screenshot({
+          path: path.join(outputDirectory, viewport.name, route.name + '.png'),
+          fullPage: false
+        });
+      } catch (error) {
+        fail(viewport.name + '/' + route.name + ': ' + error.message);
       }
-      if (await page.locator('[data-weight]').count()) {
-        await page.locator('[data-weight]').first().fill('28');
-        if (!(await page.locator('#rank-list').count())) messageError('home-' + width + ': ranking list missing after weight input');
-      }
-      if (await page.locator('[data-action="wish"]').count()) {
-        await page.locator('[data-action="wish"]').first().click();
-        await waitForApp(page);
-      }
-      await page.evaluate(() => localStorage.setItem('__yunnan_e2e_marker', 'ok'));
-      await page.reload({ waitUntil: 'domcontentloaded' });
-      await waitForApp(page);
-      const marker = await page.evaluate(() => localStorage.getItem('__yunnan_e2e_marker'));
-      if (marker !== 'ok') messageError('home-' + width + ': localStorage did not persist');
-      if (pageErrors.length) messageError('home-' + width + ': ' + pageErrors.join(' | '));
-      if (consoleErrors.length) messageError('home-' + width + ': console errors ' + consoleErrors.join(' | '));
-      if (localRequestFailures.length) messageError('home-' + width + ': local request failures ' + localRequestFailures.join(' | '));
-    } catch (error) {
-      messageError('home-' + width + ': ' + error.message);
-    } finally {
-      await page.close();
     }
+    if (runtimeErrors.length) fail(viewport.name + ': runtime errors ' + runtimeErrors.join(' | '));
+    await context.close();
   }
 
-  const deepPage = await browser.newPage({ viewport: { width: 390, height: 900 } });
-  const deepErrors = [];
-  deepPage.on('pageerror', (error) => deepErrors.push(error.message));
-  const expandedDeepLinks = [...deepLinks, '#/plan/tengchong', '#/plan/xishuangbanna'];
-  for (const hash of expandedDeepLinks) {
+  for (const viewport of edgeViewports) {
+    const context = await browser.newContext({
+      viewport: { width: viewport.width, height: viewport.height },
+      isMobile: true,
+      hasTouch: true
+    });
+    const page = await context.newPage();
     try {
-      await deepPage.goto(started.url + 'index.html' + hash, { waitUntil: 'domcontentloaded' });
-      await inspectPage(deepPage, 'route-' + hash.slice(2).replaceAll('/', '-'), { screenshot: true });
+      await page.goto(routeUrl(base, '#/home'), { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await waitForRoute(page, 'home');
+      await decodeAllImages(page, viewport.name + '/home');
+      await expandAndScan(page, viewport.name + '/home');
+      await assertLayout(page, viewport.name, 'home');
     } catch (error) {
-      messageError('deep link ' + hash + ': ' + error.message);
+      fail(viewport.name + '/home: ' + error.message);
+    } finally {
+      await context.close();
     }
   }
-  if (deepErrors.length) messageError('deep links: ' + deepErrors.join(' | '));
 
-  try {
-    await deepPage.goto(started.url + 'index.html#/itinerary/dali', { waitUntil: 'domcontentloaded' });
-    await waitForApp(deepPage);
-    const firstDay = deepPage.locator('details.day').first();
-    if (await firstDay.count()) {
-      await firstDay.locator('summary').first().click();
-      await deepPage.screenshot({ path: path.join(outputDirectory, 'itinerary-dali-day1.png'), fullPage: true });
-    } else {
-      messageError('itinerary: no expandable day found');
-    }
-  } catch (error) {
-    messageError('itinerary day open: ' + error.message);
-  }
-
-  try {
-    for (const days of ['7', '8', '9']) {
-      const dayPage = deepPage.locator('[data-field="days"]').first();
-      if (!(await dayPage.count())) {
-        messageError('days: selector missing for ' + days);
-        break;
+  const context = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    permissions: ['clipboard-read', 'clipboard-write']
+  });
+  await context.addInitScript(() => {
+    try {
+      if (navigator.clipboard) {
+        Object.defineProperty(navigator.clipboard, 'writeText', {
+          configurable: true,
+          value: async () => { throw new Error('clipboard stub'); }
+        });
       }
-      await dayPage.selectOption(days);
-      await waitForApp(deepPage);
-      const dayCount = await deepPage.locator('details.day').count();
-      if (dayCount !== Number(days)) messageError('days: expected ' + days + ' details, found ' + dayCount);
-    }
-  } catch (error) {
-    messageError('days switch: ' + error.message);
-  }
+    } catch {}
+  });
+  const page = await context.newPage();
+  const runtimeErrors = [];
+  page.on('pageerror', (error) => runtimeErrors.push(error.message));
+  page.on('console', (message) => {
+    if (message.type() === 'error') runtimeErrors.push(message.text());
+  });
 
   try {
-    await deepPage.goto(started.url + 'index.html#/budget/dali', { waitUntil: 'domcontentloaded' });
-    await waitForApp(deepPage);
-    const budgetInput = deepPage.locator('[data-budget]').first();
-    if (!(await budgetInput.count())) {
-      messageError('budget: editable amount missing');
-    } else {
-      const budgetId = await budgetInput.getAttribute('data-budget');
-      await budgetInput.fill('1234');
-      await deepPage.waitForTimeout(100);
-      const stored = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
-      const budgetEntries = Object.values(stored.budget || {});
-      const hasOverride = budgetEntries.some((entry) => Number(entry?.overrides?.[budgetId]) === 1234);
-      if (!hasOverride) messageError('budget: edit was not persisted');
-      await deepPage.locator('[data-action="budget-reset"]').click();
-      const resetState = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
-      const hasResetOverride = Object.values(resetState.budget || {}).some((entry) => entry?.overrides && Object.prototype.hasOwnProperty.call(entry.overrides, budgetId));
-      if (hasResetOverride) messageError('budget: reset did not clear override');
-    }
-  } catch (error) {
-    messageError('budget flow: ' + error.message);
-  }
-
-  try {
-    await deepPage.goto(started.url + 'index.html#/plans', { waitUntil: 'domcontentloaded' });
-    await waitForApp(deepPage);
-    const planWishButton = deepPage.locator('[data-action="wish"]').first();
-    if (!(await planWishButton.count())) messageError('wishlist: no plan wish button found');
-    else await planWishButton.click();
-    const storedWishState = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
-    if (!Object.keys(storedWishState.wishes || {}).length) messageError('wishlist: click was not persisted');
-    await deepPage.goto(started.url + 'index.html#/wishlist', { waitUntil: 'domcontentloaded' });
-    await waitForApp(deepPage);
-    if (!(await deepPage.locator('[data-field="wish-status"]').count())) messageError('wishlist: saved item status control missing');
-    const rank = deepPage.locator('[data-field="vote-rank"]').first();
-    if (await rank.count() && await rank.locator('option:not([value=""])').count()) {
-      await rank.selectOption({ index: 1 });
-    }
-    await deepPage.locator('[data-action="share"]').click();
-    await deepPage.waitForSelector('[data-action="copy"]', { timeout: 5000 });
-    const shareText = await deepPage.locator('#copy-text').inputValue();
-    if (!shareText.includes('#/wishlist/')) messageError('share: generated text is not a wishlist link');
-    const partnerPage = await browser.newPage({ viewport: { width: 390, height: 900 } });
-    await partnerPage.goto(shareText, { waitUntil: 'domcontentloaded' });
-    await waitForApp(partnerPage);
-    if (!(await partnerPage.locator('[data-action="accept-share"]').count())) messageError('share: partner preview did not open');
+    await visit(page, base, routes[0], '390x844');
+    const favorite = page.locator('[data-favorite]').first();
+    if (!(await favorite.count())) fail('favorites: no [data-favorite] control');
     else {
-      await partnerPage.locator('[data-action="accept-share"]').click();
-      await waitForApp(partnerPage);
-      if (!(await partnerPage.getByText('两人选择对比').count())) messageError('share: partner merge did not render');
+      const id = await favorite.getAttribute('data-favorite');
+      await favorite.click();
+      if (await favorite.getAttribute('aria-pressed') !== 'true') fail('favorites: ' + id + ' did not become pressed');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      await waitForRoute(page, 'home');
+      if (await page.locator('[data-favorite="' + id + '"]').getAttribute('aria-pressed') !== 'true') fail('favorites: state did not persist after reload');
     }
-    await partnerPage.close();
   } catch (error) {
-    messageError('wishlist/share flow: ' + error.message);
+    fail('favorites flow: ' + error.message);
   }
-  await deepPage.close();
 
-  const offline = path.join(projectRoot, 'deliverables', 'Yunnan_Escape_2027_Offline.html');
-  if (fs.existsSync(offline)) {
-    const offlinePage = await browser.newPage({ viewport: { width: 390, height: 900 } });
-    try {
-      await offlinePage.goto('file://' + offline + '#/home', { waitUntil: 'domcontentloaded' });
-      await inspectPage(offlinePage, 'offline-390', { screenshot: true });
-    } catch (error) {
-      messageError('offline: ' + error.message);
-    } finally {
-      await offlinePage.close();
+  try {
+    await visit(page, base, routes.find((route) => route.name === 'summary'), '390x844');
+    await page.screenshot({ path: path.join(outputDirectory, '390x844', 'summary-before-copy.png'), fullPage: false });
+    const reply = page.locator('[data-copy-reply]').first();
+    if (!(await reply.count())) fail('copy reply: no [data-copy-reply] control');
+    else {
+      await reply.click();
+      const fallback = page.locator('#reply-text:visible');
+      if (!(await fallback.count())) fail('copy reply: clipboard fallback did not open');
+      await page.screenshot({ path: path.join(outputDirectory, '390x844', 'summary-after-copy.png'), fullPage: false });
+      const closeReply = page.locator('[data-close-overlay]').first();
+      if (await closeReply.count()) await closeReply.click();
     }
-  } else {
-    messageError('offline deliverable is missing');
+  } catch (error) {
+    fail('copy reply flow: ' + error.message);
   }
+
+  try {
+    await visit(page, base, routes.find((route) => route.name === 'summary'), '390x844');
+    for (const tier of ['value', 'balanced', 'premium']) {
+      const control = page.locator('[data-tier="' + tier + '"]').first();
+      if (!(await control.count())) {
+        fail('tier: missing ' + tier);
+        continue;
+      }
+      await control.click();
+      if (await control.getAttribute('aria-pressed') !== 'true') fail('tier: ' + tier + ' is not pressed');
+    }
+  } catch (error) {
+    fail('tier flow: ' + error.message);
+  }
+  if (runtimeErrors.length) fail('interactive flows: runtime errors ' + runtimeErrors.join(' | '));
+  await context.close();
 }
 
 try {
   await run();
 } catch (error) {
-  messageError(error.message);
+  fail(error.message);
 } finally {
   await browser?.close();
-  if (server && !server.killed) server.kill('SIGTERM');
+  if (server && server.exitCode === null) {
+    server.kill('SIGTERM');
+    setTimeout(() => {
+      if (server && server.exitCode === null) server.kill('SIGKILL');
+    }, 1000).unref();
+  }
 }
 
 const summary = {
-  servedRoot: path.relative(projectRoot, servedRoot) || '.',
+  publicSite: Boolean(publicSite),
+  routes: routes.map((route) => route.hash),
   viewports,
-  deepLinks,
   failures,
   passed: failures.length === 0,
   generatedAt: new Date().toISOString()
 };
 fs.writeFileSync(path.join(outputDirectory, 'smoke-summary.json'), JSON.stringify(summary, null, 2) + '\n');
 if (failures.length) process.exit(1);
-console.log('e2e: OK (' + viewports.length + ' viewports, ' + deepLinks.length + ' deep links)');
+console.log('album smoke: OK (' + routes.length + ' routes, ' + viewports.length + ' viewports)');
