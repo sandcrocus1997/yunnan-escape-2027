@@ -191,7 +191,7 @@ export function tripDates(days = 8) {
     days: count,
     nights: count - 1,
     startDate: dates[0].date,
-    endDate: dates.at(-1).date,
+    endDate: dates[dates.length - 1].date,
     dates,
   };
 }
@@ -432,6 +432,9 @@ export function validateBackup(raw, catalog = null) {
               if (!safeKey(overrideId) || !finiteNumber(amount) || amount < 0 || amount > 100000000) errors.push(`budget.${id}.overrides 含无效值: ${overrideId}`);
             }
           }
+        }
+        if (isObject(value) && 'selectedId' in value) {
+          if (typeof value.selectedId !== 'string' || (ids && !ids.has(value.selectedId))) errors.push(`${field}.${id}.selectedId 无效`);
         }
       }
     }

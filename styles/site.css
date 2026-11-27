@@ -11,9 +11,9 @@
   --gap: clamp(1.15rem, 4vw, 4.5rem);
   --max: 77rem;
   --body:
-    "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", "Hiragino Sans GB",
+    'Microsoft YaHei', 'PingFang SC', 'Noto Sans CJK SC', 'Hiragino Sans GB',
     sans-serif;
-  --display: Georgia, "Times New Roman", serif;
+  --display: Georgia, 'Times New Roman', serif;
 }
 *,
 *::before,
@@ -39,8 +39,8 @@ textarea {
 }
 button,
 select,
-input[type="range"],
-input[type="checkbox"],
+input[type='range'],
+input[type='checkbox'],
 summary {
   cursor: pointer;
 }
@@ -192,7 +192,7 @@ small,
   min-height: 0;
 }
 .hero::after {
-  content: "";
+  content: '';
   grid-area: 1/1;
   z-index: -1;
   background: linear-gradient(
@@ -386,8 +386,8 @@ small,
   background: var(--sand);
   color: var(--green);
 }
-.button[aria-pressed="true"],
-.button[aria-current="true"] {
+.button[aria-pressed='true'],
+.button[aria-current='true'] {
   background: var(--green);
   color: white;
 }
@@ -435,7 +435,7 @@ small,
 .field input,
 .field select,
 .field textarea,
-input[type="file"] {
+input[type='file'] {
   width: 100%;
   min-width: 0;
   min-height: 44px;
@@ -445,11 +445,11 @@ input[type="file"] {
   padding: 0.4rem 0.55rem;
   color: var(--ink);
 }
-.field input[type="range"] {
+.field input[type='range'] {
   padding: 0.1rem 0;
   accent-color: var(--green);
 }
-.field input[type="checkbox"] {
+.field input[type='checkbox'] {
   width: 1.35rem;
   min-height: 1.35rem;
   accent-color: var(--green);
@@ -532,7 +532,7 @@ input[type="file"] {
   font-size: 0.81rem;
   border-top: 2px solid transparent;
 }
-.nav-item[aria-current="page"] {
+.nav-item[aria-current='page'] {
   color: var(--green);
   border-color: var(--green);
   font-weight: 700;
@@ -915,7 +915,7 @@ input[type="file"] {
 .photo-credit {
   display: block;
   min-height: 0;
-  padding: .55rem var(--gap);
+  padding: 0.55rem var(--gap);
 }
 .print-cover {
   max-width: 35rem;
@@ -935,6 +935,15 @@ input[type="file"] {
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: .28em;
+  gap: 0.28em;
   min-height: 44px;
+}
+@media print {
+  .print-cover { max-width: 27rem; }
+  .print-days { padding-left: 1.4rem; }
+  .print-days li { break-inside: avoid; margin-bottom: .45rem; }
+}
+@media print {
+  h2, h3 { break-after: avoid; }
+  figure { break-inside: avoid; }
 }

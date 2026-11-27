@@ -11,8 +11,8 @@
     "build": "node tooling/build.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
     "artifacts": "node tooling/generate-artifacts.mjs",
-    "test": "npm run validate && npm run artifacts && npm run build && npm run test:e2e",
-    "ci": "npm run validate && npm run artifacts && npm run build && npm run test:e2e"
+    "test": "npm run validate && node --test tests/core.test.mjs tests/data.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs",
+    "ci": "npm run validate && node --test tests/core.test.mjs tests/data.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs"
   },
   "engines": {
     "node": ">=20"

@@ -105,9 +105,46 @@ test('share round trip is URL safe, bounded, and strips partner/private state', 
   assert.equal(decoded.wishes['hotel-a'].note, '');
 });
 
+test('share payload uses compact wish tuples and preserves sparse vote positions', () => {
+  const state = defaultState();
+  state.votes.ranking = [null, 'plan-b', null];
+  state.wishes = {
+    'hotel-a': { status: 'must', note: '不应进入链接', done: true },
+    'hotel-b': { status: 'unset', note: '不应进入链接', done: false },
+  };
+  const token = encodeShare(state);
+  const decoded = decodeShare(token);
+  assert.deepEqual(decoded.votes.ranking, [null, 'plan-b', null]);
+  assert.equal(decoded.wishes['hotel-a'].note, '');
+  assert.equal(decoded.wishes['hotel-b'], undefined);
+  const payload = JSON.parse(Buffer.from(token.replace(/-/g, '+').replace(/_/g, '/') + '='.repeat((4 - token.length % 4) % 4), 'base64').toString('utf8'));
+  assert.ok(Array.isArray(payload.w));
+  assert.deepEqual(payload.w[0], ['hotel-a', 'm', 1]);
+});
+
 test('share decoder rejects malformed and oversized tokens', () => {
   assert.throws(() => decodeShare('not-a-valid-token'), /分享数据/);
   assert.throws(() => decodeShare('a'.repeat(SHARE_MAX_LENGTH + 1)), /长度/);
+  const unknownField = Buffer.from(JSON.stringify({ v: 1, p: '', d: 8, x: 1 })).toString('base64url');
+  assert.throws(() => decodeShare(unknownField), /未知字段/);
+  assert.throws(() => decodeShare('abc$def'), /非法字符/);
+});
+
+test('backup validation rejects prototype keys and recursive partner snapshots', () => {
+  const reserved = JSON.parse('{"version":1,"wishes":{"__proto__":{"status":"must"}}}');
+  assert.equal(validateBackup(reserved).ok, false);
+  const recursive = defaultState();
+  recursive.partner = defaultState();
+  recursive.partner.partner = defaultState();
+  assert.equal(validateBackup(recursive).ok, false);
+});
+
+test('catalog composites are exact when any composite keys are supplied', () => {
+  const catalog = { others: [{ id: 'plan-a:stay-a' }, { id: 'plan-a:1:breakfast' }, { id: 'plan-a:8:balanced' }, { id: 'rail-a' }] };
+  const valid = validateBackup({ version: 1, hotels: { 'plan-a:stay-a': 'hotel-a' }, meals: { 'plan-a:1:breakfast': 'meal-a' }, budget: { 'plan-a:8:balanced': { overrides: { row: 100 }, selectedId: 'rail-a' } } }, catalog);
+  assert.equal(valid.ok, true);
+  const invalid = validateBackup({ version: 1, hotels: { 'plan-b:stay-a': 'hotel-a' } }, catalog);
+  assert.equal(invalid.ok, false);
 });
 
 test('compareWishes separates common, exclusive and conflicting choices', () => {

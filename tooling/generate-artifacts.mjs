@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import QRCode from 'qrcode';
 import { chromium } from 'playwright';
 
@@ -33,21 +33,25 @@ function imageData(fileName) {
   return 'data:' + mime + ';base64,' + fs.readFileSync(filePath).toString('base64');
 }
 
+const imageRegistry = readJson('data/images.json', []);
+
 function coverFor(planId) {
-  const names = {
-    dali: 'dali-erhai.jpg',
-    tengchong: 'tengchong-rehai.jpg',
-    xishuangbanna: 'xishuangbanna-tropical.jpg'
-  };
-  return imageData(names[planId] || 'hero.jpg') || imageData('hero.jpg');
+  if (!planId) return imageRegistry.find(photo => photo.id === 'hero');
+  return imageRegistry.find(photo => photo.id === `cover-${planId}`)
+    || imageRegistry.find(photo => photo.cityId === planId && photo.kind === 'cover')
+    || imageRegistry.find(photo => photo.id === 'hero');
 }
 
 function budget(plan) {
-  const rows = plan?.budgets?.balanced || [];
-  return rows.reduce((summary, row) => {
-    const amount = Number(row.amount ?? ((Number(row.low) || 0) + (Number(row.high) || 0)) / 2);
-    return summary + (Number.isFinite(amount) ? amount : 0);
-  }, 0);
+  const total = {low:0,high:0};
+  for (const row of plan.budgets?.balanced || []) {
+    if (row.id === 'rental' && !row.amount) continue;
+    const nights = plan.days.filter(day => day.stayId === row.stayId).length;
+    const times = row.perNight ? nights : row.perDay ? plan.days.length : 1;
+    total.low += times * (row.nightlyLow ?? row.dailyLow ?? row.low ?? row.amount ?? 0);
+    total.high += times * (row.nightlyHigh ?? row.dailyHigh ?? row.high ?? row.amount ?? 0);
+  }
+  return `¥${Math.round(total.low).toLocaleString('zh-CN')}–¥${Math.round(total.high).toLocaleString('zh-CN')}`;
 }
 
 function svgDocument(content, width, height) {
@@ -78,26 +82,6 @@ async function launchBrowser() {
   }
 }
 
-function printDocument(plans) {
-  const sections = plans.slice(0, 3).map((plan, index) => {
-    const days = (plan.days || []).map((day, dayIndex) => {
-      return '<li><strong>Day ' + (dayIndex + 1) + ' · ' + escapeXml(day.title || day.theme || '') + '</strong><br>' +
-        escapeXml(day.summary || day.detail || day.city || '') + '</li>';
-    }).join('');
-    const highlights = (plan.highlights || []).slice(0, 4).map((item) => '<li>' + escapeXml(item) + '</li>').join('');
-    return '<section><p class="kicker">方案 ' + (index + 1) + ' · 昆明＋' + escapeXml(plan.city || plan.id) + '</p>' +
-      '<h1>' + escapeXml(plan.name || '云南双城方案') + '</h1>' +
-      '<p class="lead">' + escapeXml(plan.theme || plan.summary || '') + '</p>' +
-      '<p>' + escapeXml(plan.summary || '') + '</p>' +
-      '<h2>核心体验</h2><ul>' + highlights + '</ul>' +
-      '<h2>每日安排</h2><ol>' + days + '</ol></section>';
-  }).join('');
-  return '<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><style>' +
-    '@page{size:A4;margin:16mm}body{font-family:Arial,"Microsoft YaHei",sans-serif;color:#252b28;line-height:1.6}section{break-after:page}section:last-child{break-after:auto}.kicker{color:#777b77;letter-spacing:.12em;text-transform:uppercase;font-size:11px}.lead{font-size:18px;color:#34483f}h1{font-size:28px;margin:.2em 0}h2{font-size:16px;border-bottom:1px solid #c7ab8a;padding-bottom:4px;margin-top:20px}ul,ol{padding-left:22px}li{margin:5px 0}</style></head><body>' +
-    '<p class="kicker">YUNNAN ESCAPE 2027 · 山野、烟火与慢时光</p>' + sections +
-    '</body></html>';
-}
-
 async function generateRasterAndPdf(plans) {
   const browser = await launchBrowser();
   try {
@@ -116,37 +100,51 @@ async function generateRasterAndPdf(plans) {
       await page.locator('img').screenshot({ path: item.target });
     }
     const printPage = await browser.newPage({ viewport: { width: 1240, height: 1754 } });
-    await printPage.setContent(printDocument(plans));
-    await printPage.pdf({ path: path.join(output, 'Yunnan_Escape_2027_Print.pdf'), format: 'A4', printBackground: true, margin: { top: '0', right: '0', bottom: '0', left: '0' } });
+    const offlinePage = pathToFileURL(path.join(output, 'Yunnan_Escape_2027_Offline.html'));
+    offlinePage.hash = '/print?days=8';
+    await printPage.goto(offlinePage.href);
+    await printPage.locator('#main[aria-busy=false] .print-cover').first().waitFor();
+    await printPage.locator('.print-cover source').evaluateAll(sources => sources.forEach(source => source.remove()));
+    await printPage.locator('.print-cover img').evaluateAll(images => Promise.all(images.map(image => {
+      image.loading = 'eager';
+      return image.decode();
+    })));
+    await printPage.evaluate(() => document.fonts.ready);
+    await printPage.pdf({ path: path.join(output, 'Yunnan_Escape_2027_Print.pdf'), format: 'A4', preferCSSPageSize: true, printBackground: true });
     await printPage.close();
   } finally {
     await browser.close();
   }
 }
 
-function shareCard(plan, index) {
-  const image = coverFor(plan.id);
+function shareCard(plan, index, isCover = false) {
+  const asset = coverFor(isCover ? '' : plan.id);
+  const image = asset?.jpeg ? imageData(path.basename(asset.jpeg)) : '';
+  const imageCredit = escapeXml(`${asset?.title || ''} · ${asset?.author || ''} · ${asset?.license || ''} · 裁切`);
   const title = escapeXml(plan.name || '云南双城方案');
-  const city = escapeXml(plan.city || plan.id || '云南');
+  const city = escapeXml(isCover ? '揭阳 → 昆明 → 云南第二城' : `昆明 ＋ ${plan.city || plan.id}`);
   const theme = escapeXml(plan.theme || plan.summary || '山野、烟火与慢时光');
-  const amount = Math.round(budget(plan)).toLocaleString('zh-CN');
+  const highlights = escapeXml(isCover ? '滇池、温泉、湖山与热带暖冬' : (plan.highlights || []).slice(0, 3).join(' · '));
+  const amount = isCover ? '' : budget(plan);
   const imageNode = image ? '<image href="' + image + '" x="0" y="0" width="1080" height="760" preserveAspectRatio="xMidYMid slice"/>' : '<rect width="1080" height="760" fill="#789ba8"/>';
   const content = [
     '<rect width="1080" height="1350" fill="#f7f5f0"/>',
     imageNode,
     '<rect x="0" y="570" width="1080" height="190" fill="#252b28" fill-opacity=".48"/>',
     '<rect x="0" y="760" width="1080" height="590" fill="#f7f5f0"/>',
-    '<text x="72" y="95" fill="#f7f5f0" font-family="Arial, sans-serif" font-size="24" letter-spacing="5">YUNNAN ESCAPE 2027</text>',
-    '<text x="72" y="675" fill="#ffffff" font-family="Arial, sans-serif" font-size="52" font-weight="700">' + title + '</text>',
-    '<text x="72" y="840" fill="#34483f" font-family="Arial, sans-serif" font-size="34" font-weight="700">昆明 ＋ ' + city + '</text>',
-    '<text x="72" y="915" fill="#777b77" font-family="Arial, sans-serif" font-size="28">' + theme + '</text>',
+    '<text x="72" y="95" fill="#f7f5f0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="24" letter-spacing="5">YUNNAN ESCAPE 2027</text>',
+    '<text x="72" y="675" fill="#ffffff" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="52" font-weight="700">' + title + '</text>',
+    '<text x="72" y="840" fill="#34483f" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="34" font-weight="700">' + city + '</text>',
+    '<text x="72" y="915" fill="#777b77" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="28">' + theme + '</text>',
+    '<text x="72" y="963" fill="#34483f" font-size="22">' + highlights + '</text>',
     '<line x1="72" y1="1000" x2="1008" y2="1000" stroke="#c7ab8a" stroke-width="2"/>',
-    '<text x="72" y="1080" fill="#777b77" font-family="Arial, sans-serif" font-size="24">2027.01.16 — 2027.01.23 · 两人 · 8天7晚</text>',
-    '<text x="72" y="1190" fill="#252b28" font-family="Arial, sans-serif" font-size="32">均衡度假参考预算</text>',
-    '<text x="72" y="1260" fill="#34483f" font-family="Arial, sans-serif" font-size="48" font-weight="700">¥' + amount + '</text>',
-    '<text x="1008" y="1260" text-anchor="end" fill="#777b77" font-family="Arial, sans-serif" font-size="22">方案 ' + (index + 1) + ' / 3</text>'
+    '<text x="72" y="1080" fill="#777b77" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="24">2027.01.16 — 2027.01.23 · 两人 · 8天7晚</text>',
+    isCover ? '' : '<text x="72" y="1190" fill="#252b28" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="32">均衡度假参考预算</text>',
+    isCover ? '' : '<text x="72" y="1260" fill="#34483f" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="48" font-weight="700">' + amount + '</text>',
+    isCover ? '' : '<text x="1008" y="1260" text-anchor="end" fill="#777b77" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="22">方案 ' + (index + 1) + ' / 3</text>',
+    '<text x="72" y="1320" fill="#555f57" font-size="20">' + imageCredit + '</text>'
   ].join('');
-  return svgDocument(content, 1080, 1350);
+  return svgDocument('<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif">' + content + '</g>', 1080, 1350);
 }
 
 const source = readJson('data/itineraries.json', { plans: [] });
@@ -157,7 +155,7 @@ plans.slice(0, 3).forEach((plan, index) => {
 });
 
 const first = plans[0];
-const cover = shareCard({ ...first, name: '山野、烟火与慢时光', theme: '我们的云南双城度假计划' }, 0);
+const cover = shareCard({ ...first, name: '山野、烟火与慢时光', theme: '我们的云南双城度假计划' }, 0, true);
 fs.writeFileSync(path.join(output, 'cover.svg'), cover);
 
 const siteUrl = process.env.YUNNAN_PUBLIC_URL || process.env.PUBLIC_SITE_URL || '';
@@ -169,7 +167,9 @@ if (siteUrl && verified) {
 } else {
   const qrPath = path.join(output, 'website-qr.svg');
   if (fs.existsSync(qrPath)) fs.rmSync(qrPath);
-  console.log('artifacts: cards and cover generated; QR withheld until YUNNAN_PUBLIC_URL is verified');
+  const checkedQr = path.join(root,'assets','site-qr.png');
+  if (fs.existsSync(checkedQr)) fs.copyFileSync(checkedQr,path.join(output,'Yunnan_Escape_2027_QR.png'));
+  else console.log('artifacts: cards and cover generated; QR withheld until the site is verified');
 }
 
 await generateRasterAndPdf(plans);

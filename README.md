@@ -4,6 +4,8 @@
 
 从揭阳飞昆明。三套第二城方案分别为大理、腾冲、西双版纳。2027 年 1 月 16 日出发，默认 8 天 7 晚，可切换 7 或 9 天。站点以微信内阅读为主，提供候选城市评分、逐日行程、住宿和美食选择、预算、地图和旅行准备。
 
+[打开旅行网站](https://sandcrocus1997.github.io/yunnan-escape-2027/) · [准备与资料下载](https://sandcrocus1997.github.io/yunnan-escape-2027/#/sources)
+
 ## 使用方式
 
 - 比较三套方案。切换 7／8／9 天后，返程日期、住宿晚数和估算成本随行程调整。
@@ -18,6 +20,8 @@ npm ci
 npx playwright install chromium webkit
 npm run dev
 npm test
+node --test tests/core.test.mjs tests/data.test.mjs
+node tests/flows.mjs
 ```
 
 ## 内容维护

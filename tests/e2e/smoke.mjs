@@ -149,15 +149,102 @@ async function run() {
   const deepPage = await browser.newPage({ viewport: { width: 390, height: 900 } });
   const deepErrors = [];
   deepPage.on('pageerror', (error) => deepErrors.push(error.message));
-  for (const hash of deepLinks) {
+  const expandedDeepLinks = [...deepLinks, '#/plan/tengchong', '#/plan/xishuangbanna'];
+  for (const hash of expandedDeepLinks) {
     try {
       await deepPage.goto(started.url + 'index.html' + hash, { waitUntil: 'domcontentloaded' });
-      await inspectPage(deepPage, 'route-' + hash.slice(2).replaceAll('/', '-'), { screenshot: false });
+      await inspectPage(deepPage, 'route-' + hash.slice(2).replaceAll('/', '-'), { screenshot: true });
     } catch (error) {
       messageError('deep link ' + hash + ': ' + error.message);
     }
   }
   if (deepErrors.length) messageError('deep links: ' + deepErrors.join(' | '));
+
+  try {
+    await deepPage.goto(started.url + 'index.html#/itinerary/dali', { waitUntil: 'domcontentloaded' });
+    await waitForApp(deepPage);
+    const firstDay = deepPage.locator('details.day').first();
+    if (await firstDay.count()) {
+      await firstDay.locator('summary').first().click();
+      await deepPage.screenshot({ path: path.join(outputDirectory, 'itinerary-dali-day1.png'), fullPage: true });
+    } else {
+      messageError('itinerary: no expandable day found');
+    }
+  } catch (error) {
+    messageError('itinerary day open: ' + error.message);
+  }
+
+  try {
+    for (const days of ['7', '8', '9']) {
+      const dayPage = deepPage.locator('[data-field="days"]').first();
+      if (!(await dayPage.count())) {
+        messageError('days: selector missing for ' + days);
+        break;
+      }
+      await dayPage.selectOption(days);
+      await waitForApp(deepPage);
+      const dayCount = await deepPage.locator('details.day').count();
+      if (dayCount !== Number(days)) messageError('days: expected ' + days + ' details, found ' + dayCount);
+    }
+  } catch (error) {
+    messageError('days switch: ' + error.message);
+  }
+
+  try {
+    await deepPage.goto(started.url + 'index.html#/budget/dali', { waitUntil: 'domcontentloaded' });
+    await waitForApp(deepPage);
+    const budgetInput = deepPage.locator('[data-budget]').first();
+    if (!(await budgetInput.count())) {
+      messageError('budget: editable amount missing');
+    } else {
+      const budgetId = await budgetInput.getAttribute('data-budget');
+      await budgetInput.fill('1234');
+      await deepPage.waitForTimeout(100);
+      const stored = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
+      const budgetEntries = Object.values(stored.budget || {});
+      const hasOverride = budgetEntries.some((entry) => Number(entry?.overrides?.[budgetId]) === 1234);
+      if (!hasOverride) messageError('budget: edit was not persisted');
+      await deepPage.locator('[data-action="budget-reset"]').click();
+      const resetState = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
+      const hasResetOverride = Object.values(resetState.budget || {}).some((entry) => entry?.overrides && Object.prototype.hasOwnProperty.call(entry.overrides, budgetId));
+      if (hasResetOverride) messageError('budget: reset did not clear override');
+    }
+  } catch (error) {
+    messageError('budget flow: ' + error.message);
+  }
+
+  try {
+    await deepPage.goto(started.url + 'index.html#/plans', { waitUntil: 'domcontentloaded' });
+    await waitForApp(deepPage);
+    const planWishButton = deepPage.locator('[data-action="wish"]').first();
+    if (!(await planWishButton.count())) messageError('wishlist: no plan wish button found');
+    else await planWishButton.click();
+    const storedWishState = await deepPage.evaluate(() => JSON.parse(localStorage.getItem('yunnanEscape2027:state:v1') || '{}'));
+    if (!Object.keys(storedWishState.wishes || {}).length) messageError('wishlist: click was not persisted');
+    await deepPage.goto(started.url + 'index.html#/wishlist', { waitUntil: 'domcontentloaded' });
+    await waitForApp(deepPage);
+    if (!(await deepPage.locator('[data-field="wish-status"]').count())) messageError('wishlist: saved item status control missing');
+    const rank = deepPage.locator('[data-field="vote-rank"]').first();
+    if (await rank.count() && await rank.locator('option:not([value=""])').count()) {
+      await rank.selectOption({ index: 1 });
+    }
+    await deepPage.locator('[data-action="share"]').click();
+    await deepPage.waitForSelector('[data-action="copy"]', { timeout: 5000 });
+    const shareText = await deepPage.locator('#copy-text').inputValue();
+    if (!shareText.includes('#/wishlist/')) messageError('share: generated text is not a wishlist link');
+    const partnerPage = await browser.newPage({ viewport: { width: 390, height: 900 } });
+    await partnerPage.goto(shareText, { waitUntil: 'domcontentloaded' });
+    await waitForApp(partnerPage);
+    if (!(await partnerPage.locator('[data-action="accept-share"]').count())) messageError('share: partner preview did not open');
+    else {
+      await partnerPage.locator('[data-action="accept-share"]').click();
+      await waitForApp(partnerPage);
+      if (!(await partnerPage.getByText('两人选择对比').count())) messageError('share: partner merge did not render');
+    }
+    await partnerPage.close();
+  } catch (error) {
+    messageError('wishlist/share flow: ' + error.message);
+  }
   await deepPage.close();
 
   const offline = path.join(projectRoot, 'deliverables', 'Yunnan_Escape_2027_Offline.html');

@@ -4,6 +4,8 @@ on:
   push:
     branches:
       - main
+    paths-ignore:
+      - QA_Report.md
   workflow_dispatch:
 
 permissions:
@@ -30,8 +32,12 @@ jobs:
         run: npm ci
       - name: Install Chromium for browser checks
         run: npx playwright install --with-deps chromium
+      - name: Install Chinese fonts for PDFs and share cards
+        run: sudo apt-get install -y --no-install-recommends fonts-noto-cjk
       - name: Validate source and data
-        run: npm run validate
+        run: |
+          npm run validate
+          node --test tests/core.test.mjs tests/data.test.mjs
       - name: Build static site
         run: npm run build
       - name: Generate share cards, cover and printable PDF
@@ -40,6 +46,8 @@ jobs:
         run: npm run build
       - name: Run browser smoke checks
         run: npm run test:e2e
+      - name: Test full product workflows
+        run: node tests/flows.mjs
       - name: Upload browser screenshots
         uses: actions/upload-artifact@v7.0.2
         with:

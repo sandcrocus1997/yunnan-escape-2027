@@ -7,13 +7,13 @@
       "id": "dali",
       "name": "洱海风起，苍山慢下来",
       "theme": "湖光、老城与一晚山景私享",
-      "summary": "昆明缓冲一晚后前往大理，连住洱海一侧，把最好的时间留给湖边散步、老城烟火和酒店午后。",
+      "summary": "在昆明放慢两晚，再前往大理，连住洱海一侧，把最好的时间留给湖边散步、老城烟火和酒店午后。",
       "city": "大理",
       "highlights": ["洱海日光散步", "喜洲田园与粑粑", "苍山低强度观景", "湖景酒店慢住"],
       "pros": ["昆明至大理高铁选择多，门到门压力较低", "冬季干燥日照好，适合湖边休息", "美食与景观住宿选择均衡"],
       "cons": ["湖边风大且昼夜温差明显", "苍山索道及湖景受天气能见度影响", "热门海景房价格波动较大"],
       "risks": ["风雪或检修可能影响苍山索道，出发前复核", "海东沿线打车距离较长，建议把酒店半径控制在一处"],
-      "route": "揭阳潮汕 → 昆明（1晚）→ 大理（5晚）→ 昆明/大理返程（2晚）",
+      "route": "揭阳潮汕 → 昆明（2晚）→ 大理（5晚）→ 昆明/大理返程",
       "transit": "SWA→KMG 航班信息待目标日开放后核实；昆明南→大理动车约2小时，含接驳与候车按3.5–4.5小时预留",
       "days": [
         {
@@ -30,7 +30,7 @@
           "evening": "热水泡脚，整理第二天高铁行李",
           "stayId": "kunming-arrival",
           "transport": "飞机＋网约车",
-          "minutes": 285,
+          "minutes": 365,
           "freeHours": 5,
           "intensity": 1,
           "activities": [
@@ -41,6 +41,32 @@
           "optional": "可取消翠湖散步",
           "cost": [420, 1050],
           "imageId": "kunming-dawn"
+        },
+        {
+          "id": "dali-kunming-d2",
+          "title": "昆明慢半日，先把身体调到假期",
+          "cityId": "kunming",
+          "wake": "08:30–09:00",
+          "depart": "10:00左右，步行或短途网约车",
+          "breakfast": "酒店早餐或附近米线",
+          "morning": "翠湖周边慢走，视天气选择云南陆军讲武堂旧址外观与周边街区",
+          "lunch": "清淡小锅米线、饵丝或汽锅鸡，选择离下午休息点近的店",
+          "afternoon": "回酒店午休，整理前往第二目的地的行李；不安排跨区移动",
+          "dinner": "昆明本地家常菜，提前确认营业状态",
+          "evening": "早睡，准备第二天车站/机场交通",
+          "stayId": "kunming-arrival",
+          "transport": "步行＋短途网约车",
+          "minutes": 60,
+          "freeHours": 7,
+          "intensity": 1,
+          "activities": [
+            {"id":"dali-kunming-d2-a1","title":"翠湖与讲武堂周边","type":"核心体验","duration":"1.5–2小时","detail":"天气好时在湖边慢走，雨天只保留讲武堂周边或咖啡店。"},
+            {"id":"dali-kunming-d2-a2","title":"酒店午休与整理","type":"核心体验","duration":"2–3小时","detail":"为跨城日保留体力，不把昆明第二天排成打卡日。"}
+          ],
+          "rain": "雨天改为讲武堂周边室内空间、咖啡和酒店休息",
+          "optional": "翠湖长走可取消",
+          "cost": [280, 850],
+          "imageId": "kunming-cuihu"
         },
         {
           "id": "dali-d2",
@@ -155,9 +181,9 @@
           "breakfast": "酒店或古城米线",
           "morning": "大理古城慢逛，选两条安静街巷和一间小店",
           "lunch": "饵丝、乳扇和白族小吃",
-          "afternoon": "回酒店休息，傍晚再出来吃饭",
-          "dinner": "情侣餐厅或小酒馆，提前查询营业状态",
-          "evening": "古城夜色，22:00前回酒店",
+          "afternoon": "回酒店休息，傍晚再出来吃饭；若体力不足则把下午和晚上都留在酒店",
+          "dinner": "情侣餐厅或小酒馆，提前查询营业状态；也可回住处附近慢吃最后一顿云南菜",
+          "evening": "古城夜色或酒店阳台，22:00前回酒店；把原本独立的最后一晚慢节奏并入本日",
           "stayId": "dali-lakeside",
           "transport": "步行＋短途网约车",
           "minutes": 60,
@@ -171,31 +197,6 @@
           "optional": "夜间散步可取消",
           "cost": [380, 1200],
           "imageId": "dali-old-town"
-        },
-        {
-          "id": "dali-d7",
-          "title": "睡到自然醒，把最后一晚过轻",
-          "cityId": "dali",
-          "wake": "09:30–10:00",
-          "depart": "不设硬性出发时间",
-          "breakfast": "酒店慢早餐",
-          "morning": "房间、阳台和湖边选其一",
-          "lunch": "酒店附近简餐",
-          "afternoon": "整理行李，可选足浴或咖啡",
-          "dinner": "最后一顿云南菜，提前确认返程交通",
-          "evening": "准备次日返程",
-          "stayId": "dali-lakeside",
-          "transport": "步行＋网约车",
-          "minutes": 40,
-          "freeHours": 8,
-          "intensity": 1,
-          "activities": [
-            {"id":"dali-d7-a1","title":"酒店纯休闲时段","type":"核心体验","duration":"半天","detail":"不补景点，不用最后一天赶行程。"}
-          ],
-          "rain": "雨天反而适合完整留店",
-          "optional": "足浴可取消",
-          "cost": [300, 1100],
-          "imageId": "dali-balcony"
         },
         {
           "id": "dali-d8",
@@ -251,8 +252,9 @@
       "insertBeforeDayId": "dali-d8",
       "lodging": [
         {"id":"kunming-arrival","cityId":"kunming","label":"昆明抵达缓冲晚"},
-        {"id":"dali-lakeside","cityId":"dali","label":"大理洱海/古城一侧连住5–6晚"}
+        {"id":"dali-lakeside","cityId":"dali","label":"大理洱海/古城一侧连住，晚数随天数切换"}
       ],
+      "returnBufferOption": {"title":"昆明返程缓冲夜（可选）","cityId":"kunming","detail":"若大理回程与返程航班衔接过紧，可将最后一晚改为昆明机场或市区交通便利酒店。此方案下将第二城末晚换成昆明住宿，房价差及返程接驳另算。","cost":[350,900],"status":"规划备选，待目标日交通与房价核实"},
       "budgets": {
         "value": [
           {"id":"outbound","label":"揭阳→昆明去程机票","low":1000,"high":1700,"amount":1300},
@@ -260,8 +262,8 @@
           {"id":"intercity","label":"昆明—大理动车及接驳","low":500,"high":900,"amount":700},
           {"id":"local","label":"市内交通与短途接驳","low":450,"high":800,"amount":620,"perDay":true,"dailyLow":56,"dailyHigh":100,"days":7},
           {"id":"rental","label":"租车与停车（本方案不建议，预留可选项）","low":0,"high":800,"amount":0},
-          {"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":350,"high":650,"amount":480,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":1},
-          {"id":"stay-dali-lakeside","label":"大理连住酒店","stayId":"dali-lakeside","low":2450,"high":3550,"amount":3000,"perNight":true,"nightlyLow":350,"nightlyHigh":510,"nights":6},
+          {"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":700,"high":1300,"amount":960,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":2},
+          {"id":"stay-dali-lakeside","label":"大理连住酒店","stayId":"dali-lakeside","low":2050,"high":3000,"amount":2500,"perNight":true,"nightlyLow":410,"nightlyHigh":600,"nights":5},
           {"id":"food","label":"餐饮","low":1400,"high":2200,"amount":1800,"perDay":true,"dailyLow":200,"dailyHigh":315,"days":7},
           {"id":"tickets","label":"景区门票与索道","low":250,"high":600,"amount":400},
           {"id":"experience","label":"温泉、按摩及特色体验","low":250,"high":650,"amount":400},
@@ -275,8 +277,8 @@
           {"id":"intercity","label":"昆明—大理动车及接驳","low":700,"high":1200,"amount":900},
           {"id":"local","label":"市内交通与短途包车","low":700,"high":1400,"amount":1050,"perDay":true,"dailyLow":100,"dailyHigh":200,"days":7},
           {"id":"rental","label":"租车与停车（按需）","low":0,"high":1400,"amount":0},
-          {"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":550,"high":950,"amount":750,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":1},
-          {"id":"stay-dali-lakeside","label":"大理景观/精品酒店","stayId":"dali-lakeside","low":4600,"high":7000,"amount":5700,"perNight":true,"nightlyLow":660,"nightlyHigh":1000,"nights":6},
+          {"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":1100,"high":1900,"amount":1500,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":2},
+          {"id":"stay-dali-lakeside","label":"大理景观/精品酒店","stayId":"dali-lakeside","low":3800,"high":5850,"amount":4750,"perNight":true,"nightlyLow":760,"nightlyHigh":1170,"nights":5},
           {"id":"food","label":"餐饮","low":1900,"high":3100,"amount":2500,"perDay":true,"dailyLow":270,"dailyHigh":445,"days":7},
           {"id":"tickets","label":"景区门票与索道","low":450,"high":950,"amount":650},
           {"id":"experience","label":"按摩、私汤及特色体验","low":450,"high":1100,"amount":750},
@@ -290,8 +292,8 @@
           {"id":"intercity","label":"动车商务/专车接送参考","low":1200,"high":2200,"amount":1600},
           {"id":"local","label":"专车与短途包车","low":1500,"high":3000,"amount":2250,"perDay":true,"dailyLow":215,"dailyHigh":430,"days":7},
           {"id":"rental","label":"高端租车（可选）","low":0,"high":3000,"amount":0},
-          {"id":"stay-kunming-arrival","label":"昆明精品酒店","stayId":"kunming-arrival","low":900,"high":1600,"amount":1250,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":1},
-          {"id":"stay-dali-lakeside","label":"大理景观房与特色酒店","stayId":"dali-lakeside","low":8200,"high":13400,"amount":10500,"perNight":true,"nightlyLow":1170,"nightlyHigh":1915,"nights":6},
+          {"id":"stay-kunming-arrival","label":"昆明精品酒店两晚","stayId":"kunming-arrival","low":1800,"high":3200,"amount":2500,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":2},
+          {"id":"stay-dali-lakeside","label":"大理景观房与特色酒店","stayId":"dali-lakeside","low":6800,"high":11100,"amount":8750,"perNight":true,"nightlyLow":1360,"nightlyHigh":2220,"nights":5},
           {"id":"food","label":"品质餐饮","low":3000,"high":5000,"amount":4000,"perDay":true,"dailyLow":430,"dailyHigh":715,"days":7},
           {"id":"tickets","label":"景区门票与索道","low":650,"high":1300,"amount":900},
           {"id":"experience","label":"私汤、按摩与特色体验","low":1100,"high":2500,"amount":1700},
@@ -317,11 +319,14 @@
       "pros": ["温泉主题与冬季旅行高度匹配", "酒店内度假价值清晰", "古镇、自然和餐饮组合完整"],
       "cons": ["昆明至腾冲门到门距离较长，省内航班需待目标日核实", "景点之间分散，适合包车而非频繁打车", "部分景观受天气和季节影响"],
       "risks": ["温泉套餐、开放时段和客房供暖需逐店复核", "返程若经昆明需为中转预留缓冲"],
-      "route": "揭阳潮汕 → 昆明（1晚）→ 腾冲（5晚）→ 昆明/腾冲返程（2晚）",
+      "route": "揭阳潮汕 → 昆明（2晚）→ 腾冲（5晚）→ 昆明/腾冲返程",
       "transit": "昆明→腾冲省内航班或汽车均需目标日期核实；门到门按4–6小时规划，优先比较舒适度",
       "days": [
         {
-          "id":"tengchong-d1","title":"抵达昆明，轻轻落地","cityId":"kunming","wake":"自然醒／按航班调整","depart":"抵达后不设硬性出发时间","breakfast":"机场或酒店简早餐","morning":"揭阳飞抵昆明，入住交通便利酒店","lunch":"米线或汽锅鸡","afternoon":"休息，精神好再去附近公园","dinner":"昆明家常菜","evening":"整理温泉用品并早睡","stayId":"kunming-arrival","transport":"飞机＋网约车","minutes":285,"freeHours":5,"intensity":1,"activities":[{"id":"tengchong-d1-a1","title":"昆明缓冲入住","type":"核心体验","duration":"2–3小时","detail":"不安排长距离景点。"}],"rain":"直接留店休息","optional":"公园散步可取消","cost":[420,1050],"imageId":"kunming-dawn"
+          "id":"tengchong-d1","title":"抵达昆明，轻轻落地","cityId":"kunming","wake":"自然醒／按航班调整","depart":"抵达后不设硬性出发时间","breakfast":"机场或酒店简早餐","morning":"揭阳飞抵昆明，入住交通便利酒店","lunch":"米线或汽锅鸡","afternoon":"休息，精神好再去附近公园","dinner":"昆明家常菜","evening":"整理温泉用品并早睡","stayId":"kunming-arrival","transport":"飞机＋网约车","minutes":365,"freeHours":5,"intensity":1,"activities":[{"id":"tengchong-d1-a1","title":"昆明缓冲入住","type":"核心体验","duration":"2–3小时","detail":"不安排长距离景点。"}],"rain":"直接留店休息","optional":"公园散步可取消","cost":[420,1050],"imageId":"kunming-dawn"
+        },
+        {
+          "id":"tengchong-kunming-d2","title":"昆明慢半日，轻轻准备出发","cityId":"kunming","wake":"08:30–09:00","depart":"10:00左右，步行或短途网约车","breakfast":"酒店早餐或附近米线","morning":"翠湖周边慢走，视天气选择云南陆军讲武堂旧址外观与周边街区","lunch":"清淡小锅米线、饵丝或汽锅鸡，选择离下午休息点近的店","afternoon":"回酒店午休，整理前往第二目的地的行李；不安排跨区移动","dinner":"昆明本地家常菜，提前确认营业状态","evening":"早睡，准备第二天车站/机场交通","stayId":"kunming-arrival","transport":"步行＋短途网约车","minutes":60,"freeHours":7,"intensity":1,"activities":[{"id":"tengchong-kunming-d2-a1","title":"翠湖与讲武堂周边","type":"核心体验","duration":"1.5–2小时","detail":"天气好时在湖边慢走，雨天只保留讲武堂周边或咖啡店。"},{"id":"tengchong-kunming-d2-a2","title":"酒店午休与整理","type":"核心体验","duration":"2–3小时","detail":"为跨城日保留体力，不把昆明第二天排成打卡日。"}],"rain":"雨天改为讲武堂周边室内空间、咖啡和酒店休息","optional":"翠湖长走可取消","cost":[280,850],"imageId":"kunming-cuihu"
         },
         {
           "id":"tengchong-d2","title":"转入腾冲，下午泡一会儿","cityId":"tengchong","wake":"07:30–08:30","depart":"按省内航班或汽车班次倒推","breakfast":"酒店早餐","morning":"前往机场/客运站，转入腾冲","lunch":"抵达后简餐","afternoon":"入住温泉或和顺一侧酒店，先泡温泉/休息","dinner":"腾冲大救驾或土锅子","evening":"不安排夜间远行","stayId":"tengchong-resort","transport":"省内航班/汽车＋专车（待核实）","minutes":300,"freeHours":4,"intensity":2,"activities":[{"id":"tengchong-d2-a1","title":"昆明至腾冲","type":"核心体验","duration":"4–6小时门到门","detail":"省内航班班次与价格需目标日查询。"},{"id":"tengchong-d2-a2","title":"酒店初次泡汤","type":"推荐活动","duration":"60–90分钟","detail":"先适应环境，不追求一次泡足。"}],"rain":"入住后直接做温泉日","optional":"附近散步可取消","cost":[600,1800],"imageId":"tengchong-hot-spring"
@@ -336,10 +341,7 @@
           "id":"tengchong-d5","title":"把一天完整留给温泉酒店","cityId":"tengchong","wake":"自然醒","depart":"不设硬性出发时间","breakfast":"酒店早餐","morning":"睡到自然醒，房间和公共温泉","lunch":"酒店套餐或附近简餐","afternoon":"私汤/按摩/午睡，按房型确认是否独立收费","dinner":"酒店晚餐或附近土锅子","evening":"温泉后早睡","stayId":"tengchong-resort","transport":"步行/酒店接驳","minutes":30,"freeHours":9,"intensity":1,"activities":[{"id":"tengchong-d5-a1","title":"温泉纯休闲日","type":"核心体验","duration":"全天","detail":"这是本方案的核心度假段，建议把预算加在可靠的供暖和私汤房型。"}],"rain":"照常留店","optional":"按摩可取消","cost":[650,2600],"imageId":"tengchong-hot-spring"
         },
         {
-          "id":"tengchong-d6","title":"银杏村或边地小镇，按季节决定","cityId":"tengchong","wake":"08:30","depart":"09:30","breakfast":"酒店早餐","morning":"根据当季景观和开放状态选择银杏村/小镇短线","lunch":"乡土菜或腾冲小吃","afternoon":"回酒店休息，安排下午茶","dinner":"本地餐厅","evening":"自由活动","stayId":"tengchong-resort","transport":"包车","minutes":150,"freeHours":5,"intensity":2,"activities":[{"id":"tengchong-d6-a1","title":"季节性自然小线","type":"推荐活动","duration":"2–3小时","detail":"银杏季节性强，1月不把它作为必达景点，开放与景观待核实。"},{"id":"tengchong-d6-a2","title":"下午茶休息","type":"核心体验","duration":"2小时","detail":"自然景观不足时仍能成立。"}],"rain":"直接取消季节性小线，做古镇和温泉","optional":"自然小线可取消","cost":[550,1800],"imageId":"tengchong-ginkgo"
-        },
-        {
-          "id":"tengchong-d7","title":"最后一晚，慢吃一顿边地菜","cityId":"tengchong","wake":"09:00","depart":"10:30可选","breakfast":"酒店慢早餐","morning":"周边短走或留店","lunch":"稀豆粉、烧肉或简餐","afternoon":"整理行李、泡最后一池温泉","dinner":"本地餐厅，确认返程交通","evening":"早睡","stayId":"tengchong-resort","transport":"步行＋短途车","minutes":50,"freeHours":7,"intensity":1,"activities":[{"id":"tengchong-d7-a1","title":"最后一段温泉与休息","type":"核心体验","duration":"半天","detail":"不补景点，避免返程前疲劳。"}],"rain":"照常留店","optional":"周边短走可取消","cost":[400,1500],"imageId":"tengchong-resort"
+          "id":"tengchong-d6","title":"银杏村或边地小镇，按季节决定","cityId":"tengchong","wake":"08:30","depart":"09:30","breakfast":"酒店早餐","morning":"根据当季景观和开放状态选择银杏村/小镇短线","lunch":"乡土菜或腾冲小吃","afternoon":"回酒店休息，安排下午茶并整理行李","dinner":"本地餐厅，确认返程交通；若体力不足则在酒店慢吃","evening":"自由活动或最后一池温泉，早睡；把原本独立的最后一晚慢节奏并入本日","stayId":"tengchong-resort","transport":"包车","minutes":150,"freeHours":7,"intensity":2,"activities":[{"id":"tengchong-d6-a1","title":"季节性自然小线","type":"推荐活动","duration":"2–3小时","detail":"银杏季节性强，1月不把它作为必达景点，开放与景观待核实。"},{"id":"tengchong-d6-a2","title":"下午茶与温泉休息","type":"核心体验","duration":"3小时","detail":"自然景观不足时仍能成立。"}],"rain":"直接取消季节性小线，做古镇和温泉","optional":"自然小线可取消","cost":[650,2200],"imageId":"tengchong-ginkgo"
         },
         {
           "id":"tengchong-d8","title":"返程日，按中转风险选择路径","cityId":"tengchong","wake":"按航班倒推","depart":"建议至少提前3小时离开住宿地","breakfast":"酒店打包","morning":"腾冲直飞揭阳若存在则优先核实；否则回昆明再飞","lunch":"机场简餐","afternoon":"返程","dinner":"抵达后简单用餐","evening":"行程结束","stayId":"","transport":"省内航班/汽车＋航班（待核实）","minutes":360,"freeHours":1,"intensity":2,"activities":[{"id":"tengchong-d8-a1","title":"返程缓冲","type":"核心体验","duration":"全天","detail":"不在返程日排景点。"}],"rain":"额外预留中转缓冲","optional":"所有游玩活动均可取消","cost":[900,2600],"imageId":"airport-return"
@@ -349,11 +351,12 @@
       "variantNights":{"days7":6,"days8":7,"days9":8},
       "extraDay":{"id":"tengchong-d-extra","title":"再泡一晚温泉","cityId":"tengchong","wake":"自然醒","depart":"不设硬性出发时间","breakfast":"酒店慢早餐","morning":"温泉与房间休息","lunch":"酒店或附近简餐","afternoon":"私汤/按摩/午睡","dinner":"酒店晚餐","evening":"早睡","stayId":"tengchong-resort","transport":"步行","minutes":20,"freeHours":9,"intensity":1,"activities":[{"id":"tengchong-extra-a1","title":"纯温泉度假日","type":"核心体验","duration":"全天","detail":"9天版优先加休息。"}],"rain":"照常留店","optional":"所有外出可取消","cost":[500,2300],"imageId":"tengchong-hot-spring"},
       "insertBeforeDayId":"tengchong-d8",
-      "lodging":[{"id":"kunming-arrival","cityId":"kunming","label":"昆明抵达缓冲晚"},{"id":"tengchong-resort","cityId":"tengchong","label":"腾冲温泉/和顺一侧连住5–6晚"}],
+      "lodging":[{"id":"kunming-arrival","cityId":"kunming","label":"昆明抵达缓冲晚"},{"id":"tengchong-resort","cityId":"tengchong","label":"腾冲温泉/和顺一侧连住，晚数随天数切换"}],
+      "returnBufferOption":{"title":"昆明返程缓冲夜（可选）","cityId":"kunming","detail":"若腾冲返程需经昆明或省内航班衔接过紧，可在返程前一晚回昆明入住机场/市区交通便利酒店。此方案下将第二城末晚换成昆明住宿，房价差及返程接驳另算。","cost":[450,1200],"status":"规划备选，待目标日交通与房价核实"},
       "budgets":{
-        "value":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1100,"high":1800,"amount":1400},{"id":"return","label":"返程机票/中转机票","low":1400,"high":2400,"amount":1800},{"id":"intercity","label":"昆明—腾冲交通及接驳","low":1100,"high":2200,"amount":1600},{"id":"local","label":"腾冲包车与市内交通","low":700,"high":1400,"amount":1050,"perDay":true,"dailyLow":100,"dailyHigh":200,"days":7},{"id":"rental","label":"租车与停车（本方案不建议，预留可选项）","low":0,"high":1000,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":350,"high":650,"amount":480,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":1},{"id":"stay-tengchong-resort","label":"腾冲温泉酒店","stayId":"tengchong-resort","low":2850,"high":4350,"amount":3600,"perNight":true,"nightlyLow":410,"nightlyHigh":620,"nights":6},{"id":"food","label":"餐饮","low":1500,"high":2400,"amount":1950,"perDay":true,"dailyLow":215,"dailyHigh":345,"days":7},{"id":"tickets","label":"火山与景区门票","low":300,"high":750,"amount":500},{"id":"experience","label":"温泉与特色体验","low":500,"high":1200,"amount":800},{"id":"baggage","label":"行李托运","low":250,"high":600,"amount":350},{"id":"other","label":"保险与其他支出","low":300,"high":600,"amount":420},{"id":"emergency","label":"应急预算","low":350,"high":800,"amount":500}],
-        "balanced":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1400,"high":2400,"amount":1900},{"id":"return","label":"返程机票/中转机票","low":1800,"high":3000,"amount":2400},{"id":"intercity","label":"昆明—腾冲交通及接驳","low":1600,"high":3000,"amount":2200},{"id":"local","label":"腾冲包车与市内交通","low":1100,"high":2200,"amount":1650,"perDay":true,"dailyLow":155,"dailyHigh":315,"days":7},{"id":"rental","label":"租车与停车（按需）","low":0,"high":1800,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":550,"high":950,"amount":750,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":1},{"id":"stay-tengchong-resort","label":"腾冲温泉/景观酒店","stayId":"tengchong-resort","low":5000,"high":8400,"amount":6700,"perNight":true,"nightlyLow":715,"nightlyHigh":1200,"nights":6},{"id":"food","label":"餐饮","low":2100,"high":3400,"amount":2700,"perDay":true,"dailyLow":300,"dailyHigh":485,"days":7},{"id":"tickets","label":"火山与景区门票","low":450,"high":1000,"amount":650},{"id":"experience","label":"温泉、私汤与特色体验","low":1000,"high":2300,"amount":1650},{"id":"baggage","label":"行李托运","low":350,"high":800,"amount":500},{"id":"other","label":"保险与其他支出","low":400,"high":800,"amount":600},{"id":"emergency","label":"应急预算","low":500,"high":1100,"amount":750}],
-        "premium":[{"id":"outbound","label":"揭阳→昆明舒适时段机票","low":1900,"high":3200,"amount":2500},{"id":"return","label":"返程舒适时段机票","low":2600,"high":4200,"amount":3300},{"id":"intercity","label":"省内航班/专车接送","low":2400,"high":4200,"amount":3200},{"id":"local","label":"腾冲专车与包车","low":1900,"high":3600,"amount":2750,"perDay":true,"dailyLow":270,"dailyHigh":515,"days":7},{"id":"rental","label":"高端租车（可选）","low":0,"high":3600,"amount":0},{"id":"stay-kunming-arrival","label":"昆明精品酒店","stayId":"kunming-arrival","low":900,"high":1600,"amount":1250,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":1},{"id":"stay-tengchong-resort","label":"高品质温泉酒店","stayId":"tengchong-resort","low":9500,"high":17400,"amount":13200,"perNight":true,"nightlyLow":1350,"nightlyHigh":2500,"nights":6},{"id":"food","label":"品质餐饮","low":3300,"high":5400,"amount":4300,"perDay":true,"dailyLow":470,"dailyHigh":770,"days":7},{"id":"tickets","label":"火山与景区门票","low":650,"high":1400,"amount":950},{"id":"experience","label":"私汤、按摩与特色体验","low":2200,"high":4600,"amount":3300},{"id":"baggage","label":"行李托运","low":450,"high":1000,"amount":700},{"id":"other","label":"保险与其他支出","low":500,"high":1000,"amount":750},{"id":"emergency","label":"应急预算","low":800,"high":1700,"amount":1200}]},
+        "value":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1100,"high":1800,"amount":1400},{"id":"return","label":"返程机票/中转机票","low":1400,"high":2400,"amount":1800},{"id":"intercity","label":"昆明—腾冲交通及接驳","low":1100,"high":2200,"amount":1600},{"id":"local","label":"腾冲包车与市内交通","low":700,"high":1400,"amount":1050,"perDay":true,"dailyLow":100,"dailyHigh":200,"days":7},{"id":"rental","label":"租车与停车（本方案不建议，预留可选项）","low":0,"high":1000,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":700,"high":1300,"amount":960,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":2},{"id":"stay-tengchong-resort","label":"腾冲温泉酒店","stayId":"tengchong-resort","low":2050,"high":3100,"amount":2600,"perNight":true,"nightlyLow":410,"nightlyHigh":620,"nights":5},{"id":"food","label":"餐饮","low":1500,"high":2400,"amount":1950,"perDay":true,"dailyLow":215,"dailyHigh":345,"days":7},{"id":"tickets","label":"火山与景区门票","low":300,"high":750,"amount":500},{"id":"experience","label":"温泉与特色体验","low":500,"high":1200,"amount":800},{"id":"baggage","label":"行李托运","low":250,"high":600,"amount":350},{"id":"other","label":"保险与其他支出","low":300,"high":600,"amount":420},{"id":"emergency","label":"应急预算","low":350,"high":800,"amount":500}],
+        "balanced":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1400,"high":2400,"amount":1900},{"id":"return","label":"返程机票/中转机票","low":1800,"high":3000,"amount":2400},{"id":"intercity","label":"昆明—腾冲交通及接驳","low":1600,"high":3000,"amount":2200},{"id":"local","label":"腾冲包车与市内交通","low":1100,"high":2200,"amount":1650,"perDay":true,"dailyLow":155,"dailyHigh":315,"days":7},{"id":"rental","label":"租车与停车（按需）","low":0,"high":1800,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":1100,"high":1900,"amount":1500,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":2},{"id":"stay-tengchong-resort","label":"腾冲温泉/景观酒店","stayId":"tengchong-resort","low":4200,"high":7200,"amount":5700,"perNight":true,"nightlyLow":840,"nightlyHigh":1440,"nights":5},{"id":"food","label":"餐饮","low":2100,"high":3400,"amount":2700,"perDay":true,"dailyLow":300,"dailyHigh":485,"days":7},{"id":"tickets","label":"火山与景区门票","low":450,"high":1000,"amount":650},{"id":"experience","label":"温泉、私汤与特色体验","low":1000,"high":2300,"amount":1650},{"id":"baggage","label":"行李托运","low":350,"high":800,"amount":500},{"id":"other","label":"保险与其他支出","low":400,"high":800,"amount":600},{"id":"emergency","label":"应急预算","low":500,"high":1100,"amount":750}],
+        "premium":[{"id":"outbound","label":"揭阳→昆明舒适时段机票","low":1900,"high":3200,"amount":2500},{"id":"return","label":"返程舒适时段机票","low":2600,"high":4200,"amount":3300},{"id":"intercity","label":"省内航班/专车接送","low":2400,"high":4200,"amount":3200},{"id":"local","label":"腾冲专车与包车","low":1900,"high":3600,"amount":2750,"perDay":true,"dailyLow":270,"dailyHigh":515,"days":7},{"id":"rental","label":"高端租车（可选）","low":0,"high":3600,"amount":0},{"id":"stay-kunming-arrival","label":"昆明精品酒店两晚","stayId":"kunming-arrival","low":1800,"high":3200,"amount":2500,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":2},{"id":"stay-tengchong-resort","label":"高品质温泉酒店","stayId":"tengchong-resort","low":6750,"high":12500,"amount":9900,"perNight":true,"nightlyLow":1350,"nightlyHigh":2500,"nights":5},{"id":"food","label":"品质餐饮","low":3300,"high":5400,"amount":4300,"perDay":true,"dailyLow":470,"dailyHigh":770,"days":7},{"id":"tickets","label":"火山与景区门票","low":650,"high":1400,"amount":950},{"id":"experience","label":"私汤、按摩与特色体验","low":2200,"high":4600,"amount":3300},{"id":"baggage","label":"行李托运","low":450,"high":1000,"amount":700},{"id":"other","label":"保险与其他支出","low":500,"high":1000,"amount":750},{"id":"emergency","label":"应急预算","low":800,"high":1700,"amount":1200}]},
       "contingencies":[{"title":"温泉设施临时调整","detail":"先选可取消房型，公共温泉关闭时用室内浴缸、按摩和酒店餐饮替代。"},{"title":"省内航班不合适","detail":"比较汽车和昆明缓冲夜，不把跨城交通与返程硬拼。"},{"title":"火山景区天气不佳","detail":"取消登高和远线，改为古镇、博物馆、温泉。"},{"title":"疲劳或降温","detail":"执行完整温泉休闲日，保留酒店供暖信息。"}]
     },
     {
@@ -366,27 +369,28 @@
       "pros": ["1–2月相对温暖干燥，避寒价值突出", "活动海拔低，身体负担较小", "美食、雨林与酒店度假组合丰富"],
       "cons": ["昆明至景洪优先考虑省内航班，目标日班次和价格待核实", "部分热带景观与泼水节等季节事件不在1月", "景区与市区分散，包车能提升舒适度"],
       "risks": ["雨林景区开放和接驳需临近出发复核", "景洪返程直飞揭阳可用性和行李规则需实查"],
-      "route": "揭阳潮汕 → 昆明（1晚）→ 景洪（5晚）→ 景洪/昆明返程（2晚）",
+      "route": "揭阳潮汕 → 昆明（2晚）→ 景洪（5晚）→ 景洪/昆明返程",
       "transit": "昆明→景洪省内航班或动车均需目标日期核实；门到门约3–5小时，按航班舒适度比较",
       "days": [
-        {"id":"xishuangbanna-d1","title":"抵达昆明，先保留睡眠","cityId":"kunming","wake":"自然醒／按航班调整","depart":"抵达后不设硬性出发时间","breakfast":"机场或酒店简早餐","morning":"揭阳飞抵昆明，入住交通便利酒店","lunch":"米线或汽锅鸡","afternoon":"酒店休息，必要时只在附近散步","dinner":"清淡云南菜","evening":"准备轻薄衣物与防晒","stayId":"kunming-arrival","transport":"飞机＋网约车","minutes":285,"freeHours":5,"intensity":1,"activities":[{"id":"xishuangbanna-d1-a1","title":"昆明缓冲入住","type":"核心体验","duration":"2–3小时","detail":"为第二天转往温暖地区留体力。"}],"rain":"照常留店","optional":"散步可取消","cost":[420,1050],"imageId":"kunming-dawn"},
+        {"id":"xishuangbanna-d1","title":"抵达昆明，先保留睡眠","cityId":"kunming","wake":"自然醒／按航班调整","depart":"抵达后不设硬性出发时间","breakfast":"机场或酒店简早餐","morning":"揭阳飞抵昆明，入住交通便利酒店","lunch":"米线或汽锅鸡","afternoon":"酒店休息，必要时只在附近散步","dinner":"清淡云南菜","evening":"准备轻薄衣物与防晒","stayId":"kunming-arrival","transport":"飞机＋网约车","minutes":365,"freeHours":5,"intensity":1,"activities":[{"id":"xishuangbanna-d1-a1","title":"昆明缓冲入住","type":"核心体验","duration":"2–3小时","detail":"为第二天转往温暖地区留体力。"}],"rain":"照常留店","optional":"散步可取消","cost":[420,1050],"imageId":"kunming-dawn"},
+        {"id":"xishuangbanna-kunming-d2","title":"昆明慢半日，先把身体调到暖冬","cityId":"kunming","wake":"08:30–09:00","depart":"10:00左右，步行或短途网约车","breakfast":"酒店早餐或附近米线","morning":"翠湖周边慢走，视天气选择云南陆军讲武堂旧址外观与周边街区","lunch":"清淡小锅米线、饵丝或汽锅鸡，选择离下午休息点近的店","afternoon":"回酒店午休，整理轻薄衣物和行李；不安排跨区移动","dinner":"昆明本地家常菜，提前确认营业状态","evening":"早睡，准备第二天机场/车站交通","stayId":"kunming-arrival","transport":"步行＋短途网约车","minutes":60,"freeHours":7,"intensity":1,"activities":[{"id":"xishuangbanna-kunming-d2-a1","title":"翠湖与讲武堂周边","type":"核心体验","duration":"1.5–2小时","detail":"天气好时在湖边慢走，雨天只保留讲武堂周边或咖啡店。"},{"id":"xishuangbanna-kunming-d2-a2","title":"酒店午休与整理","type":"核心体验","duration":"2–3小时","detail":"为转往景洪保留体力。"}],"rain":"雨天改为讲武堂周边室内空间、咖啡和酒店休息","optional":"翠湖长走可取消","cost":[280,850],"imageId":"kunming-cuihu"},
         {"id":"xishuangbanna-d2","title":"飞向景洪，晚上吃一顿傣味","cityId":"xishuangbanna","wake":"07:30–08:30","depart":"按航班倒推","breakfast":"酒店早餐","morning":"前往机场，乘省内航班/动车至景洪（待核实）","lunch":"抵达后简餐","afternoon":"入住江边或告庄一侧酒店，泳池或房间休息","dinner":"傣味烧烤、舂鸡脚等，按实际餐厅核实","evening":"江边短走","stayId":"xishuangbanna-resort","transport":"省内航班/动车＋网约车（待核实）","minutes":260,"freeHours":4,"intensity":2,"activities":[{"id":"xishuangbanna-d2-a1","title":"昆明至景洪","type":"核心体验","duration":"3–5小时门到门","detail":"优先比较省内航班与动车的舒适度。"},{"id":"xishuangbanna-d2-a2","title":"江边短走","type":"推荐活动","duration":"45–60分钟","detail":"只在入住附近走动。"}],"rain":"雨天直接留店并调整晚餐为近处餐厅","optional":"江边散步可取消","cost":[650,1900],"imageId":"xishuangbanna-river"},
         {"id":"xishuangbanna-d3","title":"植物园慢游，不追全部温室","cityId":"xishuangbanna","wake":"08:00","depart":"09:00","breakfast":"酒店早餐","morning":"前往中科院西双版纳热带植物园，选择核心片区","lunch":"园区或返程简餐","afternoon":"回酒店午休、泳池或按摩","dinner":"傣味餐厅","evening":"自由活动","stayId":"xishuangbanna-resort","transport":"包车/景区接驳","minutes":180,"freeHours":4,"intensity":3,"activities":[{"id":"xishuangbanna-d3-a1","title":"热带植物园核心片区","type":"核心体验","duration":"3–4小时","detail":"只选一到两个片区，避免全园徒步。开放与预约临近出发复核。"},{"id":"xishuangbanna-d3-a2","title":"酒店午休","type":"核心体验","duration":"2小时","detail":"把热带度假节奏留出来。"}],"rain":"雨天根据开放状态改为市区文化空间与餐饮","optional":"植物园远片区可取消","cost":[650,2200],"imageId":"xishuangbanna-garden"},
         {"id":"xishuangbanna-d4","title":"傣族村寨与一顿慢午餐","cityId":"xishuangbanna","wake":"08:30","depart":"10:00","breakfast":"酒店早餐","morning":"选择距离可控的村寨或文化体验，具体开放待核实","lunch":"傣味家常菜","afternoon":"回酒店休息，傍晚江边看天色","dinner":"本地烧烤或火锅","evening":"不安排演出硬预约","stayId":"xishuangbanna-resort","transport":"包车","minutes":150,"freeHours":5,"intensity":2,"activities":[{"id":"xishuangbanna-d4-a1","title":"村寨与傣味午餐","type":"核心体验","duration":"2–3小时","detail":"以饮食和生活感为主，不把表演当唯一内容。"},{"id":"xishuangbanna-d4-a2","title":"江边散步","type":"推荐活动","duration":"45分钟","detail":"按温度和体力决定。"}],"rain":"改为市区市场、咖啡和餐厅","optional":"村寨可取消","cost":[500,1800],"imageId":"xishuangbanna-village"},
         {"id":"xishuangbanna-d5","title":"完全休闲的一天，晒太阳就够了","cityId":"xishuangbanna","wake":"自然醒","depart":"不设硬性出发时间","breakfast":"酒店慢早餐","morning":"泳池、阳台或房间休息","lunch":"酒店或附近简餐","afternoon":"按摩、咖啡、午睡","dinner":"酒店或江边约会餐厅","evening":"看夜景，早睡","stayId":"xishuangbanna-resort","transport":"步行/酒店接驳","minutes":30,"freeHours":9,"intensity":1,"activities":[{"id":"xishuangbanna-d5-a1","title":"暖冬纯休闲日","type":"核心体验","duration":"全天","detail":"不安排远线景点，作为三套方案共同的放松基准。"}],"rain":"照常留店","optional":"按摩可取消","cost":[500,2600],"imageId":"xishuangbanna-resort"},
-        {"id":"xishuangbanna-d6","title":"雨林近线，天气好才去远处","cityId":"xishuangbanna","wake":"08:30","depart":"09:30","breakfast":"酒店早餐","morning":"选择距离可控的雨林景点或曼听公园等市区近线","lunch":"景区或市区云南菜","afternoon":"回酒店休息","dinner":"烧烤与热带水果（按当季供应核实）","evening":"自由活动","stayId":"xishuangbanna-resort","transport":"包车/网约车","minutes":140,"freeHours":5,"intensity":2,"activities":[{"id":"xishuangbanna-d6-a1","title":"雨林或市区自然近线","type":"推荐活动","duration":"2–3小时","detail":"不追远距离雨林线路，按天气和开放状态选一处。"},{"id":"xishuangbanna-d6-a2","title":"酒店休息","type":"核心体验","duration":"2小时","detail":"避免每天都在车上。"}],"rain":"雨天取消雨林，改为市场与餐饮","optional":"远线雨林可取消","cost":[550,1900],"imageId":"xishuangbanna-rainforest"},
-        {"id":"xishuangbanna-d7","title":"景洪最后一晚，留给最想吃的那顿饭","cityId":"xishuangbanna","wake":"09:00","depart":"10:30可选","breakfast":"酒店慢早餐","morning":"市区咖啡、市场或酒店内休息","lunch":"简餐","afternoon":"整理行李，可选按摩","dinner":"最喜欢的一家傣味/烧烤","evening":"确认返程航班和行李规则","stayId":"xishuangbanna-resort","transport":"步行＋短途网约车","minutes":50,"freeHours":7,"intensity":1,"activities":[{"id":"xishuangbanna-d7-a1","title":"最后半日慢生活","type":"核心体验","duration":"半天","detail":"把选择权留给两个人。"}],"rain":"照常留店或近处吃饭","optional":"按摩可取消","cost":[400,1600],"imageId":"xishuangbanna-night"},
+        {"id":"xishuangbanna-d6","title":"雨林近线，天气好才去远处","cityId":"xishuangbanna","wake":"08:30","depart":"09:30","breakfast":"酒店早餐","morning":"选择距离可控的雨林景点或曼听公园等市区近线","lunch":"景区或市区云南菜","afternoon":"回酒店休息，安排下午茶并整理行李","dinner":"烧烤与热带水果（按当季供应核实）；也可留在酒店慢吃最想要的傣味","evening":"自由活动或按摩，确认返程航班和行李规则；把原本独立的最后半日慢生活并入本日","stayId":"xishuangbanna-resort","transport":"包车/网约车","minutes":140,"freeHours":7,"intensity":2,"activities":[{"id":"xishuangbanna-d6-a1","title":"雨林或市区自然近线","type":"推荐活动","duration":"2–3小时","detail":"不追远距离雨林线路，按天气和开放状态选一处。"},{"id":"xishuangbanna-d6-a2","title":"酒店休息与按摩","type":"核心体验","duration":"3小时","detail":"避免每天都在车上。"}],"rain":"雨天取消雨林，改为市场与餐饮","optional":"远线雨林可取消","cost":[650,2300],"imageId":"xishuangbanna-rainforest"},
         {"id":"xishuangbanna-d8","title":"返程日，把温暖带回去","cityId":"xishuangbanna","wake":"按航班倒推","depart":"建议至少提前3小时离开住宿地","breakfast":"酒店打包","morning":"核实景洪直飞揭阳；无合适直飞则经昆明返程","lunch":"机场简餐","afternoon":"返程","dinner":"抵达后简单用餐","evening":"行程结束","stayId":"","transport":"航班/动车＋航班（待核实）","minutes":330,"freeHours":1,"intensity":2,"activities":[{"id":"xishuangbanna-d8-a1","title":"返程缓冲","type":"核心体验","duration":"全天","detail":"不安排返程景点。"}],"rain":"额外预留航班中转时间","optional":"所有游玩活动均可取消","cost":[850,2600],"imageId":"airport-return"}
       ],
       "removeDayId":"xishuangbanna-d6",
       "variantNights":{"days7":6,"days8":7,"days9":8},
       "extraDay":{"id":"xishuangbanna-d-extra","title":"再留一晚暖冬酒店","cityId":"xishuangbanna","wake":"自然醒","depart":"不设硬性出发时间","breakfast":"酒店慢早餐","morning":"睡到自然醒，泳池或阳台","lunch":"酒店附近简餐","afternoon":"按摩、咖啡、午睡","dinner":"江边约会餐厅","evening":"自由散步","stayId":"xishuangbanna-resort","transport":"步行","minutes":20,"freeHours":9,"intensity":1,"activities":[{"id":"xishuangbanna-extra-a1","title":"暖冬纯休闲日","type":"核心体验","duration":"全天","detail":"9天版增加恢复，不补景点。"}],"rain":"照常留店","optional":"所有外出可取消","cost":[500,2300],"imageId":"xishuangbanna-resort"},
       "insertBeforeDayId":"xishuangbanna-d8",
-      "lodging":[{"id":"kunming-arrival","cityId":"kunming","label":"昆明抵达缓冲晚"},{"id":"xishuangbanna-resort","cityId":"xishuangbanna","label":"景洪江边/度假区连住5–6晚"}],
+      "lodging":[{"id":"kunming-arrival","cityId":"kunming","label":"昆明抵达缓冲晚"},{"id":"xishuangbanna-resort","cityId":"xishuangbanna","label":"景洪江边/度假区连住，晚数随天数切换"}],
+      "returnBufferOption":{"title":"昆明返程缓冲夜（可选）","cityId":"kunming","detail":"若景洪返程直飞不可用或经昆明衔接过紧，可在返程前一晚改住昆明机场/市区交通便利酒店。此方案下将第二城末晚换成昆明住宿，房价差及返程接驳另算。","cost":[350,1000],"status":"规划备选，待目标日交通与房价核实"},
       "budgets":{
-        "value":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1100,"high":1800,"amount":1400},{"id":"return","label":"返程机票/中转机票","low":1400,"high":2400,"amount":1800},{"id":"intercity","label":"昆明—景洪交通及接驳","low":1000,"high":2200,"amount":1500},{"id":"local","label":"景洪包车与市内交通","low":750,"high":1500,"amount":1100,"perDay":true,"dailyLow":105,"dailyHigh":215,"days":7},{"id":"rental","label":"租车与停车（本方案不建议，预留可选项）","low":0,"high":1000,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":350,"high":650,"amount":480,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":1},{"id":"stay-xishuangbanna-resort","label":"景洪酒店","stayId":"xishuangbanna-resort","low":2850,"high":4650,"amount":3700,"perNight":true,"nightlyLow":410,"nightlyHigh":665,"nights":6},{"id":"food","label":"餐饮","low":1500,"high":2400,"amount":1950,"perDay":true,"dailyLow":215,"dailyHigh":345,"days":7},{"id":"tickets","label":"植物园与景区门票","low":250,"high":650,"amount":400},{"id":"experience","label":"按摩、演出或特色体验","low":300,"high":800,"amount":500},{"id":"baggage","label":"行李托运","low":250,"high":600,"amount":350},{"id":"other","label":"保险与其他支出","low":300,"high":600,"amount":420},{"id":"emergency","label":"应急预算","low":350,"high":800,"amount":500}],
-        "balanced":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1400,"high":2400,"amount":1900},{"id":"return","label":"返程机票/中转机票","low":1800,"high":3000,"amount":2400},{"id":"intercity","label":"昆明—景洪交通及接驳","low":1500,"high":2800,"amount":2100},{"id":"local","label":"景洪包车与市内交通","low":1200,"high":2400,"amount":1800,"perDay":true,"dailyLow":170,"dailyHigh":345,"days":7},{"id":"rental","label":"租车与停车（按需）","low":0,"high":1800,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达酒店","stayId":"kunming-arrival","low":550,"high":950,"amount":750,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":1},{"id":"stay-xishuangbanna-resort","label":"景洪景观/度假酒店","stayId":"xishuangbanna-resort","low":4600,"high":7800,"amount":6200,"perNight":true,"nightlyLow":660,"nightlyHigh":1115,"nights":6},{"id":"food","label":"餐饮","low":2100,"high":3500,"amount":2800,"perDay":true,"dailyLow":300,"dailyHigh":500,"days":7},{"id":"tickets","label":"植物园、雨林与景区门票","low":450,"high":1000,"amount":700},{"id":"experience","label":"按摩、演出与特色体验","low":600,"high":1500,"amount":1000},{"id":"baggage","label":"行李托运","low":350,"high":800,"amount":500},{"id":"other","label":"保险与其他支出","low":400,"high":800,"amount":600},{"id":"emergency","label":"应急预算","low":500,"high":1100,"amount":750}],
-        "premium":[{"id":"outbound","label":"揭阳→昆明舒适时段机票","low":1900,"high":3200,"amount":2500},{"id":"return","label":"返程舒适时段机票","low":2600,"high":4200,"amount":3300},{"id":"intercity","label":"省内航班/专车接送","low":2200,"high":4000,"amount":3000},{"id":"local","label":"景洪专车与包车","low":1900,"high":3600,"amount":2750,"perDay":true,"dailyLow":270,"dailyHigh":515,"days":7},{"id":"rental","label":"高端租车（可选）","low":0,"high":3600,"amount":0},{"id":"stay-kunming-arrival","label":"昆明精品酒店","stayId":"kunming-arrival","low":900,"high":1600,"amount":1250,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":1},{"id":"stay-xishuangbanna-resort","label":"高品质度假酒店","stayId":"xishuangbanna-resort","low":8500,"high":15600,"amount":12000,"perNight":true,"nightlyLow":1215,"nightlyHigh":2230,"nights":6},{"id":"food","label":"品质餐饮","low":3300,"high":5400,"amount":4300,"perDay":true,"dailyLow":470,"dailyHigh":770,"days":7},{"id":"tickets","label":"植物园、雨林与景区门票","low":650,"high":1400,"amount":950},{"id":"experience","label":"按摩、演出与特色体验","low":1400,"high":3000,"amount":2200},{"id":"baggage","label":"行李托运","low":450,"high":1000,"amount":700},{"id":"other","label":"保险与其他支出","low":500,"high":1000,"amount":750},{"id":"emergency","label":"应急预算","low":800,"high":1700,"amount":1200}]},
+        "value":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1100,"high":1800,"amount":1400},{"id":"return","label":"返程机票/中转机票","low":1400,"high":2400,"amount":1800},{"id":"intercity","label":"昆明—景洪交通及接驳","low":1000,"high":2200,"amount":1500},{"id":"local","label":"景洪包车与市内交通","low":750,"high":1500,"amount":1100,"perDay":true,"dailyLow":105,"dailyHigh":215,"days":7},{"id":"rental","label":"租车与停车（本方案不建议，预留可选项）","low":0,"high":1000,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":700,"high":1300,"amount":960,"perNight":true,"nightlyLow":350,"nightlyHigh":650,"nights":2},{"id":"stay-xishuangbanna-resort","label":"景洪酒店","stayId":"xishuangbanna-resort","low":2050,"high":3325,"amount":2950,"perNight":true,"nightlyLow":410,"nightlyHigh":665,"nights":5},{"id":"food","label":"餐饮","low":1500,"high":2400,"amount":1950,"perDay":true,"dailyLow":215,"dailyHigh":345,"days":7},{"id":"tickets","label":"植物园与景区门票","low":250,"high":650,"amount":400},{"id":"experience","label":"按摩、演出或特色体验","low":300,"high":800,"amount":500},{"id":"baggage","label":"行李托运","low":250,"high":600,"amount":350},{"id":"other","label":"保险与其他支出","low":300,"high":600,"amount":420},{"id":"emergency","label":"应急预算","low":350,"high":800,"amount":500}],
+        "balanced":[{"id":"outbound","label":"揭阳→昆明去程机票","low":1400,"high":2400,"amount":1900},{"id":"return","label":"返程机票/中转机票","low":1800,"high":3000,"amount":2400},{"id":"intercity","label":"昆明—景洪交通及接驳","low":1500,"high":2800,"amount":2100},{"id":"local","label":"景洪包车与市内交通","low":1200,"high":2400,"amount":1800,"perDay":true,"dailyLow":170,"dailyHigh":345,"days":7},{"id":"rental","label":"租车与停车（按需）","low":0,"high":1800,"amount":0},{"id":"stay-kunming-arrival","label":"昆明抵达与第二晚酒店","stayId":"kunming-arrival","low":1100,"high":1900,"amount":1500,"perNight":true,"nightlyLow":550,"nightlyHigh":950,"nights":2},{"id":"stay-xishuangbanna-resort","label":"景洪景观/度假酒店","stayId":"xishuangbanna-resort","low":3800,"high":6500,"amount":5150,"perNight":true,"nightlyLow":760,"nightlyHigh":1300,"nights":5},{"id":"food","label":"餐饮","low":2100,"high":3500,"amount":2800,"perDay":true,"dailyLow":300,"dailyHigh":500,"days":7},{"id":"tickets","label":"植物园、雨林与景区门票","low":450,"high":1000,"amount":700},{"id":"experience","label":"按摩、演出与特色体验","low":600,"high":1500,"amount":1000},{"id":"baggage","label":"行李托运","low":350,"high":800,"amount":500},{"id":"other","label":"保险与其他支出","low":400,"high":800,"amount":600},{"id":"emergency","label":"应急预算","low":500,"high":1100,"amount":750}],
+        "premium":[{"id":"outbound","label":"揭阳→昆明舒适时段机票","low":1900,"high":3200,"amount":2500},{"id":"return","label":"返程舒适时段机票","low":2600,"high":4200,"amount":3300},{"id":"intercity","label":"省内航班/专车接送","low":2200,"high":4000,"amount":3000},{"id":"local","label":"景洪专车与包车","low":1900,"high":3600,"amount":2750,"perDay":true,"dailyLow":270,"dailyHigh":515,"days":7},{"id":"rental","label":"高端租车（可选）","low":0,"high":3600,"amount":0},{"id":"stay-kunming-arrival","label":"昆明精品酒店两晚","stayId":"kunming-arrival","low":1800,"high":3200,"amount":2500,"perNight":true,"nightlyLow":900,"nightlyHigh":1600,"nights":2},{"id":"stay-xishuangbanna-resort","label":"高品质度假酒店","stayId":"xishuangbanna-resort","low":6075,"high":11150,"amount":8600,"perNight":true,"nightlyLow":1215,"nightlyHigh":2230,"nights":5},{"id":"food","label":"品质餐饮","low":3300,"high":5400,"amount":4300,"perDay":true,"dailyLow":470,"dailyHigh":770,"days":7},{"id":"tickets","label":"植物园、雨林与景区门票","low":650,"high":1400,"amount":950},{"id":"experience","label":"按摩、演出与特色体验","low":1400,"high":3000,"amount":2200},{"id":"baggage","label":"行李托运","low":450,"high":1000,"amount":700},{"id":"other","label":"保险与其他支出","low":500,"high":1000,"amount":750},{"id":"emergency","label":"应急预算","low":800,"high":1700,"amount":1200}]},
       "contingencies":[{"title":"雨林遇雨","detail":"不把远线雨林当作必达，改为植物园近线、市场、文化空间和酒店。"},{"title":"航班不合适","detail":"比较动车与昆明缓冲夜，返程优先保留中转时间。"},{"title":"热带景观季节性不足","detail":"用傣味、美食、酒店和江边散步承担体验，不冒充节庆或鲜花旺季。"},{"title":"温差或身体疲劳","detail":"执行完整酒店休闲日，减少正午外出。"}]
     }
   ]
