@@ -585,8 +585,43 @@ small {
 .place-body h3 {
   margin: 4px 0 9px;
 }
+.hotel-tiers {
+  margin-bottom: 24px;
+}
+.hotel-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 18px;
+}
+.place-card[data-hotel-recommended] {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+.place-card[data-place-target] {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+.place-card[id] {
+  scroll-margin-top: 18px;
+}
+.place-room {
+  margin-bottom: 4px;
+  font-weight: 600;
+}
+.place-room span {
+  color: var(--muted);
+  font-size: 12px;
+  margin-right: 4px;
+  white-space: nowrap;
+}
 .place-hook {
   color: var(--muted);
+}
+.place-facts {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 7px;
 }
 .place-price {
   margin-top: 7px;
@@ -602,14 +637,24 @@ small {
   align-items: center;
   margin-top: 10px;
 }
+.place-links {
+  margin-top: 4px;
+  column-gap: 17px;
+}
 .place-location {
-  margin-top: 14px;
+  margin-top: 1px;
 }
 .place-location .place-actions {
   margin-block: 0;
 }
 .food-section > .filter-tabs {
   margin-bottom: 22px;
+}
+.day-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
 }
 
 .budget-section {
@@ -645,6 +690,38 @@ small {
 }
 .tier-card small {
   color: var(--muted);
+}
+.hotel-pair {
+  max-width: 56rem;
+  margin-top: clamp(24px, 4vw, 40px);
+  padding: clamp(20px, 3vw, 30px);
+  background: var(--white);
+}
+.hotel-pair ul {
+  display: grid;
+  gap: 15px;
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 16px;
+}
+.hotel-pair li {
+  min-width: 0;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.hotel-pair .text-link {
+  font-weight: 650;
+  text-wrap: pretty;
+}
+.hotel-pair li .muted {
+  font-size: 13px;
+}
+.hotel-pair-total {
+  color: var(--muted);
+}
+.hotel-pair-total strong {
+  color: var(--ink);
+  white-space: nowrap;
 }
 .budget-composition {
   max-width: 56rem;
@@ -813,6 +890,10 @@ small {
   .stays-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .hotel-pair ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+  }
   .plans-grid,
   .budget-tiers {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -855,6 +936,9 @@ small {
   }
   .mobile-nav {
     display: none;
+  }
+  .hotel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hero {
     min-height: min(765px, calc(100svh - 72px));

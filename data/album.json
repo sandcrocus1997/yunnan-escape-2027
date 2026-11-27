@@ -299,7 +299,7 @@
           "title": "和顺巷子留给午后",
           "morning": "睡到自然醒，再慢逛和顺古镇一段。",
           "afternoon": "古镇小院喝茶，回酒店午休。",
-          "evening": "云里咖或家常菜，按现场座位决定。",
+          "evening": "逛完和顺，找一家古镇小馆吃顿热饭。",
           "foodId": "food-tengchong-yunli",
           "hotelId": "hotel-tengchong-angsana",
           "transport": "包车或短途车，古镇日不再加远线。",
@@ -777,7 +777,7 @@
           "afternoon": "古镇小院喝茶，回酒店午休。",
           "evening": "云里咖或家常菜，按现场座位决定。",
           "stay": "hotel-tengchong-angsana",
-          "food": "food-tengchong-yunli",
+          "food": "album-food-tengchong-mamas-taste-heshun",
           "travel": "包车或短途车，古镇日不再加远线。",
           "rain": "雨天保留古建与店铺，减少户外步行。",
           "imageKey": "tengchong-rehai"

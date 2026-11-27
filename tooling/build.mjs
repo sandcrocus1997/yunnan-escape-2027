@@ -6,6 +6,10 @@ import { createAlbum } from './album-data.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
+const packageJson = JSON.parse(
+  fs.readFileSync(path.join(root, 'package.json'), 'utf8'),
+);
+const releaseVersion = packageJson.version;
 const sourceDirectories = ['styles'];
 const rootFiles = [
   '404.html',
@@ -61,7 +65,16 @@ function offlinePrelude(data, images) {
   return `<script>globalThis.YUNNAN_DATA = ${serializedData}; globalThis.YUNNAN_IMAGES = ${serializedImages};</script>`;
 }
 
-async function bundle(entry, format, write, outfile) {
+function cacheBustedBundle(source, version) {
+  if (!version) return source;
+  const pathWithVersion = `./data/album-public.json?v=${encodeURIComponent(version)}`;
+  return source.replace(
+    /(['"])\.\/data\/album-public\.json\1/g,
+    (match, quote) => `${quote}${pathWithVersion}${quote}`,
+  );
+}
+
+async function bundle(entry, format, write, outfile, version = '') {
   if (!fs.existsSync(entry)) return '';
   const result = await esbuild({
     bundle: true,
@@ -71,9 +84,91 @@ async function bundle(entry, format, write, outfile) {
     outfile,
     platform: 'browser',
     target: ['es2020'],
-    write,
+    write: false,
   });
-  return write ? '' : result.outputFiles[0].text;
+  const output = cacheBustedBundle(result.outputFiles[0].text, version);
+  if (write) {
+    fs.mkdirSync(path.dirname(outfile), { recursive: true });
+    fs.writeFileSync(outfile, output);
+    return '';
+  }
+  return output;
+}
+
+function versionedIndexHtml(html) {
+  const version = encodeURIComponent(releaseVersion);
+  return html
+    .replace(
+      /href=(['"])([^'"\s]*styles\/site\.css)(?:\?v=[^'"\s]*)?\1/i,
+      `href="$2?v=${version}"`,
+    )
+    .replace(
+      /src=(['"])([^'"\s]*scripts\/app\.mjs)(?:\?v=[^'"\s]*)?\1/i,
+      `src="$2?v=${version}"`,
+    )
+    .replace(
+      /(<main\b[^>]*)(>)/i,
+      `$1 data-release-version="${releaseVersion}">$2`,
+    );
+}
+
+function collectLocalImageReferences(value, references) {
+  if (Array.isArray(value)) {
+    value.forEach((entry) => collectLocalImageReferences(entry, references));
+    return;
+  }
+  if (value && typeof value === 'object') {
+    Object.values(value).forEach((entry) =>
+      collectLocalImageReferences(entry, references),
+    );
+    return;
+  }
+  if (
+    typeof value === 'string' &&
+    /^assets\/.*\.(?:jpe?g|webp)$/i.test(value)
+  ) {
+    references.add(value);
+  }
+}
+
+function assertAlbumAssets(rootPath, album) {
+  const references = new Set();
+  const sourceFiles = [
+    'data/album-media.json',
+    'data/album-place-media.json',
+    'data/album-upgrade-media.json',
+    'data/album-west-upgrade-media.json',
+    'data/album-south-upgrade-media.json',
+    'data/album-extras.json',
+    'data/images.json',
+  ];
+  for (const relative of sourceFiles) {
+    const absolute = path.join(rootPath, relative);
+    if (!fs.existsSync(absolute)) continue;
+    let data;
+    try {
+      data = JSON.parse(fs.readFileSync(absolute, 'utf8'));
+    } catch (error) {
+      throw new Error(`Cannot parse curated album data ${relative}: ${error.message}`);
+    }
+    collectLocalImageReferences(data, references);
+  }
+  collectLocalImageReferences(album, references);
+  const invalid = [...references].filter((relative) => {
+    const absolute = path.join(rootPath, relative);
+    if (!fs.existsSync(absolute)) return true;
+    const stat = fs.statSync(absolute);
+    return !stat.isFile() || stat.size === 0;
+  });
+  if (invalid.length) {
+    throw new Error(
+      `Curated album references missing or empty JPEG/WebP assets:\n${invalid
+        .sort()
+        .map((relative) => ` - ${relative}`)
+        .join('\n')}`,
+    );
+  }
+  return [...references].sort();
 }
 
 async function createOfflineHtml(indexHtml, bundledApp, css, data, images) {
@@ -104,6 +199,13 @@ async function createOfflineHtml(indexHtml, bundledApp, css, data, images) {
 
 if (!fs.existsSync(path.join(root, 'index.html')))
   throw new Error('Cannot build without index.html');
+
+// Build and validate the album model before touching the previous static
+// output. A broken curated source must leave the last usable dist/ and offline
+// artifacts available for recovery and diagnosis.
+const album = createAlbum(root);
+assertAlbumAssets(root, album);
+
 fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
@@ -119,10 +221,15 @@ fs.writeFileSync(path.join(dist, '.nojekyll'), '');
 
 const appEntry = path.join(root, 'scripts', 'app.mjs');
 if (fs.existsSync(appEntry)) {
-  await bundle(appEntry, 'esm', true, path.join(dist, 'scripts', 'app.mjs'));
+  await bundle(
+    appEntry,
+    'esm',
+    true,
+    path.join(dist, 'scripts', 'app.mjs'),
+    releaseVersion,
+  );
 }
 
-const album = createAlbum(root);
 const data = { 'album-public.json': album };
 const mediaFiles = [
   ...new Set(album.photos.flatMap((photo) => [photo.src, photo.jpeg])),
@@ -142,11 +249,14 @@ fs.writeFileSync(
   path.join(dist, 'data', 'album-public.json'),
   JSON.stringify(album),
 );
-const indexHtml = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
+const indexHtml = versionedIndexHtml(
+  fs.readFileSync(path.join(root, 'index.html'), 'utf8'),
+);
+fs.writeFileSync(path.join(dist, 'index.html'), indexHtml);
 const cssPath = path.join(root, 'styles', 'site.css');
 const css = fs.existsSync(cssPath) ? fs.readFileSync(cssPath, 'utf8') : '';
 const appBundle = fs.existsSync(appEntry)
-  ? await bundle(appEntry, 'iife', false)
+  ? await bundle(appEntry, 'iife', false, undefined, releaseVersion)
   : '';
 const offlineHtml = await createOfflineHtml(
   indexHtml,

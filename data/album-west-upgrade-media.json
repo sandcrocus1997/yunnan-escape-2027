@@ -1,0 +1,180 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-27",
+  "purpose": "昆明与大理西部美食专页的图片投影清单；只复用已经通过许可与来源审核的媒体，不把菜式参考图或城市氛围图描述为门店实拍。",
+  "sourceManifests": [
+    "data/album-media.json",
+    "data/album-place-media.json",
+    "data/images.json",
+    "data/album-upgrade-media.json"
+  ],
+  "licensePolicy": "assignments 优先引用 sourceManifests 中已登记的 photoId；本清单新增的 photos 也必须保留 sourceUrl、author、license、season 与 caption。菜式图和氛围图均不得冒充具体门店实拍。",
+  "photos": [
+    {
+      "id": "west-food-dali-roasted-pork-shuanglang",
+      "objectId": "food-dali-meizijing",
+      "cityId": "dali",
+      "title": "白族风味烤五花肉（菜单变体参考）",
+      "alt": "双廊白族风味烤五花肉，菜式参考",
+      "src": "assets/images/album-west/food-dali-roasted-pork-shuanglang.jpg",
+      "jpeg": "assets/images/album-west/food-dali-roasted-pork-shuanglang.jpg",
+      "width": 1599,
+      "height": 1066,
+      "sourceWidth": 3827,
+      "sourceHeight": 2551,
+      "author": "N509FZ",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Bai_ethnic_style_roasted_pork_at_Shuanglang_(20200123121933).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "season": "2020-01",
+      "photoRole": "dish-reference",
+      "evidence": "equivalent-dish",
+      "caption": "白族风味烤五花肉菜单变体参考；原图拍摄于双廊 Story Restaurant，不是梅子井酒家实拍，不代表该店当前菜单、做法、分量或售价。"
+    },
+    {
+      "id": "ref-cuihu-north",
+      "objectId": "food-kunming-cui-fu",
+      "cityId": "kunming",
+      "title": "昆明翠湖夏日水岸",
+      "alt": "昆明翠湖夏日水岸，同片区氛围参考",
+      "src": "assets/images/album-west/ref-cuihu-north.webp",
+      "jpeg": "assets/images/album-west/ref-cuihu-north.jpg",
+      "author": "Zhangzhugang",
+      "season": "2025-08",
+      "width": 1280,
+      "height": 800,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Kunming_Cuihu_20250804_154009.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoRole": "atmosphere-reference",
+      "caption": "氛围参考",
+      "changes": "裁切至16:10，缩放并压缩"
+    },
+    {
+      "id": "ref-cuihu-south",
+      "objectId": "food-kunming-cuimanlong",
+      "cityId": "kunming",
+      "title": "翠湖东南岸",
+      "alt": "翠湖东南岸，同片区氛围参考",
+      "src": "assets/images/album-west/ref-cuihu-south.webp",
+      "jpeg": "assets/images/album-west/ref-cuihu-south.jpg",
+      "author": "N509FZ",
+      "season": "2024-02",
+      "width": 1280,
+      "height": 800,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Southeast_part_of_Cuihu_Park%2C_Kunming_(20240214122512).jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoRole": "atmosphere-reference",
+      "caption": "氛围参考",
+      "changes": "裁切至16:10，缩放并压缩"
+    },
+    {
+      "id": "ref-dali-renmin-road",
+      "objectId": "food-dali-zaihuishou",
+      "cityId": "dali",
+      "title": "大理古城人民路",
+      "alt": "大理古城人民路，同片区氛围参考",
+      "src": "assets/images/album-west/ref-dali-renmin-road.webp",
+      "jpeg": "assets/images/album-west/ref-dali-renmin-road.jpg",
+      "author": "瑞丽江的河水",
+      "season": "2019-07",
+      "width": 1280,
+      "height": 800,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E4%BA%BA%E6%B0%91%E8%B7%AF01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoRole": "atmosphere-reference",
+      "caption": "氛围参考",
+      "changes": "裁切至16:10，缩放并压缩"
+    },
+    {
+      "id": "ref-dali-south-gate",
+      "objectId": "food-dali-songmeiyuan",
+      "cityId": "dali",
+      "title": "大理古城南门",
+      "alt": "大理古城南门，同片区氛围参考",
+      "src": "assets/images/album-west/ref-dali-south-gate.webp",
+      "jpeg": "assets/images/album-west/ref-dali-south-gate.jpg",
+      "author": "ShuQizhe",
+      "season": "2026-02",
+      "width": 1280,
+      "height": 800,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Dali_Ancient_Town_20260220-7.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoRole": "atmosphere-reference",
+      "caption": "氛围参考",
+      "changes": "裁切至16:10，缩放并压缩"
+    },
+    {
+      "id": "ref-dali-old-quarter-february",
+      "objectId": "food-dali-duangongzi",
+      "cityId": "dali",
+      "title": "二月的大理古城街巷",
+      "alt": "二月的大理古城街巷，同片区氛围参考",
+      "src": "assets/images/album-west/ref-dali-old-quarter-february.webp",
+      "jpeg": "assets/images/album-west/ref-dali-old-quarter-february.jpg",
+      "author": "Ngguls",
+      "season": "2026-02",
+      "width": 1280,
+      "height": 800,
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:20260223_Dali_Old_Town_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "photoRole": "atmosphere-reference",
+      "caption": "氛围参考",
+      "changes": "裁切至16:10，缩放并压缩"
+    }
+  ],
+  "assignments": {
+    "food-kunming-jianxinyuan-baoshan": {
+      "photoId": "upgrade-food-kunming-crossing-noodles",
+      "caption": "云南过桥米线菜式参考；来源图不是建新园宝善街店实拍，不代表当前菜单、分量或售价。"
+    },
+    "food-kunming-fuzhaolou-jinjiang": {
+      "photoId": "upgrade-food-kunming-steam-pot-chicken",
+      "caption": "昆明汽锅鸡菜式参考；来源图不是福照楼锦江店实拍，不代表当前菜单、分量或售价。"
+    },
+    "food-kunming-cuimanlong": {
+      "photoId": "ref-cuihu-south",
+      "caption": "氛围参考"
+    },
+    "food-kunming-de-sijia": {
+      "photoId": "album-day-kunming-dawn",
+      "caption": "昆明城区日常氛围参考；不是德四家大观楼店门店或傣味烧烤实拍，不能证明当前装修、营业状态或菜单。"
+    },
+    "food-kunming-cui-fu": {
+      "photoId": "ref-cuihu-north",
+      "caption": "氛围参考"
+    },
+    "food-kunming-juncai": {
+      "photoId": "upgrade-food-kunming-juncai-mushroom-pot",
+      "caption": "真实云南菌菇火锅菜式参考，照片拍摄于 2023 年 7 月；不是菌彩翠湖店实拍，不表示 2027 年 1 月鲜菌供应、品种或价格。"
+    },
+    "food-dali-yangji-rushan": {
+      "photoId": "upgrade-food-dali-rushan",
+      "caption": "大理烤乳扇菜式参考；此投影专用于杨记乳扇·雕梅，不是该门店实拍，也不代表当前做法、分量或售价。"
+    },
+    "food-dali-meizijing": {
+      "photoId": "west-food-dali-roasted-pork-shuanglang",
+      "caption": "白族风味烤五花肉菜单变体参考；原图实拍于双廊 Story Restaurant，不是梅子井酒家门店实拍，不能证明当前烤肉/扣肉菜单、院落、座位或营业状态。"
+    },
+    "food-dali-duangongzi": {
+      "photoId": "ref-dali-old-quarter-february",
+      "caption": "氛围参考"
+    },
+    "food-dali-zaihuishou": {
+      "photoId": "ref-dali-renmin-road",
+      "caption": "氛围参考"
+    },
+    "food-dali-shanhaihui": {
+      "photoId": "album-day-dali-cangshan",
+      "caption": "苍山远眺与大理古城周边真实风景氛围参考；已移除喜洲喜林苑的异地配图，不是山海汇古城总店门店或白族菜实拍，不能证明当前环境、菜品或营业状态。"
+    },
+    "food-dali-songmeiyuan": {
+      "photoId": "ref-dali-south-gate",
+      "caption": "氛围参考"
+    }
+  }
+}

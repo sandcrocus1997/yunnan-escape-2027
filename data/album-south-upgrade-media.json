@@ -1,0 +1,139 @@
+{
+  "photos": [
+    {
+      "id": "upgrade-food-tengchong-dajiujia",
+      "sourceManifest": "data/album-upgrade-media.json",
+      "role": "dish-reference",
+      "note": "可用于妈妈的味道卡的大救驾菜品参考；来源不是该店实拍。"
+    },
+    {
+      "id": "album-day-tengchong-heshun",
+      "sourceManifest": "data/album-media.json",
+      "role": "atmosphere-reference",
+      "note": "和顺古镇区域实景，只作花姐/西董等腾冲古宅氛围参考。"
+    },
+    {
+      "id": "album-day-tengchong-heshun-street",
+      "sourceManifest": "data/album-media.json",
+      "role": "atmosphere-reference",
+      "note": "和顺石板街与市集实景，只作寸大妈早餐及古镇街巷氛围参考。"
+    },
+    {
+      "id": "upgrade-atmosphere-tengchong-heshun-shuanghong-bridge",
+      "src": "assets/images/album-upgrade/atmosphere-tengchong-heshun-shuanghong-bridge.jpg",
+      "jpeg": "assets/images/album-upgrade/atmosphere-tengchong-heshun-shuanghong-bridge.jpg",
+      "title": "和顺古镇双虹桥",
+      "alt": "腾冲和顺古镇双虹桥，氛围参考",
+      "width": 1280,
+      "height": 960,
+      "author": "瑞丽江的河水",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:和顺古镇_-_双虹桥_-_2023-08-02.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "season": "2023-08",
+      "photoRole": "atmosphere-reference",
+      "evidence": "exact-place",
+      "caption": "氛围参考：确属和顺古镇双虹桥；不是花姐私房菜门头、包房或菜品实拍。"
+    },
+    {
+      "id": "upgrade-hotel-tengchong-hot-spring-atmosphere",
+      "sourceManifest": "data/album-upgrade-media.json",
+      "role": "atmosphere-reference",
+      "note": "腾冲热海地热景观，不是悦椿阁露台、餐厅、客房或私汤实拍。"
+    },
+    {
+      "id": "upgrade-food-xishuangbanna-manfeilong-dai-grilled-chicken",
+      "sourceManifest": "data/album-upgrade-media.json",
+      "role": "dish-reference",
+      "note": "真实傣味烤鸡同类菜式；保留曼飞龙指定素材 ID，但不宣称为曼飞龙门店实拍。"
+    },
+    {
+      "id": "album-day-xishuangbanna-river-day",
+      "sourceManifest": "data/album-media.json",
+      "role": "atmosphere-reference",
+      "note": "景洪澜沧江河岸实景，只作椰德纳/小玉傣家等城市餐饮氛围参考。"
+    },
+    {
+      "id": "album-day-xishuangbanna-river-night",
+      "sourceManifest": "data/album-media.json",
+      "role": "atmosphere-reference",
+      "note": "景洪星光夜市一侧的澜沧江夜景，只作告庄夜间餐饮氛围参考。"
+    },
+    {
+      "id": "upgrade-atmosphere-xishuangbanna-manting-park-crossing-bridge",
+      "src": "assets/images/album-upgrade/atmosphere-xishuangbanna-manting-park-crossing-bridge.jpg",
+      "jpeg": "assets/images/album-upgrade/atmosphere-xishuangbanna-manting-park-crossing-bridge.jpg",
+      "title": "景洪曼听公园傣族风格跨河桥",
+      "alt": "景洪曼听公园傣族风格跨河桥，氛围参考",
+      "width": 1280,
+      "height": 853,
+      "author": "Liuxingy",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:景洪_曼听公园之傣族风格跨河桥_01.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "season": "2025-01",
+      "photoRole": "atmosphere-reference",
+      "evidence": "exact-place",
+      "caption": "氛围参考：确属曼听公园，靠近沐毫曼听店所在区域；不是餐厅门头、包房或菜品实拍。"
+    },
+    {
+      "id": "upgrade-food-xishuangbanna-wantai-lao-style-iced-coffee",
+      "src": "assets/images/album-upgrade/food-xishuangbanna-wantai-lao-style-iced-coffee.jpg",
+      "jpeg": "assets/images/album-upgrade/food-xishuangbanna-wantai-lao-style-iced-coffee.jpg",
+      "title": "老挝冰咖啡（西双版纳同类饮品）",
+      "alt": "西双版纳老挝冰咖啡，菜品参考",
+      "width": 969,
+      "height": 1200,
+      "author": "유신예",
+      "sourceUrl": "https://commons.wikimedia.org/wiki/File:Lao-style_iced_coffee.jpg",
+      "license": "CC BY-SA 4.0",
+      "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "season": "2025-12",
+      "photoRole": "dish-reference",
+      "evidence": "equivalent-dish",
+      "caption": "菜品参考：Wikimedia Commons 文件标注为西双版纳街摊/咖啡馆常见老挝冰咖啡；不是婉泰告庄一店实拍，不代表当前售价。"
+    }
+  ],
+  "assignments": {
+    "album-food-tengchong-mamas-taste-heshun": {
+      "photoId": "upgrade-food-tengchong-dajiujia",
+      "caption": "菜品参考：腾冲大救驾；不是妈妈的味道门店实拍，不代表当前菜单或售价。"
+    },
+    "album-food-tengchong-huajie-old-house": {
+      "photoId": "upgrade-atmosphere-tengchong-heshun-shuanghong-bridge",
+      "caption": "氛围参考：确属和顺古镇双虹桥；不是花姐私房菜古宅、包房或餐厅内部实拍。"
+    },
+    "album-food-tengchong-cundama-pea-noodle": {
+      "photoId": "album-day-tengchong-heshun-street",
+      "caption": "氛围参考：和顺古镇石板街与市集；不是寸大妈豆粉门头或早餐桌实拍。"
+    },
+    "album-food-tengchong-xidong-garden": {
+      "photoId": "album-day-tengchong-heshun",
+      "caption": "氛围参考：腾冲侨乡古镇区域；不是西董花园老宅、餐厅或菜品实拍。"
+    },
+    "food-tengchong-yuechun": {
+      "photoId": "upgrade-hotel-tengchong-hot-spring-atmosphere",
+      "caption": "氛围参考：腾冲热海地热景观；不是悦椿阁露台、餐厅、客房或私汤实拍。"
+    },
+    "food-xishuangbanna-manfeilong": {
+      "photoId": "upgrade-food-xishuangbanna-manfeilong-dai-grilled-chicken",
+      "caption": "菜品参考：真实傣味烤鸡同类菜式；不是曼飞龙烤鸡总店实拍，不代表当前菜单或售价。"
+    },
+    "food-xishuangbanna-muhao": {
+      "photoId": "upgrade-atmosphere-xishuangbanna-manting-park-crossing-bridge",
+      "caption": "氛围参考：确属曼听公园、靠近沐毫曼听店所在区域；未使用来源不支持的菠萝饭图，不是沐毫门店实拍。"
+    },
+    "food-xishuangbanna-yedena": {
+      "photoId": "album-day-xishuangbanna-river-day",
+      "caption": "氛围参考：景洪澜沧江河岸实景；不是椰德纳莎湾国际店门头、室内或菜品实拍。"
+    },
+    "album-food-xishuangbanna-wantai-iced-coffee": {
+      "photoId": "upgrade-food-xishuangbanna-wantai-lao-style-iced-coffee",
+      "caption": "菜品参考：Wikimedia Commons 西双版纳同类老挝冰咖啡；不是婉泰告庄一店实拍，不代表当前售价。"
+    },
+    "album-food-xishuangbanna-xiaoyu-peacock": {
+      "photoId": "album-day-xishuangbanna-river-night",
+      "caption": "氛围参考：景洪江边夜景；不是小玉傣家餐厅平台、孔雀宴或江景座位实拍。"
+    }
+  }
+}

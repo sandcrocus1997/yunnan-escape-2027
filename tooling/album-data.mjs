@@ -12,14 +12,6 @@ const groups = [
 ];
 const internal =
   /LOW.MEDIUM|\bnull\b|待核实|无法复核|待补充|当前抓取|high-speed rail|direct-air-if-available|\bair\b|置信度|已核实/i;
-const placeAreas = {
-  'hotel-kunming-intercontinental': '滇池度假区',
-  'hotel-kunming-crowne-plaza': '南屏街一带',
-  'food-kunming-jianxinyuan-baoshan': '宝善街',
-  'food-kunming-fuzhaolou-jinjiang': '昆明站一带',
-  'food-tengchong-yunli': '腾冲老城',
-  'food-xishuangbanna-manfeilong': '景洪',
-};
 const cityNames = {
   kunming: '昆明',
   dali: '大理',
@@ -37,6 +29,23 @@ const comfort = {
   dali: '留一晚给湖山景观。',
   tengchong: '把一个下午留给温泉。',
   xishuangbanna: '在景洪留一个晒太阳的下午。',
+};
+const spending = {
+  dali: {
+    value: '两城先选好接驳的房间。白天走洱海和古城，把预算留给一顿白族菜。',
+    balanced: '大理把湖景房连住几晚，昆明选市区。累了就回房看湖，想出门再去吃饭。',
+    premium: '把升级留给湖山景观、房间面积和更从容的接送，留一整个午后在酒店。',
+  },
+  tengchong: {
+    value: '选舒适的基础房，挑一天去泡温泉。进老城时顺路吃饭。',
+    balanced: '把预算留给带汤池的房型和方便的接驳，泡完汤可以直接休息。',
+    premium: '选有独立泡池的房型，留更多时间在酒店。体验预算还可以用在另外预约的按摩和出游。',
+  },
+  xishuangbanna: {
+    value: '住在好打车的景洪，逛完公园顺路吃傣味，把钱留给雨林那天。',
+    balanced: '选有泳池的度假酒店连住，空一个下午晒太阳，再选一顿傣味晚餐。',
+    premium: '把升级留给园林、宽敞房型和泳池。住在植物园一带时，把景洪市区的活动集中安排。',
+  },
 };
 const defaultTravel = {
   air: '揭阳飞昆明，落地后乘车到住处。',
@@ -60,30 +69,32 @@ function phrase(value, fallback = '') {
   );
 }
 
-function budget(plan, days) {
+function budget(plan, days, stays, places) {
   return Object.fromEntries(
     tiers.map((tier) => {
       const breakdown = keys.map((label) => ({ label, low: 0, high: 0 }));
       for (const row of plan.budgets[tier]) {
-        if (row.id === 'rental' && !row.amount) continue;
-        let index = groups.findIndex((group) => group.includes(row.id));
-        if (row.stayId) index = 1;
-        if (index < 0) index = 4;
-        const factor = row.perNight
-          ? days.filter((day) => day.stayId === row.stayId).length
-          : row.perDay
-            ? days.length
-            : 1;
+        if (row.stayId || (row.id === 'rental' && !row.amount)) continue;
+        const group = groups.findIndex((items) => items.includes(row.id));
+        const index = group < 0 ? 4 : group;
+        const factor = row.perDay ? days.length : 1;
         breakdown[index].low +=
-          factor *
-          (row.nightlyLow ?? row.dailyLow ?? row.low ?? row.amount ?? 0);
+          factor * (row.dailyLow ?? row.low ?? row.amount ?? 0);
         breakdown[index].high +=
-          factor *
-          (row.nightlyHigh ?? row.dailyHigh ?? row.high ?? row.amount ?? 0);
+          factor * (row.dailyHigh ?? row.high ?? row.amount ?? 0);
+      }
+      const hotels = stays.map(({ city, cityId, ids }) => {
+        const hotel = ids.map((id) => places.get(id)).find((item) => item.tier === tier);
+        const nights = days.filter((day) => day.cityId === cityId && day.stayId).length;
+        return { id: hotel.id, city, nights, low: hotel.price[0] * nights, high: hotel.price[1] * nights };
+      });
+      for (const hotel of hotels) {
+        breakdown[1].low += hotel.low;
+        breakdown[1].high += hotel.high;
       }
       const low = breakdown.reduce((sum, row) => sum + row.low, 0);
       const high = breakdown.reduce((sum, row) => sum + row.high, 0);
-      return [tier, { low, high, breakdown }];
+      return [tier, { low, high, breakdown, hotels }];
     }),
   );
 }
@@ -102,14 +113,6 @@ function dayVariants(plan) {
   };
 }
 
-function foodTag(place, copy) {
-  if (['必吃正餐', '小吃甜品', '氛围约会'].includes(copy?.tag)) return copy.tag;
-  if (/小吃|早餐|饮品|甜品/.test(place.category)) return '小吃甜品';
-  if (/情侣|氛围|约会|融合/.test(`${place.category} ${place.dish}`))
-    return '氛围约会';
-  return '必吃正餐';
-}
-
 export function createAlbum(root) {
   const read = (name, fallback) => {
     const file = path.join(root, 'data', `${name}.json`);
@@ -122,6 +125,15 @@ export function createAlbum(root) {
   const existing = read('images', []);
   const media = read('album-media', []);
   const placeMedia = read('album-place-media', []);
+  const upgradeMedia = [
+    read('album-upgrade-media', {}),
+    read('album-west-upgrade-media', {}),
+    read('album-south-upgrade-media', {}),
+  ];
+  const photoAssignments = Object.assign(
+    {},
+    ...upgradeMedia.map((item) => item.assignments),
+  );
   const newPhotos = Array.isArray(media)
     ? media
     : [
@@ -134,6 +146,7 @@ export function createAlbum(root) {
     ...existing,
     ...newPhotos,
     ...(Array.isArray(placeMedia) ? placeMedia : Object.values(placeMedia)),
+    ...upgradeMedia.flatMap((item) => item.photos || []),
   ];
   const publicPhotos = new Map();
   const photos = new Map(
@@ -177,61 +190,52 @@ export function createAlbum(root) {
         xishuangbanna: 'xishuangbanna-tropical',
       }[id],
     );
-  const records = {
-    ...Object.fromEntries(read('hotels', []).map((place) => [place.id, place])),
-    ...Object.fromEntries(
-      read('restaurants', []).map((place) => [place.id, place]),
-    ),
-    ...Object.fromEntries(
-      read('album-extras', []).map((place) => [place.id, place]),
-    ),
-  };
+  const restaurantResearch = new Map(read('restaurants', []).map((place) => [place.id, place]));
+  const selection = [
+    ...read('album-hotels', []).map((place) => ({ ...place, type: 'hotel' })),
+    ...[...read('album-food-west', []), ...read('album-food-south', [])].map((place) => ({ ...place, type: 'food' })),
+  ];
   const displayPlaces = new Map();
-  function choosePlaces(list, type) {
-    const uniqueImages = new Set();
-    return [...new Set(list)].flatMap((id) => {
-      const place = records[id];
-      const photo =
-        photoFrom(place?.albumPhoto) ||
-        candidatePhotos.find(
-          (item) =>
-            item.objectId === id &&
-            item.src &&
-            fs.existsSync(path.join(root, item.src)),
-        );
-      if (id === 'food-dali-meizijing' && /乳扇/.test(photo?.title || ''))
-        return [];
-      if (!place || !photo || uniqueImages.has(photo.src)) return [];
-      const photoId = publishedPhoto(photo);
-      if (!photoId) return [];
-      uniqueImages.add(photo.src);
-      const copy = editorial.places?.[id];
-      const display = {
-        id,
-        type,
-        photoId,
-        cityId: place.cityId,
-        name: copy?.title || place.name,
-        hook: phrase(
-          copy?.hook || (type === 'food' ? place.dish : place.summary),
-          comfort[place.cityId],
-        ),
-        area:
-          copy?.area || place.area || placeAreas[id] || cityNames[place.cityId],
-        address: place.address,
-        price: place.price,
-        tag: type === 'food' ? foodTag(place, copy) : '',
-        caption:
-          place.caption ||
-          (['signature-dish', 'dish-reference'].includes(photo.photoRole) ||
-          /菜式参考|菜品参考|菜品示例/.test(photo.caption || '')
-            ? '菜式参考'
-            : ''),
-        sourceUrl: place.sourceUrl,
-      };
-      displayPlaces.set(id, display);
-      return [id];
+  for (const place of selection) {
+    const { id, type, cityId, name, area, address, price } = place;
+    const bookingUrl = type === 'hotel'
+      ? place.ctripUrl || place.bookingUrl
+      : place.reviewUrl || place.bookingUrl;
+    const assignment = photoAssignments[id];
+    const assignedId = typeof assignment === 'string' ? assignment : assignment?.photoId;
+    const photo = photos.get(assignedId || place.photoId) ||
+      [...candidatePhotos].reverse().find((item) => item.objectId === id);
+    const photoId = publishedPhoto(photo);
+    if (!photoId) throw new Error(`Missing attributed album photo for ${id}`);
+    if (displayPlaces.has(id)) throw new Error(`Duplicate album place ${id}`);
+    const captionInfo = [assignment?.caption, photo.caption, photo.photoRole].join(' ');
+    const caption = /菜式参考|菜品参考|菜品示例|dish-reference|signature-dish/.test(captionInfo)
+      ? '菜品参考'
+      : /氛围参考|atmosphere-reference/.test(captionInfo) ? '氛围参考' : '';
+    const opened = place.opened && /^\d{4}$/.test(place.opened)
+      ? `${place.opened}年开业`
+      : place.opened;
+    displayPlaces.set(id, {
+      id, type, cityId, name, area, address, price, bookingUrl, photoId, caption,
+      hook: phrase(place.hook),
+      ...(type === 'hotel' ? {
+        tier: place.tier, opened, room: place.room?.split(/[；;]/u)[0],
+        rating: place.rating?.split(/[（(]/u)[0].trim(),
+        reviewNote: phrase(place.reviewNote),
+      } : {
+        tag: place.tag,
+      }),
     });
+  }
+  const byStage = (cityId, type) =>
+    [...displayPlaces.values()].filter((place) => place.cityId === cityId && place.type === type).map((place) => place.id);
+  for (const cityId of Object.keys(cityNames)) {
+    const hotels = byStage(cityId, 'hotel').map((id) => displayPlaces.get(id));
+    const food = byStage(cityId, 'food').map((id) => displayPlaces.get(id));
+    if (hotels.length < 3 || hotels.length > (cityId === 'kunming' ? 3 : 4) || tiers.some((tier) => !hotels.some((hotel) => hotel.tier === tier)))
+      throw new Error(`Incomplete hotel tiers for ${cityId}`);
+    if (food.length < 5 || food.length > 6 || !food.some((place) => place.tag === '氛围约会'))
+      throw new Error(`Incomplete restaurant list for ${cityId}`);
   }
   const plans = original.plans.map((plan) => {
     const copy =
@@ -265,11 +269,12 @@ export function createAlbum(root) {
         : !entry.stay || entry.stay.startsWith('hotel-')
           ? accommodation[day.cityId]
           : entry.stay;
-      const foodId = entry.food?.startsWith('food-')
+      const foodId = displayPlaces.has(entry.food) || entry.food?.startsWith('food-')
         ? entry.food
         : entry.foodId;
+      const listedMeal = displayPlaces.get(foodId);
       const food =
-        records[foodId]?.dish?.split(/[、，]/)[0] ||
+        listedMeal?.name || restaurantResearch.get(foodId)?.dish?.split(/[、，]/)[0] ||
         (foodId ? '' : entry.food) ||
         '在住处附近吃点热的';
       const tripMode =
@@ -295,6 +300,7 @@ export function createAlbum(root) {
         evening: phrase(entry.evening, '吃顿暖饭，晚上早点休息。'),
         stay,
         food,
+        ...(listedMeal ? { foodId: listedMeal.id } : {}),
         travel: phrase(
           entry.travel || entry.transport,
           defaultTravel[tripMode],
@@ -306,32 +312,12 @@ export function createAlbum(root) {
         ),
       };
     });
-    const recommended = new Set(copy.hotels || copy.curatedHotelIds || []);
-    const shortlist = Object.values(records).filter(
-      (place) => place.cityId === 'kunming' || place.cityId === plan.id,
-    );
-    const ordered = (items, preferred) => [
-      ...preferred,
-      ...items.filter((item) => !preferred.includes(item)),
-    ];
-    const hotels = choosePlaces(
-      ordered(
-        shortlist
-          .filter((place) => place.id.startsWith('hotel-'))
-          .map((place) => place.id),
-        [...recommended],
-      ),
-      'hotel',
-    );
-    const dining = choosePlaces(
-      ordered(
-        shortlist
-          .filter((place) => place.id.startsWith('food-'))
-          .map((place) => place.id),
-        copy.restaurants || copy.curatedFoodIds || [],
-      ),
-      'food',
-    );
+    const stages = ['kunming', plan.id];
+    const stays = stages.map((cityId) => ({
+      cityId, city: cityNames[cityId],
+      area: cityId === 'kunming' ? '旅程的第一站' : accommodation[cityId],
+      comfort: comfort[cityId], ids: byStage(cityId, 'hotel'),
+    }));
     return {
       id: plan.id,
       city: cityNames[plan.id],
@@ -344,10 +330,7 @@ export function createAlbum(root) {
         copy.coverHighlights ||
         plan.highlights
       ).slice(0, 3),
-      budgetNote: phrase(
-        copy.budgetNote || copy.budgetTradeoff,
-        comfort[plan.id],
-      ),
+      spending: spending[plan.id],
       coverId,
       days,
       itineraries: Object.fromEntries(
@@ -359,23 +342,19 @@ export function createAlbum(root) {
       budgets: Object.fromEntries(
         Object.entries(variants).map(([count, variant]) => [
           count,
-          budget(plan, variant),
+          budget(plan, variant, stays, displayPlaces),
         ]),
       ),
-      stays: ['kunming', plan.id].map((cityId) => ({
+      stays,
+      dining: stages.map((cityId) => ({
+        cityId,
         city: cityNames[cityId],
-        area: cityId === 'kunming' ? '旅程的第一站' : accommodation[cityId],
-        comfort: comfort[cityId],
-        ids: hotels.filter((id) => records[id]?.cityId === cityId).slice(0, 2),
-      })),
-      dining: ['kunming', plan.id].map((cityId) => ({
-        city: cityNames[cityId],
-        ids: dining.filter((id) => records[id]?.cityId === cityId).slice(0, 6),
+        ids: byStage(cityId, 'food'),
       })),
     };
   });
   return {
-    version: '2.0.0',
+    version: '2.1.0',
     heroId,
     plans,
     places: [...displayPlaces.values()],

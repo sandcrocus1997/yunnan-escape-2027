@@ -6,6 +6,7 @@
 
 - `data/` 是行程、地点、交通、预算和图像的主源。实体使用稳定 ID。已有 ID 保留，迁移需兼容存储和分享快照。
 - `scripts/app.mjs` 负责四个画册视图和二级备忘，`scripts/album-state.mjs` 保存当前路线、预算档位和心动，`styles/site.css` 负责样式及打印。`tooling/album-data.mjs` 提取发布数据，与原始研究文件分开。
+- `data/album-hotels.json` 的房型、档位及每晚价格联动住宿卡与预算。`data/album-food-{west,south}.json` 与各自媒体清单负责美食。换店或换图时同时核对行程引用、照片说明和原本收藏 ID。
 - `research/` 记录来源、评分方法、待核实项及图片授权。新增或更新内容应同步来源、核实日期、适用日期和状态。
 - `tooling/` 用于构建及验收。仅发布 `dist/` 的允许内容，资源使用相对路径，Hash 深链接须在仓库子路径刷新可用。
 

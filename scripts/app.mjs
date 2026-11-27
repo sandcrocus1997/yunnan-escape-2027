@@ -7,9 +7,9 @@ const overlay = document.querySelector('#overlay');
 const notice = document.querySelector('#notice');
 const state = loadAlbumState();
 const tiers = [
-  ['value', '高性价比', '住得舒服，钱留给想做的事。'],
-  ['balanced', '均衡推荐', '选一两晚更好的住处，吃几顿喜欢的饭。'],
-  ['premium', '品质升级', '把好房间、接送和休息时间都留宽一点。'],
+  ['value', '高性价比'],
+  ['balanced', '均衡推荐'],
+  ['premium', '品质升级'],
 ];
 const filters = ['全部', '必吃正餐', '小吃甜品', '氛围约会'];
 const views = new Set([
@@ -57,6 +57,8 @@ const dayWord = (iso) =>
 const midpoint = (row) => (row.low + row.high) / 2;
 const planFor = (id) => album.plans.find((plan) => plan.id === id);
 const currentPlan = () => planFor(state.plan);
+const currentBudget = (plan) => plan.budgets[state.days][state.tier];
+const tierLabel = (tier) => tiers.find(([id]) => id === tier)?.[1];
 const findDays = (plan, count = state.days) =>
   plan.itineraries[count].map((id) => plan.days.find((day) => day.id === id));
 
@@ -134,7 +136,6 @@ function home() {
 
 function dayCard(day, date, index) {
   const photo = photos.get(day.photoId);
-  const chips = [day.stay, day.food].filter(Boolean);
   return h`<article class="day-card" id="day-${day.id}">
     <figure>${picture(day.photoId, 'day-media', index === 0)}${photo ? h`<figcaption class="image-caption">${photo.title}</figcaption>` : ''}</figure>
     <div class="day-body"><p class="day-meta"><span>Day ${String(index + 1).padStart(2, '0')}</span><span>${dayWord(date.date)} · ${date.weekday}</span><span>${day.city}</span></p>
@@ -146,7 +147,7 @@ function dayCard(day, date, index) {
       ].map(
         ([label, value]) => h`<div><dt>${label}</dt><dd>${value}</dd></div>`,
       )}</dl>
-      <div class="day-footer">${chips.map((value, i) => h`<p><span>${i === 0 ? '住' : '吃'}</span> ${value}</p>`)}</div>
+      <div class="day-footer"><p><span>住</span> ${day.stay}</p><p><span>吃</span> ${day.foodId ? h`<a href="#/stay-food?food=${day.foodId}">${day.food}</a>` : day.food}</p></div>
       <details class="day-details"><summary>怎么走 · 天气变化时</summary><div><p><strong>路上</strong> ${day.travel}${day.minutes ? h` <span class="travel-time">约 ${day.minutes} 分钟</span>` : ''}</p><p><strong>天气一变</strong> ${day.rain}</p></div></details>
     </div>
   </article>`;
@@ -160,27 +161,50 @@ function itinerary() {
     <div class="section wrap itinerary-tail"><a class="button button-primary" href="#/stay-food">看看住哪、吃什么</a>${daysChoice()}</div>`;
 }
 
-function placeCard(place, recommendation = '') {
+function placeCard(place, recommended = false) {
   const photo = photos.get(place.photoId);
   const [low, high] = place.price || [];
   const point = `${place.name} ${place.address}`;
-  return h`<article class="place-card">
+  const isHotel = place.type === 'hotel';
+  const destination = (isHotel ? route.hotel : route.food) === place.id;
+  const mapUrl = `https://www.amap.com/search?query=${encodeURIComponent(point)}`;
+  const description = isHotel ? h`<p class="place-room"><span>推荐房型</span> ${place.room}</p>` : '';
+  return h`<article class="place-card" data-city-id="${place.cityId}" id="place-${place.id}" tabindex="-1"
+    ${isHotel ? h`data-hotel-id="${place.id}" data-hotel-tier="${place.tier}"` : h`data-food-id="${place.id}"`}
+    ${recommended ? h`data-hotel-recommended="true"` : ''} ${destination ? h`data-place-target="true"` : ''}>
     <figure>${picture(place.photoId, 'place-image')}${place.caption ? h`<figcaption class="image-caption">${place.caption} · ${photo.title}</figcaption>` : ''}</figure>
-    <div class="place-body"><p class="kicker">${[recommendation, place.tag, place.area].filter(Boolean).join(' · ')}</p><h3>${place.name}</h3><p class="place-hook">${place.hook}</p>
-      ${low != null ? h`<p class="place-price">${priceRange(low, high)} <small>${place.type === 'hotel' ? '每晚参考' : '两人参考'}</small></p>` : ''}
+    <div class="place-body">
+      ${recommended ? h`<span class="recommendation">当前预算推荐</span>` : ''}
+      <p class="kicker">${[isHotel ? tierLabel(place.tier) : place.tag, place.area].filter(Boolean).join(' · ')}</p>
+      <h3>${place.name}</h3>${description}
+      <p class="place-hook">${place.hook}</p>
+      ${isHotel ? h`<p class="place-facts">${[place.opened, place.rating].filter(Boolean).join(' · ')}</p>` : ''}
+      ${low != null ? h`<p class="place-price">${priceRange(low, high)} <small>${isHotel ? '1 月每晚估算' : '两人参考'}</small></p>` : ''}
       <div class="place-actions">${favorite(place.id, place.name)}</div>
-      <details class="day-details place-location"><summary>${place.area} · 位置与导航</summary><p>${place.address}</p><div class="place-actions">${link(`https://www.amap.com/search?query=${encodeURIComponent(point)}`, '高德导航', 'text-link')}${button('复制地址', h`data-copy-address="${place.id}"`, 'text-link')}</div></details>
+      <div class="place-actions place-links">${link(mapUrl, '高德导航', 'text-link')}${link(place.bookingUrl, isHotel ? '携程实拍与评价' : '实拍与评价', 'text-link')}</div>
+      <details class="day-details place-location" ${destination ? h`open` : ''}>
+        <summary>${isHotel ? '位置与入住提示' : '餐厅地址'}</summary>
+        <p>${place.address}</p>${place.reviewNote ? h`<p>${place.reviewNote}</p>` : ''}
+        <div class="place-actions">${button('复制地址', h`data-copy-address="${place.id}"`, 'text-link')}</div>
+      </details>
     </div>
   </article>`;
 }
 
 function stayFood() {
   const plan = currentPlan();
+  const picks = currentBudget(plan).hotels;
   return h`${pageHead('住下来，也吃得好', `昆明 ＋ ${plan.city}`)}
-    <section class="section wrap">${heading('住哪一带')}
-      ${plan.stays.map((stage, index) => h`<div class="place-stage"><h3>${stage.city} · ${stage.area}</h3><p class="lede">${index === 0 ? '先住两晚' : `连住 ${state.days - 3} 晚`}，${stage.comfort}</p>${stage.ids.length ? h`<div class="stays-grid">${stage.ids.map((id, i) => placeCard(places.get(id), i === 0 ? '想住这里' : '也可以住这里'))}</div>` : ''}</div>`)}
+    <section class="section wrap"><div class="section-heading hotel-heading"><h2>想住哪里</h2><a href="#/stay-food?section=food" class="text-link">先看看吃什么</a></div>
+      <div class="filter-tabs hotel-tiers" role="group" aria-label="住宿预算档位">${tiers.map(([id, label]) => button(label, h`data-tier="${id}" aria-pressed="${state.tier === id}"`))}</div>
+      ${plan.stays.map((stage, index) => {
+        const pick = picks[index];
+        const ordered = [pick.id, ...stage.ids.filter((id) => id !== pick.id)];
+        return h`<div class="place-stage"><h3>${stage.city} · ${stage.area}</h3><p class="lede">连住 ${pick.nights} 晚，${stage.comfort}</p>
+          <div class="stays-grid hotel-grid">${ordered.map((id) => placeCard(places.get(id), id === pick.id))}</div></div>`;
+      })}
     </section>
-    <section class="section wrap food-section">${heading('想吃这几口')}
+    <section class="section wrap food-section" id="food">${heading('想吃这几口')}
       <div class="filter-tabs" aria-label="按口味看餐厅">${filters.map((filter) => button(filter, h`data-food-filter="${filter}" aria-pressed="${foodFilter === filter}"`))}</div>
       ${plan.dining.map((stage) => {
         const items = stage.ids
@@ -193,6 +217,23 @@ function stayFood() {
       ${plan.dining.some((stage) => stage.ids.some((id) => foodFilter === '全部' || places.get(id).tag === foodFilter)) ? '' : h`<p class="lede">这个口味留到路上慢慢挑。</p>`}
     </section>
     <div class="wrap section"><a class="button button-primary" href="#/summary">看看我的选择和预算</a></div>`;
+}
+
+function hotelPair(active) {
+  const lodging = active.breakdown.find((row) => row.label === '住处');
+  return h`<section class="hotel-pair" id="hotel-pair" aria-labelledby="hotel-pair-title">
+    <h3 id="hotel-pair-title">这几晚住哪里</h3>
+    <ul>${active.hotels.map((pick) => {
+      const hotel = places.get(pick.id);
+      return h`<li data-nights="${pick.nights}">
+        <p class="kicker">${pick.city} · ${pick.nights} 晚</p>
+        <a href="#/stay-food?hotel=${pick.id}" data-hotel-link="${pick.id}" class="text-link">${hotel.name}</a>
+        <p class="muted">${hotel.room}</p>
+        <strong>${priceRange(pick.low, pick.high)}</strong>
+      </li>`;
+    })}</ul>
+    <p class="hotel-pair-total">两城住宿合计 <strong>${priceRange(lodging.low, lodging.high)}</strong></p>
+  </section>`;
 }
 
 function budgetView(plan) {
@@ -212,10 +253,11 @@ function budgetView(plan) {
       : `比均衡${diff(tier) < 0 ? '少' : '多'}约 ${yuan(Math.abs(diff(tier)))}`;
   return h`<section class="wrap section budget-section" id="budget">${heading('两个人的花费', `${state.days} 天 ${state.days - 1} 晚`)}
     <div class="budget-tiers" role="group" aria-label="选择预算档位">${tiers.map(([id, label]) => h`<button type="button" class="tier-card" data-tier="${id}" aria-pressed="${state.tier === id}"><span>${label}</span><strong>${priceRange(budget[id].low, budget[id].high)}</strong><small>${delta(id)}</small></button>`)}</div>
-    <div class="budget-composition"><div class="budget-heading"><h3>花在哪里</h3><p>${tiers.find(([id]) => id === state.tier)[2]} ${plan.budgetNote}</p></div>
+    ${hotelPair(active)}
+    <div class="budget-composition" id="budget-metrics"><div class="budget-heading"><h3>花在哪里</h3><p>${plan.spending[state.tier]}</p></div>
       <div class="budget-bar" aria-hidden="true">${values.map((row, index) => h`<span style="--share:${row.percent}%;--color:${segmentColors[index]}"></span>`)}</div>
       <ul class="budget-breakdown">${values.map((row, index) => h`<li class="budget-line"><span><i style="--color:${segmentColors[index]}" aria-hidden="true"></i>${row.label}</span><strong>${yuan(row.amount)}</strong><small>${Math.round(row.percent)}%</small></li>`)}</ul>
-      <p class="muted budget-caption">各项按价格区间的中间值估算。机票和房价会随日期变化。</p>
+      <p class="muted budget-caption">各项按价格区间的中间值估算。房价与机票以预订时为准，体验额留给另行付费的活动。</p>
     </div>${daysChoice()}
   </section>`;
 }
@@ -268,7 +310,7 @@ function notes() {
     </section>
     <section class="section wrap">${heading('照片和资料')}
       <details class="day-details"><summary>旅行资料</summary><p>路线和房价会随日期变化。行程调研记录最后核对于 2026 年 11 月 27 日。</p><div class="download-list">${link('https://github.com/sandcrocus1997/yunnan-escape-2027/tree/main/research', '查看调研记录', 'text-link')}${link('https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1', '云南旅行服务', 'text-link')}</div></details>
-      <details class="day-details"><summary>这本画册里的照片</summary><ul class="photo-sources">${album.photos.map((photo) => h`<li><strong>${photo.title}</strong> · ${photo.author}${photo.season ? ` · ${photo.season}` : ''} · ${link(photo.sourceUrl, '照片出处', 'text-link')} ${link(photo.licenseUrl, photo.license, 'text-link')}</li>`)}</ul></details>
+      <details class="day-details"><summary>这本画册里的照片</summary><p>照片均在本地缩放、压缩或裁切。卡片标注的氛围与菜品参考用于了解片区与风味，房型实拍可从酒店详情查看。</p><ul class="photo-sources">${album.photos.map((photo) => h`<li><strong>${photo.title}</strong> · ${photo.author}${photo.season ? ` · ${photo.season}` : ''} · ${link(photo.sourceUrl, '照片出处', 'text-link')} ${link(photo.licenseUrl, photo.license, 'text-link')}</li>`)}</ul></details>
     </section>`;
 }
 
@@ -295,6 +337,8 @@ function activeRoute() {
     planId: id || params.get('plan'),
     section: name === 'plans' ? 'routes' : params.get('section'),
     day: params.get('day'),
+    hotel: view === 'stay-food' ? params.get('hotel') : null,
+    food: view === 'stay-food' ? params.get('food') : null,
   };
 }
 
@@ -310,6 +354,7 @@ function draw({ move = false, focus = '' } = {}) {
   render(main, templates[route.view]());
   main.dataset.view = route.view;
   main.dataset.activePlan = state.plan;
+  main.dataset.activeTier = state.tier;
   main.setAttribute('aria-busy', 'false');
   document.querySelectorAll('[data-nav]').forEach((element) => {
     if (element.dataset.nav === route.view)
@@ -317,15 +362,14 @@ function draw({ move = false, focus = '' } = {}) {
     else element.removeAttribute('aria-current');
   });
   if (move) {
-    const anchor =
-      route.section === 'routes'
-        ? document.getElementById('routes')
-        : route.day
-          ? document.getElementById(`day-${route.day}`)
-          : null;
+    const place = route.hotel || route.food;
+    let anchorId = ['routes', 'food'].includes(route.section) ? route.section : '';
+    if (route.day) anchorId = `day-${route.day}`;
+    if (place) anchorId = `place-${place}`;
+    const anchor = anchorId && document.getElementById(anchorId);
     if (anchor) anchor.scrollIntoView();
     else window.scrollTo(0, 0);
-    main.focus({ preventScroll: true });
+    (place && anchor ? anchor : main).focus({ preventScroll: true });
   }
   if (focus) main.querySelector(focus)?.focus({ preventScroll: true });
 }
@@ -333,14 +377,18 @@ function draw({ move = false, focus = '' } = {}) {
 function readRoute(move) {
   if (overlay.open) closeOverlay();
   route = activeRoute();
-  if (planFor(route.planId)) {
-    state.plan = route.planId;
+  const placeCity = places.get(route.hotel || route.food)?.cityId;
+  const nextPlan = planFor(placeCity) || planFor(route.planId);
+  if (nextPlan) {
+    state.plan = nextPlan.id;
     saveAlbumState(state);
   }
   if (route.planId || olderRoutes.has(route.name)) {
     const query = new URLSearchParams();
     if (route.section) query.set('section', route.section);
     if (route.day) query.set('day', route.day);
+    if (route.hotel) query.set('hotel', route.hotel);
+    if (route.food) query.set('food', route.food);
     try {
       history.replaceState(
         null,
@@ -441,6 +489,10 @@ function onClick(event) {
     state.plan = data.choicePlan;
     saveAlbumState(state);
     if (element.tagName === 'A' && route.view !== 'itinerary') return;
+    if (route.hotel || route.food) {
+      history.replaceState(null, '', '#/stay-food');
+      route = activeRoute();
+    }
     foodFilter = '全部';
     draw({ focus: `button[data-choice-plan="${state.plan}"]` });
     return;

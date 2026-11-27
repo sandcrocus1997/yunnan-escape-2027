@@ -1,0 +1,242 @@
+[
+  {
+    "id": "food-kunming-jianxinyuan-baoshan",
+    "cityId": "kunming",
+    "name": "建新园·云南过桥米线（宝善街店）",
+    "area": "五华区宝善街",
+    "address": "昆明市五华区宝善街195号",
+    "tag": "小吃甜品",
+    "price": [
+      35,
+      90
+    ],
+    "hook": "把滚汤、米线和配料分开端上桌，适合抵达昆明后的第一顿热饭。",
+    "sourceUrl": "https://ditu.amap.com/place/B0367041E1",
+    "reviewUrl": "https://ditu.amap.com/place/B0367041E1",
+    "bookingUrl": "https://ditu.amap.com/place/B0367041E1",
+    "priceBasis": "高德页面列出宝善街195号门店；现有规划资料按两人一份米线与小吃估算，实际菜单和营业需临近复核。",
+    "photoHint": "一只热汤碗、分装配料和老字号门头，避免把夏季菌子图当作当季素材。",
+    "status": "地址已核实，营业与价格待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-kunming-fuzhaolou-jinjiang",
+    "cityId": "kunming",
+    "name": "福照楼汽锅鸡饭店（锦江店）",
+    "area": "官渡区北京路",
+    "address": "昆明市官渡区北京路98号锦江大酒店1楼",
+    "tag": "必吃正餐",
+    "price": [
+      150,
+      300
+    ],
+    "hook": "汽锅鸡适合两个人慢慢分食，正式但不需要把交通排成一场远征。",
+    "sourceUrl": "https://m.tuniu.com/restaurant/1806741/",
+    "reviewUrl": "https://m.tuniu.com/restaurant/1806741/",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E7%A6%8F%E7%85%A7%E6%A5%BC%E6%B1%BD%E9%94%85%E9%B8%A1%E9%A5%AD%E5%BA%97%E9%94%A6%E6%B1%9F%E5%BA%97",
+    "priceBasis": "两人一锅汽锅鸡加一份蔬菜的规划区间，来源页面列有门店和招牌菜；价格、等位和锅型以当日菜单为准。",
+    "photoHint": "汽锅揭盖的热气、砂锅和两人分食的桌面，不使用非该店的菌锅图片。",
+    "status": "门店与地址已有公开页面，营业待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-kunming-cuimanlong",
+    "cityId": "kunming",
+    "name": "翠满珑破酥包（翠湖店）",
+    "area": "翠湖南门",
+    "address": "昆明市五华区翠湖南路5号怡翠轩A幢1层A2号",
+    "tag": "小吃甜品",
+    "price": [
+      12,
+      35
+    ],
+    "hook": "买两个花生糖腿破酥包，边走边吃，再去翠湖晒晒太阳。",
+    "sourceUrl": "https://www.wingontravel.com/discovery/restaurant-153977128",
+    "reviewUrl": "https://www.wingontravel.com/discovery/restaurant-153977128",
+    "bookingUrl": "https://www.wingontravel.com/discovery/restaurant-153977128",
+    "priceBasis": "按两人买几只包子的小吃预算估算。公开页面列门牌，现场菜单未见。",
+    "status": "公开门店与街区近期介绍互证，营业以现场为准",
+    "checkedAt": "2026-11-27",
+    "photoHint": "同片区翠湖南门或明确标作普通蒸包参考，勿把普通包子称为破酥包"
+  },
+  {
+    "id": "food-kunming-de-sijia",
+    "cityId": "kunming",
+    "name": "德四家·云南傣味烧烤（大观楼店）",
+    "area": "西山区大观楼片区",
+    "address": "昆明市西山区西园路54号东陆坊邻里中心1号楼107、2号楼101",
+    "tag": "必吃正餐",
+    "price": [
+      120,
+      260
+    ],
+    "hook": "想吃烧烤时就近解决，少一点网红路线，多一点桌边烟火。",
+    "sourceUrl": "https://ditu.amap.com/place/B0L1DUU44D",
+    "reviewUrl": "https://ditu.amap.com/place/B0L1DUU44D",
+    "bookingUrl": "https://ditu.amap.com/place/B0L1DUU44D",
+    "priceBasis": "两人少量烤肉、烤蔬菜和主食的规划区间；高德门店页面用于位置核对，营业以当日为准。",
+    "photoHint": "炭火、包烧类和少量烤蔬菜，避免使用西双版纳餐厅照片冒充昆明门店。",
+    "status": "门店与地址已核对，营业待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-kunming-cui-fu",
+    "cityId": "kunming",
+    "name": "翠府",
+    "area": "翠湖北路",
+    "address": "昆明市五华区翠湖北路76号",
+    "tag": "氛围约会",
+    "price": [
+      600,
+      900
+    ],
+    "hook": "沿翠湖散完步，坐下来慢慢吃顿饭。想看湖，可以提前问有没有靠窗位。",
+    "sourceUrl": "https://www.sina.cn/gc/article/nimrkxi4044843.html",
+    "reviewUrl": "https://www.amap.com/place/B03670W4O1",
+    "bookingUrl": "https://www.amap.com/place/B03670W4O1",
+    "priceBasis": "公开推荐页给出人均约390元，按两人规划为约600–900元；菜单、预约和价格需官方/门店临近确认。",
+    "photoHint": "民国风小楼、翠湖边的暖光和一两道云南菜，需确认图片确属该店后再使用。",
+    "status": "公开页面列出地址与人均参考，营业和预约待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-kunming-juncai",
+    "cityId": "kunming",
+    "name": "菌彩·野生菌火锅（翠湖店）",
+    "area": "翠湖南门",
+    "address": "昆明市五华区翠湖南路4号2楼",
+    "tag": "必吃正餐",
+    "price": [
+      180,
+      260
+    ],
+    "hook": "点一锅土鸡菌汤和一份菌菇拼盘。冬天先问供应哪些菌，按店员提示煮透再吃。",
+    "sourceUrl": "https://m.kunming.cn/news/c/2026-05-07/14039060.shtml",
+    "reviewUrl": "https://ditu.amap.com/search?query=%E8%8F%8C%E5%BD%A9%C2%B7%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85%E7%BF%A0%E6%B9%96%E5%BA%97%20%E7%BF%A0%E6%B9%96%E5%8D%97%E8%B7%AF4%E5%8F%B7",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E8%8F%8C%E5%BD%A9%C2%B7%E9%87%8E%E7%94%9F%E8%8F%8C%E7%81%AB%E9%94%85%E7%BF%A0%E6%B9%96%E5%BA%97%20%E7%BF%A0%E6%B9%96%E5%8D%97%E8%B7%AF4%E5%8F%B7",
+    "priceBasis": "昆明信息港 2026 年 5 月文章人均约90–130元，乘2仅供规划。1月菌种与价格以门店为准。",
+    "status": "2026年市级媒体报道有该门店；冬季菜单以当日为准",
+    "checkedAt": "2026-11-27",
+    "photoHint": "云南菌子火锅或菌锅食材图，注明菜品参考，不暗示真实门店或1月现采"
+  },
+  {
+    "id": "food-dali-yangji-rushan",
+    "cityId": "dali",
+    "name": "杨记乳扇·雕梅",
+    "area": "大理古城复兴路",
+    "address": "大理古城复兴路303号",
+    "tag": "小吃甜品",
+    "price": [
+      18,
+      60
+    ],
+    "hook": "先吃烤乳扇，再看两个人要不要加一份雕梅或烤饵块，适合古城散步中途停下。",
+    "sourceUrl": "https://www.dlyyj.cn/eat/yangi-rushan.html",
+    "reviewUrl": "https://www.sohu.com/a/997208891_121948408",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E6%9D%A8%E8%AE%B0%E4%B9%B3%E6%89%87%E9%9B%95%E6%A2%85%20%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E",
+    "priceBasis": "公开页面列出烤乳扇单串约8–12元，另有复兴路303号、人均约9元的门店信息；两人尝鲜按18–60元规划。",
+    "photoHint": "烤乳扇刷玫瑰酱、雕梅小碟和复兴路门头，需使用该门店实拍或许可明确的图片。",
+    "status": "名称、地址与单价有公开页面，营业需临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-dali-meizijing",
+    "cityId": "dali",
+    "name": "梅子井酒家",
+    "area": "大理古城人民路",
+    "address": "大理市大理古城人民路130号",
+    "tag": "必吃正餐",
+    "price": [
+      160,
+      320
+    ],
+    "hook": "在古城慢逛后吃一顿白族菜，雕梅扣肉、砂锅鱼和瓦片烤肉适合两人分食。",
+    "sourceUrl": "https://www.gokunming.com/cn/listings/item/237/meizi-jing",
+    "reviewUrl": "https://cn.tripadvisor.com/Restaurant_Review-g303781-d4861496-Reviews-MeiZi_Jing_Restaurant-Dali_Dali_Bai_Autonomous_Prefecture_Yunnan.html",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E6%A2%85%E5%AD%90%E4%BA%95%E9%85%92%E5%AE%B6%20%E4%BA%BA%E6%B0%91%E8%B7%AF130%E5%8F%B7",
+    "priceBasis": "两人一荤一素一小菜的规划区间，来源页面用于店名和人民路地址核对；排队和菜单需临近复核。",
+    "photoHint": "雕梅扣肉、砂锅鱼和古城院落桌面，照片需确认为该店。",
+    "status": "店名与地址已有公开页面，营业待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-dali-duangongzi",
+    "cityId": "dali",
+    "name": "段公子·精品云南菜",
+    "area": "大理古城洱海门附近",
+    "address": "大理市古城人民路与叶榆路交叉口东行约150米，近洱海门",
+    "tag": "氛围约会",
+    "price": [
+      220,
+      420
+    ],
+    "hook": "把一顿有氛围的晚餐放在古城日，适合尝试云南菜又想坐得舒服的晚上。",
+    "sourceUrl": "https://gs.ctrip.com/html5/you/foods/fooddetail/1445616/21014755.html",
+    "reviewUrl": "https://gs.ctrip.com/html5/you/foods/fooddetail/1445616/21014755.html",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E6%AE%B5%E5%85%AC%E5%AD%90%20%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E%E6%B4%B1%E6%B5%B7%E9%97%A8",
+    "priceBasis": "公开餐厅页面给出店名、位置与推荐菜，按两人一荤一素一汤或套餐规划；实际价格和排队需门店确认。",
+    "photoHint": "云南菜拼盘、古城暖光和两人餐桌，需避免使用其他段公子门店图片。",
+    "status": "公开页面列出位置与菜品，营业与预约待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-dali-zaihuishou",
+    "cityId": "dali",
+    "name": "再回首鸡肉米线（人民路一店）",
+    "area": "大理古城人民路",
+    "address": "大理古城人民路198号",
+    "tag": "小吃甜品",
+    "price": [
+      25,
+      80
+    ],
+    "hook": "古城散步时的一碗凉鸡米线，轻、快、适合不想吃正餐的中午。",
+    "sourceUrl": "https://m.tuniu.com/restaurant/1806732/",
+    "reviewUrl": "https://gs.ctrip.com/html5/you/travels/31/3967332.html",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E5%86%8D%E5%9B%9E%E9%A6%96%E9%B8%A1%E8%82%89%E7%B1%B3%E7%BA%BF%20%E4%BA%BA%E6%B0%91%E8%B7%AF198%E5%8F%B7",
+    "priceBasis": "两人各一碗或一碗分食加卤味的规划区间，地址与门店信息需临近复核。",
+    "photoHint": "凉鸡米线、卤味小碟和人民路小馆氛围，照片需确认为该店。",
+    "status": "门店与地址有公开页面，营业时间待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-dali-shanhaihui",
+    "cityId": "dali",
+    "name": "山海汇·老字号白族菜（古城总店）",
+    "area": "大理古城南门",
+    "address": "大理古城南门旅游汽车客运站大门东侧",
+    "tag": "必吃正餐",
+    "price": [
+      130,
+      280
+    ],
+    "hook": "适合把南门路线和白族菜放在一起，一荤一素再共享一份甜品。",
+    "sourceUrl": "https://gs.ctrip.com/html5/you/foods/fooddetail/1445616/15319540.html",
+    "reviewUrl": "https://gs.ctrip.com/html5/you/foods/fooddetail/1445616/15319540.html",
+    "bookingUrl": "https://ditu.amap.com/search?query=%E5%B1%B1%E6%B5%B7%E6%B1%87%E8%80%81%E5%AD%97%E5%8F%B7%E7%99%BD%E6%97%8F%E8%8F%9C%20%E5%A4%A7%E7%90%86%E5%8F%A4%E5%9F%8E",
+    "priceBasis": "公开页面列出南门位置和推荐菜，按两人一荤一素规划；套餐、排队与营业需临近复核。",
+    "photoHint": "南门附近白族菜、玫瑰老酸奶或烤菜，需确认图片与门店对应。",
+    "status": "店名、位置和推荐菜已有页面，营业待临近复核",
+    "checkedAt": "2026-11-27"
+  },
+  {
+    "id": "food-dali-songmeiyuan",
+    "cityId": "dali",
+    "name": "松梅园食坊（文献楼店）",
+    "area": "大理古城文献楼附近",
+    "address": "大理古城文献楼西50米处（老国道旁）",
+    "tag": "氛围约会",
+    "price": [
+      300,
+      500
+    ],
+    "hook": "古宅、小桥和院落感更适合把晚餐吃得慢一点，价格先按偏高区间预留。",
+    "sourceUrl": "https://touch.travel.qunar.com/poi/9597897",
+    "reviewUrl": "https://gs.ctrip.com/html5/you/foods/dali31/15109769.html",
+    "bookingUrl": "https://gs.ctrip.com/html5/you/foods/dali31/15109769.html",
+    "priceBasis": "公开页面给出文献楼西50米地址并描述价格偏高，未列稳定菜单价格，双人区间为规划预留，不是报价。",
+    "photoHint": "古宅院落、木桌和白族菜，必须取得对应门店照片许可后使用。",
+    "status": "地址和环境描述已有公开页面，菜单、营业和价格待临近复核",
+    "checkedAt": "2026-11-27"
+  }
+]
