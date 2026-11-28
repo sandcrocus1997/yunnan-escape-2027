@@ -276,8 +276,20 @@ fs.writeFileSync(
   path.join(dist, 'Yunnan_Escape_2027_Offline.html'),
   offlineHtml,
 );
-if (fs.existsSync(deliverablesDirectory)) {
-  copyRecursive(deliverablesDirectory, path.join(dist, 'deliverables'));
+const deliverablesTarget = path.join(dist, 'deliverables');
+for (const entry of fs.readdirSync(deliverablesDirectory)) {
+  if (entry !== 'share-cards') {
+    copyRecursive(path.join(deliverablesDirectory, entry), path.join(deliverablesTarget, entry));
+  }
+}
+for (const group of [album.plans, album.guangxi.plans]) {
+  for (const [index, plan] of group.entries()) {
+    for (const extension of ['png', 'svg']) {
+      const card = `share-cards/plan-${index + 1}-${plan.id}.${extension}`;
+      const source = path.join(deliverablesDirectory, card);
+      if (fs.existsSync(source)) copyRecursive(source, path.join(deliverablesTarget, card));
+    }
+  }
 }
 console.log(
   'build: OK dist=dist offline=deliverables/Yunnan_Escape_2027_Offline.html',

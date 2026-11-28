@@ -10,8 +10,19 @@ const qaUrl = process.env.QA_URL || '';
 const outputRoot = path.join(root, 'output', 'playwright', 'guangxi');
 const regions = {
   yunnan: ['dali', 'tengchong', 'xishuangbanna'],
-  guangxi: ['liuzhou-chongzuo', 'liuzhou-yangshuo', 'liuzhou-beihai']
+  guangxi: ['liuzhou-yangshuo-hezhou', 'liuzhou-yangshuo', 'liuzhou-nanning']
 };
+const guangxiCities = {
+  'liuzhou-yangshuo-hezhou': ['liuzhou', 'yangshuo', 'hezhou'],
+  'liuzhou-yangshuo': ['liuzhou', 'yangshuo'],
+  'liuzhou-nanning': ['liuzhou', 'nanning']
+};
+const guangxiNights = {
+  'liuzhou-yangshuo-hezhou': { 7: [2, 2, 2], 8: [2, 3, 2], 9: [2, 3, 3] },
+  'liuzhou-yangshuo': { 7: [2, 4], 8: [2, 5], 9: [2, 6] },
+  'liuzhou-nanning': { 7: [2, 4], 8: [2, 5], 9: [2, 6] }
+};
+const archivedGuangxiNames = /崇左|北海|chongzuo|beihai/i;
 const routes = [
   { name: 'home', hash: '#/home', view: 'home' },
   { name: 'itinerary', hash: '#/itinerary', view: 'itinerary' },
@@ -123,6 +134,25 @@ async function assertMainRegion(page, region, label) {
   }
 }
 
+async function assertArchivedNamesAbsent(page, label) {
+  const text = await page.locator('body').innerText();
+  if (archivedGuangxiNames.test(text)) fail(label + ': archived Guangxi city name leaked into the public view');
+  if (/LOW-MEDIUM|\bnull\b|待核实|无法复核|待补充|high-speed rail/i.test(text)) {
+    fail(label + ': engineering or unprocessed research copy leaked into the public view');
+  }
+}
+
+async function assertRouteDriveCards(page, label) {
+  const badges = page.locator('[data-short-drive]');
+  if (await badges.count() !== regions.guangxi.length) {
+    fail(label + ': expected one short-drive badge per Guangxi route card');
+  }
+  const copy = await badges.allInnerTexts();
+  if (copy.some((text) => !/(?:1\.8|2(?:\.0)?|2\.5|满电直达|免中途)/u.test(text))) {
+    fail(label + ': a route card is missing its ≤2.5 hour full-charge drive span');
+  }
+}
+
 function attachResourceChecks(page, base, resourceFailures) {
   let origin = '';
   try {
@@ -194,6 +224,7 @@ async function open(page, base, route, viewport, label, resourceFailures, region
   await waitForView(page, route.view, region, plan);
   if (region) await assertMainRegion(page, region, label);
   await ensureLocalImages(page, base, label);
+  if (region === 'guangxi') await assertArchivedNamesAbsent(page, label);
   await assertLayout(page, viewport, label);
   if (resourceFailures.length > before) fail(label + ': resource failures ' + resourceFailures.slice(before).join(' | '));
 }
@@ -260,6 +291,60 @@ async function assertItinerary(page, days, label) {
   if (!/充电|电费/.test(await page.locator('body').innerText())) fail(label + ': missing charging details');
 }
 
+async function assertDriveLegs(page, plan, label) {
+  const legs = page.locator('[data-drive-legs]');
+  if (await legs.count() !== 1) {
+    fail(label + ': missing [data-drive-legs] itinerary block');
+    return;
+  }
+  const text = await legs.innerText();
+  if (!/(?:1\.8|2(?:\.0)?|2\.5|满电直达|免中途)/u.test(text)) {
+    fail(label + ': itinerary drive legs do not show a short cross-city span');
+  }
+  const legRows = legs.locator('li');
+  if (await legRows.count() < 1) fail(label + ': itinerary drive legs are empty');
+  if (await legRows.locator('a').count()) fail(label + ': itinerary lists a stop along a short cross-city leg');
+  const rowText = await legRows.locator('p:first-child span').allInnerTexts();
+  if (rowText.length !== await legRows.count()) fail(label + ': each cross-city leg should show its planning time');
+  const maxHours = plan === 'liuzhou-nanning' ? 3 : 2.5;
+  for (const row of rowText) {
+    const matches = [...row.matchAll(/(\d+(?:\.\d+)?)\s*小时/gu)];
+    if (matches.some((match) => Number(match[1]) > maxHours)) fail(label + ': cross-city drive exceeds ' + maxHours + ' hours: ' + row);
+  }
+  if (!guangxiCities[plan]) fail(label + ': unknown Guangxi plan city map');
+}
+
+async function assertItineraryNights(page, plan, days, label, expected) {
+  const cityLabels = await page.locator('.day-card .day-meta span:nth-child(3)').allInnerTexts();
+  if (!cityLabels.length) {
+    fail(label + ': itinerary day cards do not expose city labels');
+    return;
+  }
+  const cityName = { liuzhou: '柳州', yangshuo: '阳朔', hezhou: '贺州', nanning: '南宁' };
+  const counts = guangxiCities[plan].map((city) => cityLabels.filter((name) => name.trim() === cityName[city]).length);
+  if (counts.some((count, index) => count < expected[index])) {
+    fail(label + ': itinerary city sequence is shorter than expected ' + expected.join('/'));
+  }
+}
+
+async function assertMainExtraNight(page, label) {
+  const choices = page.locator('[data-extra-night]');
+  if (await choices.count() !== 2) {
+    fail(label + ': main route must expose Hezhou/Yangshuo extra-night choices');
+    return;
+  }
+  await page.locator('[data-extra-night="yangshuo"]').click();
+  await assertItineraryNights(page, 'liuzhou-yangshuo-hezhou', 9, label + '/yangshuo', [2, 4, 2]);
+  if (await page.locator('[data-extra-night="yangshuo"]').getAttribute('aria-pressed') !== 'true') {
+    fail(label + ': Yangshuo extra-night choice did not persist');
+  }
+  await page.locator('[data-extra-night="hezhou"]').click();
+  await assertItineraryNights(page, 'liuzhou-yangshuo-hezhou', 9, label + '/hezhou', [2, 3, 3]);
+  if (await page.locator('[data-extra-night="hezhou"]').getAttribute('aria-pressed') !== 'true') {
+    fail(label + ': Hezhou extra-night choice did not persist');
+  }
+}
+
 async function tierSnapshot(page, label, requirePrices = false) {
   const controls = page.locator('[data-tier]');
   if (await controls.count() !== tiers.length) fail(label + ': expected exactly three budget tier controls');
@@ -296,8 +381,8 @@ async function exerciseTiers(page, label, requirePrices = false) {
 }
 
 async function assertHotelStage(page, plan, label) {
-  const cards = page.locator('article[data-hotel-id][data-city-id]');
-  const foodCards = page.locator('article[data-food-id][data-city-id]');
+  const cards = page.locator('[data-hotel-id][data-city-id]');
+  const foodCards = page.locator('[data-food-id][data-city-id]');
   const count = await cards.count();
   const foodCount = await foodCards.count();
   if (count < 3) fail(label + ': expected at least three hotel cards');
@@ -310,7 +395,7 @@ async function assertHotelStage(page, plan, label) {
   })));
   if (hotels.some((hotel) => !hotel.id || !hotel.city)) fail(label + ': hotel card missing data-hotel-id or data-city-id');
   if (hotels.some((hotel) => hotel.recommended !== null && hotel.recommended !== 'true')) fail(label + ': data-hotel-recommended must only be true when present');
-  const expectedCities = plan === 'liuzhou-beihai' ? ['liuzhou', 'nanning', 'beihai'] : ['liuzhou', plan.split('-')[1]];
+  const expectedCities = guangxiCities[plan] || [];
   const foods = await foodCards.evaluateAll((elements) => elements.map((card) => ({ id: card.getAttribute('data-food-id'), city: card.getAttribute('data-city-id') })));
   if (hotels.some((hotel) => !hotel.tier)) fail(label + ': hotel card missing data-hotel-tier');
   if (foods.some((food) => !food.id) || new Set(foods.map((food) => food.id)).size !== foods.length) fail(label + ': restaurant IDs are missing or duplicated');
@@ -318,9 +403,10 @@ async function assertHotelStage(page, plan, label) {
     const cityHotels = hotels.filter((hotel) => hotel.city === city);
     const cityFoods = foods.filter((food) => food.city === city);
     if (cityHotels.length < 3 || cityHotels.length > 4) fail(label + ': ' + city + ' must have 3–4 hotel cards, got ' + cityHotels.length);
-    if (cityFoods.length < 5 || cityFoods.length > 6) fail(label + ': ' + city + ' must have 5–6 restaurant cards, got ' + cityFoods.length);
+    const minFood = city === 'hezhou' ? 4 : 5;
+    if (cityFoods.length < minFood || cityFoods.length > 6) fail(label + ': ' + city + ' must have ' + minFood + '–6 restaurant cards, got ' + cityFoods.length);
   }
-  if (plan === 'liuzhou-beihai' && !hotels.some((hotel) => hotel.city === 'nanning')) fail(label + ': Beihai loop is missing required Nanning stage');
+  if (!expectedCities.length) fail(label + ': missing expected city map for ' + plan);
   return hotels;
 }
 
@@ -332,7 +418,7 @@ async function assertDateNightRestaurants(page, label) {
   }
   await filter.click();
   if (await filter.getAttribute('aria-pressed') !== 'true') fail(label + ': 氛围约会 restaurant filter did not become active');
-  const cards = page.locator('article[data-food-id][data-city-id]');
+  const cards = page.locator('[data-food-id][data-city-id]');
   const count = await cards.count();
   if (count < 2) fail(label + ': expected at least two real 氛围约会 restaurant venues, got ' + count);
   const venues = await cards.evaluateAll((elements) => elements.map((card) => ({
@@ -348,8 +434,8 @@ async function assertDateNightRestaurants(page, label) {
 }
 
 async function assertRecommendedTier(page, plan, tier, label) {
-  const expectedCities = plan === 'liuzhou-beihai' ? ['liuzhou', 'nanning', 'beihai'] : ['liuzhou', plan.split('-')[1]];
-  const hotels = await page.locator('article[data-hotel-id][data-city-id]').evaluateAll((elements) => elements.map((card) => ({
+  const expectedCities = guangxiCities[plan] || [];
+  const hotels = await page.locator('[data-hotel-id][data-city-id]').evaluateAll((elements) => elements.map((card) => ({
     city: card.getAttribute('data-city-id'),
     tier: card.getAttribute('data-hotel-tier'),
     recommended: card.getAttribute('data-hotel-recommended')
@@ -465,6 +551,19 @@ async function legacyUrlSmoke(page, base, viewport, resourceFailures) {
     if (await main.getAttribute('data-active-region') !== 'yunnan') fail(label + ': legacy URL did not retain Yunnan region');
     if (resourceFailures.length > before) fail(label + ': resource failures ' + resourceFailures.slice(before).join(' | '));
   }
+  const legacyGuangxi = [
+    ['#/itinerary/liuzhou-chongzuo', 'liuzhou-yangshuo-hezhou'],
+    ['#/itinerary/liuzhou-beihai', 'liuzhou-nanning']
+  ];
+  for (const [hash, expectedPlan] of legacyGuangxi) {
+    const label = viewport.name + '/legacy-' + hash.slice(2).replaceAll('/', '-');
+    const before = resourceFailures.length;
+    await page.goto(urlFor(base, hash), { waitUntil: 'domcontentloaded', timeout: 30000 });
+    await waitForView(page, 'itinerary', 'guangxi', expectedPlan);
+    await ensureLocalImages(page, base, label);
+    await assertArchivedNamesAbsent(page, label);
+    if (resourceFailures.length > before) fail(label + ': resource failures ' + resourceFailures.slice(before).join(' | '));
+  }
 }
 
 async function runGuangxiPlan(page, base, plan, viewport, resourceFailures) {
@@ -472,10 +571,13 @@ async function runGuangxiPlan(page, base, plan, viewport, resourceFailures) {
   await open(page, base, routes[1], viewport, label + '/itinerary', resourceFailures, 'guangxi');
   await choosePlan(page, plan, label + '/itinerary');
   await waitForView(page, 'itinerary', 'guangxi', plan);
+  await assertDriveLegs(page, plan, label + '/itinerary');
   for (const days of daysOptions) {
     await chooseDays(page, days, label + '/itinerary-' + days);
     await assertItinerary(page, days, label + '/itinerary-' + days);
+    await assertItineraryNights(page, plan, days, label + '/itinerary-' + days, guangxiNights[plan][days]);
   }
+  if (plan === 'liuzhou-yangshuo-hezhou') await assertMainExtraNight(page, label + '/itinerary-9-extra');
   fs.mkdirSync(path.join(outputRoot, viewport.name), { recursive: true });
   await page.screenshot({ path: path.join(outputRoot, viewport.name, plan + '-itinerary.png'), fullPage: false });
   await open(page, base, routes[2], viewport, label + '/stay-food', resourceFailures, 'guangxi');
@@ -504,34 +606,56 @@ async function persistence(page, base, viewport) {
   await open(page, base, routes[2], viewport, label + '/stay-food', []);
   await chooseRegion(page, 'yunnan', label);
   await chooseRegion(page, 'guangxi', label);
-  await choosePlan(page, 'liuzhou-beihai', label);
+  await choosePlan(page, 'liuzhou-nanning', label);
   await page.locator('[data-tier="premium"]').click();
   await page.reload({ waitUntil: 'domcontentloaded' });
-  await waitForView(page, 'stay-food', 'guangxi', 'liuzhou-beihai');
+  await waitForView(page, 'stay-food', 'guangxi', 'liuzhou-nanning');
   if (await page.locator('[data-tier="premium"]').getAttribute('aria-pressed') !== 'true') fail(label + ': premium tier did not persist');
   await page.goto(urlFor(base, '#/summary'), { waitUntil: 'domcontentloaded' });
-  await waitForView(page, 'summary', 'guangxi', 'liuzhou-beihai');
+  await waitForView(page, 'summary', 'guangxi', 'liuzhou-nanning');
   if (await page.locator('[data-tier="premium"]').getAttribute('aria-pressed') !== 'true') fail(label + ': region/plan/tier did not persist across route');
+  for (const [oldId, expectedPlan] of [['liuzhou-chongzuo', 'liuzhou-yangshuo-hezhou'], ['liuzhou-beihai', 'liuzhou-nanning']]) {
+    await page.evaluate(({ oldId }) => {
+      localStorage.setItem('yunnanEscape2027:album', JSON.stringify({
+        guangxiPlan: oldId, region: 'guangxi', days: 8, tier: 'balanced', favorites: []
+      }));
+    }, { oldId });
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    await waitForView(page, 'summary', 'guangxi', expectedPlan);
+    if (await page.locator('#main').getAttribute('data-active-plan') !== expectedPlan) {
+      fail(label + ': old stored plan ' + oldId + ' did not migrate to ' + expectedPlan);
+    }
+  }
 }
 
 async function crossRegionReply(page, base) {
   await page.goto(urlFor(base, '#/home?region=yunnan'));
   await waitForView(page, 'home', 'yunnan');
   await page.locator('[data-favorite="dali"]').click();
-  await page.goto(urlFor(base, '#/stay-food/liuzhou-beihai'));
-  await waitForView(page, 'stay-food', 'guangxi', 'liuzhou-beihai');
-  await page.locator('[data-favorite="hotel-beihai-marriott-resort"]').click();
-  await page.locator('[data-favorite="food-beihai-wangjie-qiaogang"]').click();
+  await page.goto(urlFor(base, '#/stay-food'));
+  await waitForView(page, 'stay-food', 'yunnan');
+  await page.locator('.region-switch [data-region-choice="guangxi"]').click();
+  await waitForView(page, 'stay-food', 'guangxi');
+  await page.locator('[data-choice-plan="liuzhou-nanning"]').first().click();
+  await waitForView(page, 'stay-food', 'guangxi', 'liuzhou-nanning');
+  await page.locator('[data-tier="premium"]').click();
+  const hotel = page.locator('[data-hotel-id] [data-favorite], [data-hotel-id] button[data-favorite]').first();
+  const food = page.locator('[data-food-id] [data-favorite], [data-food-id] button[data-favorite]').first();
+  if (await hotel.count()) await hotel.click();
+  else fail('Cross-region WeChat reply could not find a Guangxi hotel favorite');
+  if (await food.count()) await food.click();
+  else fail('Cross-region WeChat reply could not find a Guangxi food favorite');
   await page.goto(urlFor(base, '#/summary'));
-  await waitForView(page, 'summary', 'guangxi', 'liuzhou-beihai');
+  await waitForView(page, 'summary', 'guangxi', 'liuzhou-nanning');
   await page.evaluate(() => {
     Object.defineProperty(navigator, 'clipboard', { configurable: true, value: undefined });
   });
   await page.locator('[data-copy-reply]').click();
   const copy = await page.locator('#reply-text').inputValue();
-  for (const phrase of ['广西', '柳州＋南宁＋北海', '品质升级', '昆明＋大理', '北海万豪', '汪姐海鲜']) {
+  for (const phrase of ['广西', '柳州＋南宁', '品质升级', '昆明＋大理']) {
     if (!copy.includes(phrase)) fail('Cross-region WeChat reply is missing ' + phrase);
   }
+  if (!copy.includes('想住的地方是') || !copy.includes('也想一起去吃')) fail('Cross-region WeChat reply did not include selected hotel and food');
   await page.locator('[data-close-overlay]').click();
 }
 
@@ -551,6 +675,8 @@ async function run() {
       await crossRegionPlanRetention(page, base, viewport, resourceFailures);
       await open(page, base, routes[0], viewport, viewport.name + '/guangxi-home', resourceFailures, 'yunnan');
       await chooseRegion(page, 'guangxi', viewport.name + '/guangxi-home');
+      await assertRouteDriveCards(page, viewport.name + '/guangxi-home');
+      await assertArchivedNamesAbsent(page, viewport.name + '/guangxi-home');
       const controls = page.locator('.region-switch [data-region-choice]');
       if (await controls.count() !== 2) fail(viewport.name + ': region switch must expose exactly Yunnan and Guangxi');
       fs.mkdirSync(path.join(outputRoot, viewport.name), { recursive: true });

@@ -4,10 +4,9 @@ import path from 'node:path';
 const tiers = ['value', 'balanced', 'premium'];
 const cities = {
   liuzhou: { name: '柳州', area: '柳江两岸', lede: '先把电补好，再去吃第一碗粉。' },
-  chongzuo: { name: '崇左', area: '大新田园与边境', lede: '泡杯茶看稻田，开车只留给想去的地方。' },
   yangshuo: { name: '阳朔', area: '遇龙河与漓江', lede: '留在山水之间。冷雨天回房间喝杯热茶。' },
-  nanning: { name: '南宁', area: '从城市过一晚', lede: '吃顿有味道的晚饭，第二天再往海边走。' },
-  beihai: { name: '北海', area: '银滩与冠头岭', lede: '把看海和吃海鲜留给不同的半天。' },
+  hezhou: { name: '贺州', area: '温泉与山林', lede: '最后几晚留给热水和山林。住市区的话，可另买温泉日票。' },
+  nanning: { name: '南宁', area: '邕城慢住', lede: '连住一处，慢慢走青秀山，找小店吃一顿饭。' },
 };
 
 const roomCosts = {
@@ -17,19 +16,19 @@ const roomCosts = {
 };
 
 const climate = {
-  chongzuo: '边境一月通常比桂北温和，寒潮也会突然降温。田园可晒太阳，德天和水边备一件防风外套。',
+  hezhou: '阳朔与贺州一月都可能湿冷。带一件挡风外套，天阴就留在酒店泡汤或喝茶。',
   yangshuo: '桂北一月常有湿冷和低云，清晨可在个位数气温附近。房间先核对制热，竹筏和日出依当天安排。',
-  beihai: '桂南和北海一月常比桂北暖，海风会拉低体感。穿防风外套看日落，冷天把时间留给海景房。',
+  nanning: '南宁一月的历史平均气温约 13°C，晴天午后暖一些。寒潮来时也会湿冷，走青秀山前再看当天预报。',
 };
 const editorial = {
-  chongzuo: {
-    title: '边境暖冬，住进田园',
-    tags: ['边境河谷', '田园度假', '瀑布'],
-    highlights: ['柳江夜食', '明仕田园与德天瀑布', '整日留给酒店'],
+  hezhou: {
+    title: '看完山水，泡汤再回家',
+    tags: ['顺路向东', '黄姚古镇', '温泉收尾'],
+    highlights: ['柳州两晚', '阳朔山水', '贺州温泉与古镇'],
     spending: {
-      value: '柳州和大新选好停车的房间，把体验预算留给德天和一顿壮家菜。',
-      balanced: '在明仕多留几个不用开车的下午，住处选田园片区，吃顿慢晚饭。',
-      premium: '把升级留给边境度假酒店和更宽敞的房型，安排一次下午茶或康体体验。',
+      value: '在柳州和贺州市区住好停车的客房，把体验预算留给老街晚饭和一次温泉日票。',
+      balanced: '阳朔住进山水里。到了贺州，挑有温泉池的住处，时间留足了再泡。',
+      premium: '把房费加在住得久的山水房和贺州温泉房，留一整晚在酒店吃饭休息。',
     },
   },
   yangshuo: {
@@ -42,14 +41,14 @@ const editorial = {
       premium: '挑更安静的山水度假酒店，留整天给热浴、茶歇和窗外的峰林。',
     },
   },
-  beihai: {
-    title: '从一碗粉，开到北部湾',
-    tags: ['三城味道', '暖冬看海', '沿海回程'],
-    highlights: ['柳州螺蛳粉与南宁老友粉', '侨港海鲜', '海景房闲一整天'],
+  nanning: {
+    title: '一座暖城，慢慢吃几天',
+    tags: ['暖冬花园', '邕城烟火', '只换一次酒店'],
+    highlights: ['青秀山散步', '老友粉与东南亚风味', '有一整天留在酒店'],
     spending: {
-      value: '过夜选好停车的城市客房，三城都吃街巷小馆，白天去海边走走。',
-      balanced: '南宁住一晚后换到北海度假酒店，留一餐给侨港海鲜和饭后的糖水。',
-      premium: '把住宿升级花在北海海景和酒店设施上，给自己留一个下午慢慢看海。',
+      value: '住在公共充电和吃饭都方便的商圈，预算留给老友粉、柠檬鸭和夜市。',
+      balanced: '南宁五晚不搬行李，把住宿预算换成更安静的房间，再约一顿东南亚菜。',
+      premium: '挑安静的高楼层房型，留一天享受酒店设施，再在附近慢慢吃顿晚饭。',
     },
   },
 };
@@ -95,18 +94,15 @@ const dishPhotos = {
   'food-nanning-shuji-qixing': 'gx-nanning-laoyoufen',
 };
 const landmarkPhotos = {
-  'guangxi-chongzuo-detian': 'gx-chongzuo-detian-waterfall',
-  'guangxi-chongzuo-mingshi': 'gx-cover-chongzuo-mingshi',
   'guangxi-yangshuo-lijiang': 'gx-yangshuo-li-river',
   'guangxi-yangshuo-yulong': 'gx-yangshuo-river',
-  'guangxi-beihai-silver-beach': 'gx-cover-beihai-sea',
 };
 
 export function createGuangxi(root) {
   const routes = read(root, 'guangxi-routes');
   const media = read(root, 'guangxi-media');
   const sources = Array.isArray(media) ? media : media.photos;
-  const photos = new Map(sources.map((photo) => {
+  const photos = new Map(sources.filter((photo) => Object.hasOwn(cities, photo.cityId)).map((photo) => {
     const { id, src, jpeg, author, sourceUrl, license, licenseUrl } = photo;
     if (!id || !author || !sourceUrl || !license || !licenseUrl ||
       ![src, jpeg].every((file) => file?.startsWith('assets/images/guangxi/') && fs.existsSync(path.join(root, file)))) {
@@ -120,16 +116,21 @@ export function createGuangxi(root) {
   for (const cityId of Object.keys(cities)) {
     if (!cityMedia(cityId).length) throw new Error('No place photos for ' + cityId);
   }
-  const hotels = read(root, 'guangxi-hotels').map((item) => ({ ...item, type: 'hotel' }));
-  const food = [...read(root, 'guangxi-food-north'), ...read(root, 'guangxi-food-south')]
-    .map((item) => ({ ...item, type: 'food' }));
+  const hotels = [
+    ...read(root, 'guangxi-hotels').filter(({ cityId }) => cityId === 'liuzhou' || cityId === 'yangshuo'),
+    ...read(root, 'guangxi-hezhou-hotels'),
+    ...read(root, 'guangxi-nanning-hotels'),
+  ].map((item) => ({ ...item, type: 'hotel' }));
+  const food = ['guangxi-food-north', 'guangxi-hezhou-food', 'guangxi-nanning-food']
+    .flatMap((file) => read(root, file)).map((item) => ({ ...item, type: 'food' }));
   const cityPlaces = (list, cityId) => list.filter((item) => item.cityId === cityId);
   for (const cityId of Object.keys(cities)) {
     const lodging = cityPlaces(hotels, cityId);
     const meals = cityPlaces(food, cityId);
     if (lodging.length < 3 || lodging.length > 4 || tiers.some((tier) => !lodging.some((place) => place.tier === tier)))
       throw new Error('Incomplete hotel tiers for ' + cityId);
-    if (meals.length < 5 || meals.length > 6 || !['必吃正餐', '小吃甜品', '氛围约会'].every((tag) => meals.some((place) => place.tag === tag)))
+    const mealBounds = cityId === 'hezhou' ? [4, 5] : [5, 6];
+    if (meals.length < mealBounds[0] || meals.length > mealBounds[1] || !['必吃正餐', '小吃甜品', '氛围约会'].every((tag) => meals.some((place) => place.tag === tag)))
       throw new Error('Incomplete dining selection for ' + cityId);
   }
   const offsets = new Map();
@@ -193,6 +194,12 @@ export function createGuangxi(root) {
       8: route.days,
       9: route.days.flatMap((day) => day.id === route.insertBeforeDayId ? [route.extraDay, day] : [day]),
     };
+    if (route.alternateDay) {
+      variants['9-yangshuo'] = route.days.flatMap(
+        (day) => day.id === route.insertAlternateBeforeDayId ? [route.alternateDay, day] : [day],
+      );
+      dayList.push(showDay(route.alternateDay));
+    }
     const stays = route.cities.map((cityId) => ({
       cityId, city: cities[cityId].name, area: cities[cityId].area, comfort: cities[cityId].lede,
       ids: cityPlaces(hotels, cityId).map((place) => place.id),
@@ -205,10 +212,12 @@ export function createGuangxi(root) {
       cityMedia(coreCity)[0].id;
     return {
       id: route.id, city: cities[coreCity].name,
-      routeLabel: route.cities.map((id) => cities[id].name).join(' ＋ '),
-      shortLabel: coreCity === 'beihai' ? '南宁与北海' : cities[coreCity].name,
+      routeLabel: route.cities.map((id) => id === 'hezhou' ? '贺州温泉' : cities[id].name).join(' ＋ '),
+      shortLabel: coreCity === 'hezhou' ? '阳朔＋贺州' : cities[coreCity].name,
       title: story.title, intro: route.intro, mood: route.mood, spending: story.spending,
       tags: story.tags, highlights: story.highlights, coverId,
+      shortDrive: route.shortDrive,
+      driveLegs: route.driveLegs,
       climate: route.climate || climate[coreCity],
       driveBudgetNote: `自家纯电车往返及市内共约 ${route.costs.km.join('–')} 公里。电费按百公里 16–23 度、电价每度 ¥0.85–¥1.75 并加补能损耗估算。房价、停车和通行费以出行时为准。`,
       days: [...dayList, extra], stays, dining,
@@ -216,5 +225,5 @@ export function createGuangxi(root) {
       budgets: Object.fromEntries(Object.entries(variants).map(([days, list]) => [days, budget(route, list, stays, places)])),
     };
   });
-  return { heroId: photos.get('gx-hero-guangxi')?.id || plans[0].coverId, plans, places: [...places.values()], photos: [...photos.values()] };
+  return { heroId: 'gx-cover-yangshuo-karst', plans, places: [...places.values()], photos: [...photos.values()] };
 }

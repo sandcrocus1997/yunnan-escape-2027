@@ -1,6 +1,6 @@
 import { h, render, link, navIcon } from './view.mjs';
 import { tripDates } from './core.mjs';
-import { loadAlbumState, saveAlbumState } from './album-state.mjs';
+import { guangxiPlanId, loadAlbumState, saveAlbumState } from './album-state.mjs';
 
 const main = document.querySelector('#main');
 const overlay = document.querySelector('#overlay');
@@ -52,7 +52,7 @@ const regionCopy = {
   guangxi: {
     label: '广西 · 纯电自驾',
     travel: '从汕头开自家电车，往返都留足补能时间',
-    feel: '从柳州烟火开始，往边境、山水或海边慢慢开。',
+    feel: '柳州住两晚，再去阳朔看山、贺州泡汤，或在南宁慢慢吃。',
     lede: '从汕头出发，在柳州吃碗热粉，再慢慢开。',
   },
 };
@@ -69,16 +69,19 @@ const priceRange = (low, high) =>
 const dayWord = (iso) =>
   `${Number(iso.slice(5, 7))} 月 ${Number(iso.slice(8, 10))} 日`;
 const midpoint = (row) => (row.low + row.high) / 2;
-const planFor = (id) => planIndex.get(id);
+const planFor = (id) => planIndex.get(id) || planIndex.get(guangxiPlanId(id));
 const isDrive = () => state.region === 'guangxi';
 const selectedPlan = (region) => planFor(region === 'guangxi' ? state.guangxiPlan : state.plan);
 const currentPlan = () => selectedPlan(state.region);
 const currentGroup = () => groups[state.region];
 const routeName = (plan) => plan.routeLabel || `昆明 ＋ ${plan.city}`;
-const currentBudget = (plan) => plan.budgets[state.days][state.tier];
+const edition = (plan, count = state.days) =>
+  count === 9 && state.guangxiExtraNight === 'yangshuo' && plan.itineraries['9-yangshuo']
+    ? '9-yangshuo' : count;
+const currentBudget = (plan) => plan.budgets[edition(plan)][state.tier];
 const tierLabel = (tier) => tiers.find(([id]) => id === tier)?.[1];
 const findDays = (plan, count = state.days) =>
-  plan.itineraries[count].map((id) => plan.days.find((day) => day.id === id));
+  plan.itineraries[edition(plan, count)].map((id) => plan.days.find((day) => day.id === id));
 
 function picture(id, className, priority = false, print = false) {
   const photo = photos.get(id);
@@ -115,7 +118,8 @@ function pageHead(title, caption = '', choice = true) {
 }
 
 function daysChoice() {
-  return h`<details class="day-details flexible-days"><summary>想多留一天，或早一点回家？</summary><div class="flexible-inner"><p>默认八天，把时间留给沿途想停下的地方。</p><div class="filter-tabs" role="group" aria-label="旅行天数">${[7, 8, 9].map((days) => button(`${days} 天 ${days - 1} 晚`, h`data-days="${days}" aria-pressed="${state.days === days}"`))}</div></div></details>`;
+  const extraChoice = state.days === 9 && currentPlan().itineraries['9-yangshuo'];
+  return h`<details class="day-details flexible-days"><summary>想多留一天，或早一点回家？</summary><div class="flexible-inner"><p>默认八天，把时间留给沿途想停下的地方。</p><div class="filter-tabs" role="group" aria-label="旅行天数">${[7, 8, 9].map((days) => button(`${days} 天 ${days - 1} 晚`, h`data-days="${days}" aria-pressed="${state.days === days}"`))}</div>${extraChoice ? h`<div class="filter-tabs extra-night" role="group" aria-label="广西主推路线加住地点">${[['hezhou', '贺州多一晚'], ['yangshuo', '阳朔多一晚']].map(([id, label]) => button(label, h`data-extra-night="${id}" aria-pressed="${state.guangxiExtraNight === id}"`))}</div>` : ''}</div></details>`;
 }
 
 function cover() {
@@ -134,11 +138,12 @@ function cover() {
 }
 
 function routeCard(plan) {
-  const budget = plan.budgets[state.days].balanced;
+  const budget = plan.budgets[edition(plan)].balanced;
   const tags = plan.tags.length ? plan.tags : plan.highlights;
   return h`<article class="plan-card">
     <a class="plan-card-link" href="#/itinerary" data-choice-plan="${plan.id}" aria-label="查看${routeName(plan)}的行程">${picture(plan.coverId, 'plan-image')}</a>
     <div class="plan-body">${plan === currentGroup().plans[0] ? h`<span class="recommendation">我的首选推荐</span>` : ''}<h3><a href="#/itinerary" data-choice-plan="${plan.id}">${plan.title}</a></h3><p class="plan-route">${routeName(plan)}</p>
+      ${plan.shortDrive ? h`<p class="plan-drive" data-short-drive>${plan.shortDrive}</p>` : ''}
       <p class="tags">${tags.join(' · ')}</p>
       ${plan.tags.length ? h`<p class="plan-highlights">${plan.highlights.join(' · ')}</p>` : ''}
       <div class="plan-card-bottom"><p class="plan-price"><small>两人 · 均衡舒适</small><br><strong>${priceRange(budget.low, budget.high)}</strong></p>${favorite(plan.id, plan.city)}</div>
@@ -183,6 +188,17 @@ function driveNote(day, hotel) {
   </aside>`;
 }
 
+function driveLegs(plan) {
+  return h`<section class="drive-legs" data-drive-legs aria-label="广西境内跨城车程">
+    <p><strong>${plan.shortDrive}</strong></p>
+    <ul>${plan.driveLegs.map(({ from, to, distanceKm, minutes, time, note }) => h`<li>
+      <p><strong>${from} → ${to}</strong><span>${time || `约 ${minutes / 60} 小时`}</span></p>
+      <p class="muted">${Array.isArray(distanceKm) ? distanceKm.join('–') : distanceKm} 公里${note ? ` · ${note}` : ''}</p>
+    </li>`)}</ul>
+    <p class="muted">出发先充足电，车机预计到店还剩 20% 以上，就直达住处再补电。</p>
+  </section>`;
+}
+
 function itinerary() {
   const plan = currentPlan();
   const dates = tripDates(state.days).dates;
@@ -191,10 +207,11 @@ function itinerary() {
   )) : {};
   return h`${pageHead('一天只留几件事', `${routeName(plan)} · ${state.days} 天 ${state.days - 1} 晚`)}
     ${isDrive() ? h`<div class="wrap drive-brief">
+      ${driveLegs(plan)}
       ${plan.climate ? h`<p class="lede">${plan.climate}</p>` : ''}
-      <details class="day-details"><summary>出发前定好补电节奏</summary>
-        <p>长途按每 250–300 公里找一次补能窗口，并顺路吃饭休息。先把冬季高速续航按标称的七至七五折估，再按预计到站至少剩 20% 选站。</p>
-        <p>比如标称 500 公里，即使按七五折，从 80% 开到 20% 也只有约 225 公里。遇冷雨和逆风，或仪表预估吃紧，就提前下一个有把握的桩。出发前核对方向、空闲和故障信息，给同向备选留电。</p>
+      <details class="day-details"><summary>汕头往返怎么补电</summary>
+        <p>去程与返程另算充电、用餐和休息。按标称续航的七至七五折先估冬季高速续航，到了下一站仍留至少 20% 电量。出门前看车机和「e路畅通」，按行车方向选站。</p>
+        <p>比如标称 500 公里，按七五折估，从 80% 开到 20% 约能走 225 公里。遇到冷雨、逆风或桩位紧张就提早停。</p>
       </details>
     </div>` : ''}
     <section class="timeline wrap" aria-label="每日慢行程">${findDays(plan).map((day, index) => dayCard(day, dates[index], index, day.overnight ? driveHotels[day.cityId] : undefined))}</section>
@@ -278,7 +295,7 @@ function hotelPair(active) {
 }
 
 function budgetView(plan) {
-  const budget = plan.budgets[state.days];
+  const budget = plan.budgets[edition(plan)];
   const active = budget[state.tier];
   const total = midpoint(active);
   const values = active.breakdown.map((row) => ({
@@ -364,7 +381,7 @@ function notes() {
   return h`${pageHead('行前备忘与资料来源', '出发前翻一眼', false)}
     <section class="section wrap notes-grid"><div>${heading('该提前看什么')}
       ${isDrive()
-        ? h`<ul class="reminder-list"><li><strong>电车</strong> · 出发前检查胎压、充电口、车机导航和支付方式。微信打开「e路畅通」查沿途快充，保存同向备选。</li><li><strong>开车</strong> · 长途日只排交通和休息。冷雨、排队或累了就重新安排，别把晚餐当作必须赶到的时间。</li><li><strong>住处</strong> · 提前问停车收费、住客车位、充电功率与冬夜制热，预约酒店用餐和康体项目时一起问开放时间。</li><li><strong>天气</strong> · 出发前再看寒潮、山路与水上项目。边境行程带好身份证，竹筏和水上公交按当天的航运安排。</li></ul>
+        ? h`<ul class="reminder-list"><li><strong>电车</strong> · 出发前检查胎压、充电口、车机导航和支付方式。微信打开「e路畅通」查汕头往返快充，保存同向备选。</li><li><strong>短途</strong> · 广西境内转场先在出发地充足电，确认预计到店至少还有两成。冷雨、排队或累了就按当天情况调整。</li><li><strong>住处</strong> · 提前问免费停车、充电车位、冬夜制热和温泉票是否随房含。</li><li><strong>天气</strong> · 出发前再看寒潮、山路与水上项目。竹筏和水上公交按当天的航运安排。</li></ul>
           <div class="place-actions">${link('https://www.mot.gov.cn/zhuanti/2024chunyun/chunyungonglue/202401/t20240130_4000801.html', '高速充电查询说明', 'text-link')}</div>`
         : h`<ul class="reminder-list"><li><strong>机票</strong> · 先查 1 月 16 日揭阳飞昆明，再看所选路线的返程。分开买的车票和机票之间留足时间。</li><li><strong>动车</strong> · 1 月 18 日跨城可从 1 月 4 日留意放票，按车站当天时间为准。</li><li><strong>住处</strong> · 下单前确认房型景观、取暖，温泉房也问一声泡池是不是独用。</li><li><strong>出门前</strong> · 查一次风雨和景区安排。给湖边带防风衣，给版纳带防晒。</li></ul>
           <div class="place-actions">${link('https://www.12306.cn/', '铁路 12306', 'text-link')}${link('https://www.ceair.com/', '东方航空', 'text-link')}${link('https://www.csair.com/cn/', '南方航空', 'text-link')}</div>`}</div>
@@ -372,7 +389,7 @@ function notes() {
       <p>离线版可以随时翻看。也可以把图片存下来发给对方。</p><div class="download-list">${noteLink('deliverables/Yunnan_Escape_2027_Offline.html', '单文件离线画册')}${noteLink(`deliverables/${isDrive() ? 'Guangxi' : 'Yunnan'}_Escape_2027_Print.pdf`, 'A4 旅行手册')}${currentGroup().plans.map((plan, index) => noteLink(`deliverables/share-cards/plan-${index + 1}-${plan.id}.png`, `${plan.city}分享图`))}</div></div>
     </section>
     <section class="section wrap">${heading('照片和资料')}
-      <details class="day-details"><summary>旅行资料</summary><p>路线和房价会随日期变化。${isDrive() ? '补能、气候与路费都以出发前可查信息为准。' : '行程调研记录最后核对于 2026 年 11 月 27 日。'}</p><div class="download-list">${link('https://github.com/sandcrocus1997/yunnan-escape-2027/tree/main/research', '查看调研记录', 'text-link')}${isDrive() ? link('https://github.com/sandcrocus1997/yunnan-escape-2027/blob/main/research/guangxi-ev.md', '广西路线与充电来源', 'text-link') : link('https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1', '云南旅行服务', 'text-link')}</div></details>
+      <details class="day-details"><summary>旅行资料</summary><p>路线和房价会随日期变化。${isDrive() ? '补能、气候与路费都以出发前可查信息为准。' : '行程调研记录最后核对于 2026 年 11 月 27 日。'}</p><div class="download-list">${link('https://github.com/sandcrocus1997/yunnan-escape-2027/tree/main/research', '查看调研记录', 'text-link')}${isDrive() ? link('https://github.com/sandcrocus1997/yunnan-escape-2027/blob/main/research/guangxi-short-drives.md', '广西路线与充电来源', 'text-link') : link('https://lyfw.mct.gov.cn/site/special/province?pkey=yunnan&type=1', '云南旅行服务', 'text-link')}</div></details>
       <details class="day-details"><summary>这本画册里的照片</summary><p>照片均在本地缩放、压缩或裁切。卡片标注的氛围与菜品参考用于了解片区与风味，房型实拍可从酒店详情查看。</p><ul class="photo-sources">${currentGroup().photos.map((photo) => h`<li><strong>${photo.title}</strong> · ${photo.author}${photo.season ? ` · ${photo.season}` : ''} · ${link(photo.sourceUrl, '照片出处', 'text-link')} ${link(photo.licenseUrl, photo.license, 'text-link')}</li>`)}</ul></details>
     </section>`;
 }
@@ -604,6 +621,13 @@ function onClick(event) {
     main
       .querySelector(`[data-days="${state.days}"]`)
       .focus({ preventScroll: true });
+  }
+  if (data.extraNight === 'hezhou' || data.extraNight === 'yangshuo') {
+    state.guangxiExtraNight = data.extraNight;
+    saveAlbumState(state);
+    draw();
+    main.querySelector('.flexible-days').open = true;
+    main.querySelector(`[data-extra-night="${state.guangxiExtraNight}"]`).focus({ preventScroll: true });
   }
   if (data.foodFilter && filters.includes(data.foodFilter)) {
     foodFilter = data.foodFilter;

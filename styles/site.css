@@ -599,6 +599,46 @@ small {
 .drive-brief {
   margin-bottom: 22px;
 }
+.plan-drive {
+  margin: 11px 0;
+  padding-inline-start: 10px;
+  border-inline-start: 2px solid var(--accent);
+  font-size: 14px;
+  font-weight: 650;
+}
+.drive-legs {
+  max-width: 54rem;
+  margin-bottom: 20px;
+  padding: 18px 20px;
+  background: var(--white);
+  border-top: 1px solid var(--accent);
+}
+.drive-legs ul {
+  display: grid;
+  gap: 12px;
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+.drive-legs li {
+  padding-block: 5px;
+}
+.drive-legs li p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.drive-legs p {
+  margin: 0;
+}
+.drive-legs .muted {
+  font-size: 13px;
+}
+.extra-night {
+  margin-top: 12px;
+}
 .drive-brief .day-details,
 .drive-brief .lede {
   max-width: 54rem;

@@ -1,359 +1,354 @@
 [
   {
-    "id": "liuzhou-chongzuo",
-    "city": "崇左／大新",
-    "title": "柳州两晚，边境绿洲慢下来",
-    "intro": "先在柳州吃一顿热气腾腾的螺蛳粉，再把时间交给崇左的河谷、瀑布与明仕田园。长途驾驶只放在必要的跨城日，德天与明仕不追求一天打完。",
-    "mood": "城市烟火 → 峡谷水色 → 私享慢住",
+    "id": "liuzhou-yangshuo-hezhou",
+    "city": "阳朔＋贺州",
+    "title": "柳州＋阳朔＋贺州温泉｜顺路向东，越玩离家越近",
+    "intro": "先在柳州吃一碗热气腾腾的螺蛳粉，再把三晚交给阳朔山水，最后用黄姚与路花／姑婆山温泉收尾。广西境内只安排两段短跨城，长途驾驶留在首尾两天。",
+    "mood": "柳州烟火 → 阳朔山水 → 贺州热汤",
     "tags": [
       "柳州2晚",
-      "崇左／大新4晚",
-      "德天瀑布",
-      "明仕田园",
-      "低强度自驾"
+      "阳朔3晚",
+      "贺州温泉2晚",
+      "顺路向东",
+      "纯电短跨城"
     ],
     "highlights": [
-      "柳州夜食与柳江散步",
-      "德天瀑布半日",
-      "明仕田园竹筏或河岸慢走",
-      "在大新留出一整段酒店休息"
+      "柳江夜色与螺蛳粉",
+      "遇龙河和漓江慢游",
+      "黄姚古镇与温泉收尾"
     ],
     "cities": [
       "liuzhou",
-      "chongzuo"
+      "yangshuo",
+      "hezhou"
     ],
-    "coverId": "guangxi-chongzuo-detian",
+    "coverId": "gx-hezhou-huangyao-gate",
+    "shortDrive": "境内每段约 2–2.5 小时 · 满电直达",
+    "driveLegs": [
+      {
+        "from": "柳州",
+        "to": "阳朔",
+        "distanceKm": [
+          150,
+          180
+        ],
+        "minutes": [
+          120,
+          150
+        ],
+        "time": "约 2–2.5 小时",
+        "note": "走阳鹿高速直达。若绕桂林或住兴坪一带，门到门车程可能更长。"
+      },
+      {
+        "from": "阳朔",
+        "to": "贺州市区",
+        "distanceKm": [
+          140,
+          160
+        ],
+        "minutes": [
+          125,
+          150
+        ],
+        "time": "约 2.1–2.5 小时",
+        "note": "公开路线约 148 公里、2.1 小时。先到黄姚或直接去路花／姑婆山温泉均可；温泉片区和黄姚的本地接驳另加约 30–60 分钟，不合并进跨城车程。"
+      }
+    ],
+    "climate": "阳朔一月可能湿冷，贺州昼夜温差明显；优先选择制热稳定、停车和目的地充电清楚的酒店，天气不好就把黄姚改成温泉与室内休息。",
     "days": [
       {
-        "id": "liuzhou-chongzuo-d1",
+        "id": "liuzhou-yangshuo-hezhou-d1",
         "cityId": "liuzhou",
-        "title": "开到柳州，喝口热汤",
-        "morning": "早餐后从汕头开车出发，经汕湛、济广、广河和广佛肇高速向广西走。今天只赶路和休息。",
-        "afternoon": "从下方同向站点选合适的一处午餐、补电，入桂前再看电量。若比预期疲劳，就在沿途加住一晚。",
-        "evening": "到了先停车、办理入住。赶得及就去五星街嗦粉，晚到就在住处附近吃一点。",
+        "title": "先把长途开完，再去吃第一碗粉",
+        "morning": "早餐后从汕头出发，今天只把安全抵达柳州当作核心体验。",
+        "afternoon": "每 250–300 公里结合用餐、休息和补能一次；如果疲劳或天气恶化，在同向城市停下。",
+        "evening": "到酒店停车、补能、洗澡；还有力气就去附近嗦粉，晚到则在住处附近吃。",
         "stay": true,
-        "food": "先分一碗螺蛳粉，酸笋和辣椒少量加。",
+        "food": "螺蛳粉，酸笋和辣椒按接受程度添加。",
         "photoId": "gx-liuzhou-city-panorama",
-        "travel": "汕头到柳州约 914–972 公里，纯驾驶约 10–11.5 小时。另留充电、用餐和休息时间。",
+        "travel": "汕头→柳州约 900–980 公里，公开路线约 9–11.5 小时纯驾驶；充电、午餐和休息另计。",
         "minutes": 690,
-        "rain": "雨天、低能见度或疲劳时在最近安全服务区／城市中转，不继续硬撑到柳州。",
-        "ev": "从家充满出发。以每 250–300 公里合并用餐和补能为参考，先按标称续航的七到七五折估算冬季高速续航，再留至少两成电量，能走的更短就提早停。",
+        "rain": "低能见度、强降雨或疲劳时就近中转，不把第一晚准时抵达当硬目标。",
+        "ev": "从家充满出发，按冬季高速可用续航七至七五折并留约两成余量；沿同向高速实时查看桩况。",
         "chargeStops": [
           {
-            "name": "瓦溪服务区（S14，往广州方向）",
-            "detail": "汕头出发后同向补能与午餐候选；公开现场资料记录充电设施，实时枪况请出发前确认。",
+            "name": "瓦溪服务区（S14）",
+            "detail": "同向午餐与补能候选，实时枪况和方向以出发日导航为准。",
             "sourceUrl": "https://www.guangzhou315.com/html/web/diaochaticha/23415.html"
           },
           {
-            "name": "正果服务区（广河高速，广州方向）",
-            "detail": "广河走廊同向补能候选；公开资料有服务区充电信息，若瓦溪至此电量不足应提前在城市站短补。",
+            "name": "正果服务区（广河高速）",
+            "detail": "可把补能和午餐合并，若前一站排队就提前调整。",
             "sourceUrl": "https://www.modiauto.com.cn/fuwuqu/331.html"
           },
           {
-            "name": "播植服务区（广佛肇高速，广西方向）",
-            "detail": "封开前的备选。进站前看同向一侧是否可进和空闲。",
+            "name": "播植服务区（广佛肇高速）",
+            "detail": "进入粤桂方向前候选站，先确认同向车道。",
             "sourceUrl": "https://car.southcn.com/node_6cbf49b9b1/e2c6a29f50.shtml"
           },
           {
-            "name": "封开服务区（广佛肇高速，广西方向）",
-            "detail": "粤桂交界同向候选，2026 年升级后配置新能源充电车位；到站前确认施工、方向和排队。",
-            "sourceUrl": "https://news.dayoo.com/guangdong/202609/16/139996_55004231.htm"
-          },
-          {
-            "name": "龙圩镇综合市场充电站（梧州）",
-            "detail": "粤桂交界后，如下一站车位紧张，可提前下高速在龙圩短补。",
+            "name": "龙圩镇综合市场充电站",
+            "detail": "粤桂交界后的城市备选，服务区排队时可提前下高速。",
             "sourceUrl": "https://www.modiauto.com.cn/cdz/h1199667.html"
           }
         ],
         "foodId": "food-guangxi-liuzhou-jubao"
       },
       {
-        "id": "liuzhou-chongzuo-d2",
+        "id": "liuzhou-yangshuo-hezhou-d2",
         "cityId": "liuzhou",
-        "title": "坐水上公交去看柳江",
-        "morning": "睡到自然醒，再去青云民生市场分一碗豆花。附近小吃想吃就停一站。",
-        "afternoon": "午休后，若水上公交当日通航，就从南车渡、窑埠或东堤顺路坐一小段。也可以沿江散步。",
-        "evening": "在窑埠古镇看一会灯。饿了去太平中街吃鸭脚煲，累了就直接回住处。",
+        "title": "柳江边散步，城市慢慢亮起来",
+        "morning": "自然醒后去青云市场吃豆花或小吃，不安排早起打卡。",
+        "afternoon": "午休后坐一小段水上公交或沿江散步，两件事选一件即可。",
+        "evening": "窑埠古镇看夜景，想吃鸭脚煲就近解决，回酒店把第二天车充好。",
         "stay": true,
-        "food": "青云豆花，或晚一点吃肥螺庄的鸭脚煲。",
+        "food": "青云豆花，晚餐可选鸭脚煲。",
         "photoId": "gx-liuzhou-night",
-        "travel": "市内以步行和短程打车为主。水上公交随运营公告调整。",
+        "travel": "市内步行、短途打车为主；水上公交随运营安排。",
         "minutes": 70,
-        "rain": "改看柳州工业博物馆，或者喝完豆花就回酒店休息。",
-        "ev": "白天在江边慢走。用晚饭时间在酒店或附近补足次日出发所需的电量。",
-        "chargeStops": [
-          {
-            "name": "柳州市区酒店／公共站",
-            "detail": "把夜间慢充或市区快充作为第二天出发前的主补能点；是否支持目标车型请出发前确认。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
+        "rain": "改去工业博物馆或直接留在酒店喝茶休息。",
+        "ev": "不为充电专程绕路，晚餐时在酒店或附近公共站补足次日出发所需电量。",
+        "chargeStops": [],
         "foodId": "food-guangxi-liuzhou-yangsaodouhua"
       },
       {
-        "id": "liuzhou-chongzuo-d3",
-        "cityId": "chongzuo",
-        "title": "开进边境的田园",
-        "morning": "柳州早餐后直接向大新出发，经 G72／G7211、南宁和崇左方向；途中只做一次主要休息。",
-        "afternoon": "抵达大新／明仕一侧住宿后办理入住，午后只在酒店周边短走，不再折返崇左市区。",
-        "evening": "大新或硕龙镇本地米粉、酸粥和家常菜，早睡。",
+        "id": "liuzhou-yangshuo-hezhou-d3",
+        "cityId": "yangshuo",
+        "title": "去阳朔，下午只看一处山水",
+        "morning": "早餐后从柳州充足电出发，沿阳鹿高速方向去阳朔。",
+        "afternoon": "入住后只选遇龙河边散步或酒店窗景，不再叠加远途景点。",
+        "evening": "在酒店附近吃一顿桂北菜，早一点休息。",
         "stay": true,
-        "food": "崇左酸粥、鸡肉粉或本地小炒；跨城日不为找餐厅长距离绕行。",
-        "photoId": "gx-cover-chongzuo-mingshi",
-        "travel": "柳州到大新明仕，纯驾驶约 4–5.5 小时。计上午餐、补电和县道，留 6 小时左右。",
-        "minutes": 480,
-        "rain": "直接入住喝杯热茶，推迟户外散步。",
-        "ev": "柳州到大新按 350–450 公里 级处理；按 70–75% 可用续航分段补能并保留约 20% 电量，不把县乡道路的景区站当唯一选择。",
-        "chargeStops": [
-          {
-            "name": "来宾服务区",
-            "detail": "G72 柳南段候选短补点；按行车方向核对服务区侧别与实时枪况。",
-            "sourceUrl": "https://gx.people.com.cn/n2/2021/0402/c347802-34656538.html"
-          },
-          {
-            "name": "宾阳东服务区",
-            "detail": "G72 候选补能点，公开报道曾记录新能源充电站运营；请出发前确认。",
-            "sourceUrl": "https://gx.people.com.cn/n2/2021/0402/c347802-34656538.html"
-          },
-          {
-            "name": "扶绥北服务区／崇左市区站",
-            "detail": "进入 G7211 后的城市前备选；如果前一站排队，提前下高速补能。",
-            "sourceUrl": "https://news.gxtv.cn/article/detail_aaf8b39174804e88880a38fee28985c3.html"
-          }
-        ],
-        "foodId": "food-chongzuo-daxin-leiping-jiejie-fen"
-      },
-      {
-        "id": "liuzhou-chongzuo-d4",
-        "cityId": "chongzuo",
-        "title": "明仕的下午留给田园",
-        "morning": "自然醒后租车慢骑或步行，只走一小段田园路。",
-        "afternoon": "天好就坐一段竹筏，回来喝下午茶。骑行和竹筏选喜欢的一样就够了。",
-        "evening": "明仕／硕龙镇或酒店附近晚餐，晚间不安排二次远途。",
-        "stay": true,
-        "food": "越南风味小吃、鸡肉粉、当地小炒；景区内餐饮以当日营业为准。",
-        "photoId": "guangxi-chongzuo-mingshi",
-        "travel": "以住处周边短途自驾和散步为主。",
-        "minutes": 120,
-        "rain": "雨量大或景区临时关闭时，改为硕龙镇慢走、咖啡和酒店休息；不将瀑布水量作为必然景观。",
-        "ev": "德天周边为县乡道路，景区站点不能作为唯一补能；前一晚在大新或崇左完成主补能，出发前确认返程电量。",
-        "chargeStops": [
-          {
-            "name": "明仕田园景区充电桩",
-            "detail": "地图可检索到景区内候选站；先确认是否对外、插头、营业和排队。",
-            "sourceUrl": "https://map.baidu.com/mobile/webapp/search/search/qt=bt&sn=2$$$$$$%E5%85%85%E7%94%B5$$&en=2$$$$$$100%E8%87%AA%E5%8A%A8%E6%96%AD%E7%94%B5%E5%BF%AB%E6%8D%B7%E6%8C%87%E4%BB%A4$$&sc=144&ec=1&c=144&pn=0&rn=5&wm=1/"
-          }
-        ],
-        "foodId": "food-chongzuo-daxin-wojia"
-      },
-      {
-        "id": "liuzhou-chongzuo-d5",
-        "cityId": "chongzuo",
-        "title": "德天瀑布，半日就好",
-        "morning": "自然醒后前往德天瀑布；根据开放时间和当日人流安排半日游，不把瀑布、通灵大峡谷和夜游塞在一起。",
-        "afternoon": "回到景观酒店，安排阳台、午睡、泡茶或按摩；下午不再折返其他景区。",
-        "evening": "硕龙镇或酒店附近晚餐，不再安排夜间景点。",
-        "stay": true,
-        "food": "明仕田园周边农家菜、竹筒饭或本地米粉；提前确认餐厅营业。",
-        "photoId": "guangxi-chongzuo-detian",
-        "travel": "大新／明仕住宿→德天景区，县乡道路接驳约 1–2 小时往返，实际按住宿点与路况调整",
-        "minutes": 90,
-        "rain": "雨天取消竹筏，改为酒店休息、咖啡和短距离观景；大风时不靠近水面边缘。",
-        "ev": "景区周边充电只作备用；前一晚在大新或住宿附近完成补能，出发前确认返程电量，不把景区站当作必用站。",
-        "chargeStops": [
-          {
-            "name": "德天游客中心充电站",
-            "detail": "公开审批信息显示有增容项目；不得据此推断 2027 当天空闲或兼容所有车型。",
-            "sourceUrl": "https://451424.bidcenter.com.cn/bidinfo-17-a0f73512c37219a96be290ba04a026601c40bcd1d9cd3584.html"
-          },
-          {
-            "name": "硕龙镇人民政府站",
-            "detail": "地图可检索到的目的地候选站，先确认是否对外、插头和营业状态。",
-            "sourceUrl": "https://map.baidu.com/mobile/webapp/search/search/qt=bt&sn=2$$$$$$%E5%85%85%E7%94%B5$$&en=2$$$$$$100%E8%87%AA%E5%8A%A8%E6%96%AD%E7%94%B5%E5%BF%AB%E6%8D%B7%E6%8C%87%E4%BB%A4$$&sc=144&ec=1&c=144&pn=0&rn=5&wm=1/"
-          }
-        ],
-        "foodId": "food-chongzuo-daxin-laojie-tucai"
-      },
-      {
-        "id": "liuzhou-chongzuo-d6",
-        "cityId": "chongzuo",
-        "title": "今天只看窗外的田园",
-        "morning": "自然醒、酒店慢早餐；不安排跨县移动，不补第三座城市。",
-        "afternoon": "喝下午茶、做一次理疗或在酒店散步。泳池的冬季开放和水温先问住处。",
-        "evening": "住宿附近晚餐；提前查看次日返程天气、路况和充电排队。",
-        "stay": true,
-        "food": "酒店或明仕／硕龙附近家常菜；把晚餐安排在住宿附近。",
-        "photoId": "gx-cover-chongzuo-mingshi",
-        "travel": "酒店内活动＋步行；默认不动车",
-        "minutes": 20,
-        "rain": "雨天照常留店，保留行李整理和早睡。",
-        "ev": "不开车。借今天确认酒店能否补电、返程第一站及同向备选。",
+        "food": "米粉或当地家常菜，优先选择离酒店近的店。",
+        "photoId": "gx-yangshuo-li-river",
+        "travel": "走阳鹿高速直达阳朔，按约 150–180 公里、顺畅约 2–2.5 小时计划。具体以当日酒店到酒店的导航为准。",
+        "minutes": 150,
+        "rain": "雨雾大就直接入住，把河岸散步留给第二天。",
+        "ev": "满电直达，不安排途中补能；到酒店后优先确认目的地充电，若车型预测无法保留余量，则改用阳朔县城公共站。",
         "chargeStops": [],
-        "foodId": "food-chongzuo-daxin-citta-kitchen"
+        "foodId": "food-guangxi-yangshuo-shengji-rice-noodles"
       },
       {
-        "id": "liuzhou-chongzuo-d7",
-        "cityId": "chongzuo",
-        "title": "最后一个慢早餐",
-        "morning": "睡到自然醒，在酒店早餐和阳台之间慢慢开始；不安排早起远行。",
-        "afternoon": "可选住宿附近散步、咖啡或一小时按摩；默认留在大新／明仕，不前往南宁。",
-        "evening": "选择一顿有氛围的本地菜，回酒店整理返程物品；若疲劳，可将明早第一段提前改为南宁中转。",
+        "id": "liuzhou-yangshuo-hezhou-d4",
+        "cityId": "yangshuo",
+        "title": "遇龙河慢下来，山水留给下午",
+        "morning": "自然醒后在遇龙河边慢走，天气好再安排短段骑行。",
+        "afternoon": "回酒店午睡、下午茶或看阳台风景，竹筏和骑行不必都做。",
+        "evening": "吃一顿啤酒鱼或桂北家常菜，晚上不再跨镇移动。",
         "stay": true,
-        "food": "大新／明仕本地菜或酒店附近约会餐厅；不要为网红店长距离排队。",
-        "photoId": "gx-chongzuo-detian-boats",
-        "travel": "默认再住一晚明仕。如果想缩短次日车程，午后可提前开往南宁休整。",
-        "minutes": 50,
-        "rain": "雨天整日留店，使用酒店餐饮或外卖；可取消所有外出。",
-        "ev": "今天以休息为主；晚间完成车辆检查和返程补能确认，保留约 20% 电量，不把低电量留到出发前。",
-        "chargeStops": [
-          {
-            "name": "大新县城公共充电站",
-            "detail": "若车辆需要补能，优先选择县城有多个运营商或可导航备选的站点；实时状态以 App 为准。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ]
+        "food": "啤酒鱼，配时蔬和一份米饭即可。",
+        "photoId": "gx-yangshuo-river",
+        "travel": "短途接驳＋步行，景区高峰时优先让车停在酒店。",
+        "minutes": 120,
+        "rain": "雨天取消竹筏，改为酒店下午茶、热水和电影。",
+        "ev": "今天不把景区充电桩当作必需设施，晚上回酒店后再确认第二天余量。",
+        "chargeStops": [],
+        "foodId": "food-guangxi-yangshuo-dashifu-beerfish"
       },
       {
-        "id": "liuzhou-chongzuo-d8",
-        "cityId": "chongzuo",
-        "title": "返程日：把安全放在行程之前",
-        "morning": "今天只开车回家。若昨晚还在明仕，早餐后尽早出发，先向南宁走；想缩短这天，就前一晚挪去南宁。",
-        "afternoon": "在南宁以东选同向快充，顺路午餐。每次重新看下一段能走多远，遇雨和排队就提前停。",
-        "evening": "抵达汕头或中转住宿后休息；若疲劳，立即结束驾驶。",
+        "id": "liuzhou-yangshuo-hezhou-d5",
+        "cityId": "yangshuo",
+        "title": "兴坪只走一段，下午还给房间",
+        "morning": "睡到自然醒后去兴坪或漓江精华段，选择一段慢慢看。",
+        "afternoon": "回酒店休息，把下午完整留给热茶、午睡和窗外峰林。",
+        "evening": "在住宿片区解决晚餐，提前看第二天阳朔到贺州的天气和车况。",
+        "stay": true,
+        "food": "烤鹅或桂北小菜，避免为了网红店长距离排队。",
+        "photoId": "gx-yangshuo-fuli-karst",
+        "travel": "阳朔县内短途接驳；兴坪方向遇高峰可能慢行。",
+        "minutes": 180,
+        "rain": "低云或降雨时不追兴坪远景，改为酒店休闲。",
+        "ev": "不开长途车，保持车辆电量为次日短跨城预留余量。",
+        "chargeStops": [],
+        "foodId": "food-guangxi-yangshuo-chunji-roastgoose"
+      },
+      {
+        "id": "liuzhou-yangshuo-hezhou-d6",
+        "cityId": "hezhou",
+        "title": "黄姚走一段，晚上泡汤",
+        "morning": "早餐后在阳朔充足电出发，短途驶向贺州。",
+        "afternoon": "可先去黄姚古镇慢走，再前往路花／姑婆山温泉；若更想松弛，直接入住泡汤。黄姚到温泉是本地接驳，不与跨城时间合并。",
+        "evening": "在温泉酒店附近吃晚餐，泡一会儿就早睡。",
+        "stay": true,
+        "food": "若在黄姚吃午饭，试试豆豉蒸排骨。",
+        "foodId": "food-hezhou-huangyao-jiuhushan",
+        "photoId": "gx-hezhou-huangyao-gate",
+        "travel": "阳朔→贺州市区约 148 公里、2.1 小时；黄姚与温泉片区另留约 30–60 分钟本地车程及停车时间。",
+        "minutes": 150,
+        "rain": "雨天跳过黄姚，直接去酒店泡汤；不在湿滑古镇石板路赶时间。",
+        "ev": "满电直达，不安排途中补能；抵达后在市区或温泉酒店补电。若车机预测无法保留余量，改用沿线同向公共站。",
+        "chargeStops": []
+      },
+      {
+        "id": "liuzhou-yangshuo-hezhou-d7",
+        "cityId": "hezhou",
+        "title": "把最后一天留给热水和山林",
+        "morning": "睡到自然醒，慢早餐后泡温泉；不安排早起远行。",
+        "afternoon": "天气好再去姑婆山或黄姚附近短走，天气不好就留在酒店做 SPA、喝茶和午睡。",
+        "evening": "在酒店或附近吃最后一顿广西菜，整理行李并完成返程前车辆检查。",
+        "stay": true,
+        "food": "去市区才顺路吃牛肠酸，留在温泉酒店就近晚餐。",
+        "foodId": "food-hezhou-liyi-niuchang-sour",
+        "photoId": "gx-hezhou-hakka-roundhouse",
+        "travel": "酒店内活动为主；姑婆山、黄姚和温泉不在同一个停车点，按体力只选一处。",
+        "minutes": 40,
+        "rain": "整日留店泡汤，把户外都标为可取消。",
+        "ev": "今晚在住宿附近完成主补能，确认 D8 同向服务区和车机预计余量。",
+        "chargeStops": []
+      },
+      {
+        "id": "liuzhou-yangshuo-hezhou-d8",
+        "cityId": "hezhou",
+        "title": "返程日，把安全放在到家之前",
+        "morning": "早餐后从温泉片区出发，先回主干道，再进入返汕方向高速。",
+        "afternoon": "按 250–300 公里一段安排补能、午饭和休息；不为寻找特色餐厅绕路。",
+        "evening": "抵达汕头就休息；若疲劳、天气差或排队超预期，改为同向城市中转。",
         "stay": false,
-        "food": "沿途服务区和城市简餐，优先规律休息，不为寻找特色餐厅绕路。",
-        "photoId": "guangxi-chongzuo-road",
-        "travel": "崇左市到汕头约 1,100 公里，公开路线纯驾驶约 11.4 小时。明仕另加县道，连同补能和午休预留 13–15 小时，或前一晚在南宁休整。",
-        "minutes": 900,
-        "rain": "雨天、能见度低或预警时减少行驶，改为中转住宿；不把按时到家当硬目标。",
-        "ev": "返程按 70–75% 可用续航分段，每段尽量不超过 250–300 公里 并保留约 20% 电量；排队或续航下降时提前下高速补能。",
+        "food": "同向服务区简餐，规律休息优先。",
+        "travel": "贺州市区到汕头公开路线约 649 公里、6.8 小时；温泉片区接驳、补能和休息另计，按 650–700 公里规划。",
+        "minutes": 510,
+        "rain": "雨雾、强风或疲劳时就近中转，不把当日到家当硬目标。",
+        "ev": "返程按冬季可用续航七至七五折分段，保留约两成电量；服务区排队就提前转入同向城市站。",
         "chargeStops": [
           {
-            "name": "大新东服务区（返南宁／友谊关方向前确认）",
-            "detail": "离开大新前的近端候选；先确认实际返程方向、开放状态和是否需要绕行。",
-            "sourceUrl": "https://map.baidu.com/mobile/webapp/search/search/qt=bt&sn=2$$$$$$%E5%85%85%E7%94%B5$$&en=2$$$$$$100%E8%87%AA%E5%8A%A8%E6%96%AD%E7%94%B5%E5%BF%AB%E6%8D%B7%E6%8C%87%E4%BB%A4$$&sc=144&ec=1&c=144&pn=0&rn=5&wm=1/"
+            "name": "贺州东附近公共快充站",
+            "detail": "从温泉片区回主干道前的城市备选，出发日确认方向、开放状态和车型适配。",
+            "sourceUrl": "https://www.e-chongdian.com/"
           },
           {
-            "name": "贵港服务区（广昆高速，广州方向）",
-            "detail": "离开南宁后的补能候选，双向均有公开运营记录。可在此吃饭，不用一次开到粤桂交界。",
-            "sourceUrl": "https://gx.people.com.cn/n2/2021/1202/c179430-35032364.html"
-          },
-          {
-            "name": "建城服务区（G80，广州方向）",
-            "detail": "经南宁／G80向东后同向候选，公开资料记录双侧 8 桩；按当天路线和方向确认。",
+            "name": "建城服务区（G80）",
+            "detail": "东向补能与午餐候选，实时枪况和实际行车走廊以导航为准。",
             "sourceUrl": "https://www.icauto.com.cn/cdz/18918.html"
           },
           {
-            "name": "蚬岗服务区（G80，广州方向）",
-            "detail": "广肇段的东向备选，需看车机是否经过。出发前查同向空位。",
-            "sourceUrl": "https://www.icauto.com.cn/cdz/9999/"
-          },
-          {
-            "name": "石坝服务区（G35，汕头方向）",
-            "detail": "转入 G35 后的东向候选，适合午餐和补能；到站前复核是否仍按该走廊行驶。",
+            "name": "石坝服务区（G35）",
+            "detail": "转入粤东方向后的候选站，排队时提前下高速。",
             "sourceUrl": "https://www.icauto.com.cn/cdz/18934.html"
           },
           {
-            "name": "棉洋服务区（S14，汕头方向）",
-            "detail": "粤东收尾短补候选。已经能带着两成余量回家，就不用再停一次。",
+            "name": "棉洋服务区（S14）",
+            "detail": "粤东收尾补能候选，若余量足够可直接回家。",
             "sourceUrl": "https://www.icauto.com.cn/cdz/9999/"
           }
         ]
       }
     ],
     "extraDay": {
-      "id": "liuzhou-chongzuo-extra",
-      "cityId": "chongzuo",
-      "title": "再留一晚明仕，把返程前的时间还给自己",
-      "morning": "自然醒、慢早餐，不安排跨县移动。",
-      "afternoon": "酒店阳台、泡茶、午睡；天气好仅在附近河岸散步。",
-      "evening": "酒店或附近农家菜，提前整理返程物品。",
+      "id": "liuzhou-yangshuo-hezhou-extra-hezhou",
+      "cityId": "hezhou",
+      "title": "多留一晚贺州，把温泉泡完整",
+      "morning": "自然醒，慢早餐后再泡一次温泉，不为景点早起。",
+      "afternoon": "天气好在山林边短走，天气不好就留在酒店喝茶、午睡和做 SPA。",
+      "evening": "在温泉酒店附近吃晚餐，提前整理返程物品。",
       "stay": true,
-      "food": "酒店早餐＋明仕周边家常菜，按营业状态选择。",
-      "photoId": "guangxi-chongzuo-mingshi",
-      "travel": "步行／短途接驳",
+      "food": "温泉酒店晚餐或贺州本地菜。",
+      "travel": "步行／酒店接驳；不增加跨城移动。",
       "minutes": 30,
-      "rain": "雨天完全留店，取消所有可选活动。",
-      "ev": "9 天版增加的是休息，不增加远景点；返程前晚仍应在城市或已确认的站点完成补能。",
+      "rain": "雨天完全留店泡汤。",
+      "ev": "9 天版增加贺州休息，不增加景点密度；返程前一晚在目的地补足电量。",
       "chargeStops": []
     },
-    "removeDayId": "liuzhou-chongzuo-d7",
-    "insertBeforeDayId": "liuzhou-chongzuo-d8",
+    "alternateDay": {
+      "id": "liuzhou-yangshuo-hezhou-extra-yangshuo",
+      "cityId": "yangshuo",
+      "title": "多留一晚阳朔，把天气窗口留给山水",
+      "morning": "自然醒，观察雾、风和能见度，不为日出早起。",
+      "afternoon": "天气好在酒店周边短走，天气不好就泡茶、午睡，保持低强度。",
+      "evening": "再吃一顿阳朔家常菜，第二天从容前往贺州。",
+      "stay": true,
+      "food": "酒店早餐和步行可达餐厅。",
+      "photoId": "gx-cover-yangshuo-karst",
+      "travel": "步行或短途接驳。",
+      "minutes": 30,
+      "rain": "雨天完全留店。",
+      "ev": "9 天版增加天气弹性和休息，不增加景点密度；次日短跨城仍在阳朔充足电后直达。",
+      "chargeStops": []
+    },
+    "removeDayId": "liuzhou-yangshuo-hezhou-d5",
+    "insertBeforeDayId": "liuzhou-yangshuo-hezhou-d8",
+    "insertAlternateBeforeDayId": "liuzhou-yangshuo-hezhou-d6",
     "costs": {
       "km": [
-        2500,
-        2900
+        1900,
+        2250
       ],
       "tolls": [
-        1150,
-        1550
+        850,
+        1150
       ]
     }
   },
   {
     "id": "liuzhou-yangshuo",
     "city": "阳朔",
-    "title": "柳州两晚，漓江边四晚",
-    "intro": "柳州负责烟火与夜色，阳朔负责山水与慢住。跨城距离相对短，把预算集中在阳台景观、漓江散步和一整天不赶路的留白。",
-    "mood": "螺蛳粉热气 → 漓江山水 → 阳台慢下午",
+    "title": "柳州＋阳朔｜只换一次城，山水里连住五晚",
+    "intro": "柳州两晚先吃饱、睡稳，再去阳朔连住五晚。广西境内只开一次短跨城，余下时间留给遇龙河、漓江和一间有景的房间。",
+    "mood": "柳州烟火 → 阳朔山水 → 一整天留白",
     "tags": [
       "柳州2晚",
       "阳朔5晚",
-      "漓江",
-      "兴坪",
-      "景观酒店"
+      "只换一次城",
+      "山水连住",
+      "纯电短跨城"
     ],
     "highlights": [
-      "柳江夜色与本地小吃",
-      "阳朔高田／遇龙河轻体验",
-      "兴坪只选一段观景",
-      "至少一天纯酒店休闲"
+      "柳江夜色与螺蛳粉",
+      "遇龙河田园散步",
+      "阳朔酒店纯休闲日"
     ],
     "cities": [
       "liuzhou",
       "yangshuo"
     ],
-    "coverId": "guangxi-yangshuo-lijiang",
+    "coverId": "gx-cover-yangshuo-karst",
+    "shortDrive": "只跨城一次，约 2–2.5 小时 · 满电直达",
+    "driveLegs": [
+      {
+        "from": "柳州",
+        "to": "阳朔",
+        "distanceKm": [
+          150,
+          180
+        ],
+        "minutes": [
+          120,
+          150
+        ],
+        "time": "约 2–2.5 小时",
+        "note": "走阳鹿高速直达。若绕桂林或住兴坪一带，门到门车程可能更长。"
+      }
+    ],
+    "climate": "阳朔一月偏湿冷，优先选择制热稳定、可停车并能在落地后补电的现代度假酒店；阴雨天也能在房间里舒服度过。",
     "days": [
       {
         "id": "liuzhou-yangshuo-d1",
         "cityId": "liuzhou",
-        "title": "开到柳州，喝口热汤",
-        "morning": "早餐后从汕头开车出发，经汕湛、济广、广河和广佛肇高速向广西走。今天只赶路和休息。",
-        "afternoon": "从下方同向站点选合适的一处午餐、补电，入桂前再看电量。若比预期疲劳，就在沿途加住一晚。",
-        "evening": "到了先停车、办理入住。赶得及就去五星街嗦粉，晚到就在住处附近吃一点。",
+        "title": "先把长途开完，再去吃第一碗粉",
+        "morning": "早餐后从汕头出发，今天只把安全抵达柳州当作核心体验。",
+        "afternoon": "每 250–300 公里结合用餐、休息和补能一次；疲劳就近中转。",
+        "evening": "停车、补能、洗澡，晚到就近吃粉，早点休息。",
         "stay": true,
-        "food": "先分一碗螺蛳粉，酸笋和辣椒少量加。",
+        "food": "螺蛳粉。",
         "photoId": "gx-liuzhou-city-panorama",
-        "travel": "汕头到柳州约 914–972 公里，纯驾驶约 10–11.5 小时。另留充电、用餐和休息时间。",
+        "travel": "汕头→柳州约 900–980 公里，公开路线约 9–11.5 小时纯驾驶；充电、午餐和休息另计。",
         "minutes": 690,
-        "rain": "雨天、低能见度或疲劳时在最近安全服务区／城市中转，不继续硬撑到柳州。",
-        "ev": "从家充满出发。以每 250–300 公里合并用餐和补能为参考，先按标称续航的七到七五折估算冬季高速续航，再留至少两成电量，能走的更短就提早停。",
+        "rain": "低能见度或疲劳时就近中转。",
+        "ev": "从家充满出发，按冬季可用续航七至七五折、余量约两成安排补能。",
         "chargeStops": [
           {
-            "name": "瓦溪服务区（S14，往广州方向）",
-            "detail": "汕头出发后同向补能与午餐候选；公开现场资料记录充电设施，实时枪况请出发前确认。",
+            "name": "瓦溪服务区（S14）",
+            "detail": "同向午餐与补能候选，实时枪况以出发日导航为准。",
             "sourceUrl": "https://www.guangzhou315.com/html/web/diaochaticha/23415.html"
           },
           {
-            "name": "正果服务区（广河高速，广州方向）",
-            "detail": "广河走廊同向补能候选；公开资料有服务区充电信息，若瓦溪至此电量不足应提前在城市站短补。",
+            "name": "正果服务区（广河高速）",
+            "detail": "可把补能和午餐合并。",
             "sourceUrl": "https://www.modiauto.com.cn/fuwuqu/331.html"
           },
           {
-            "name": "播植服务区（广佛肇高速，广西方向）",
-            "detail": "封开前的备选。进站前看同向一侧是否可进和空闲。",
+            "name": "播植服务区（广佛肇高速）",
+            "detail": "进入粤桂方向前候选站，确认同向车道。",
             "sourceUrl": "https://car.southcn.com/node_6cbf49b9b1/e2c6a29f50.shtml"
-          },
-          {
-            "name": "封开服务区（广佛肇高速，广西方向）",
-            "detail": "粤桂交界同向候选，2026 年升级后配置新能源充电车位；到站前确认施工、方向和排队。",
-            "sourceUrl": "https://news.dayoo.com/guangdong/202609/16/139996_55004231.htm"
-          },
-          {
-            "name": "龙圩镇综合市场充电站（梧州）",
-            "detail": "粤桂交界后，如下一站车位紧张，可提前下高速在龙圩短补。",
-            "sourceUrl": "https://www.modiauto.com.cn/cdz/h1199667.html"
           }
         ],
         "foodId": "food-guangxi-liuzhou-jubao"
@@ -361,86 +356,68 @@
       {
         "id": "liuzhou-yangshuo-d2",
         "cityId": "liuzhou",
-        "title": "坐水上公交去看柳江",
-        "morning": "睡到自然醒，再去青云民生市场分一碗豆花。附近小吃想吃就停一站。",
-        "afternoon": "午休后，若水上公交当日通航，就从南车渡、窑埠或东堤顺路坐一小段。也可以沿江散步。",
-        "evening": "在窑埠古镇看一会灯。饿了去太平中街吃鸭脚煲，累了就直接回住处。",
+        "title": "柳江边散步，城市慢慢亮起来",
+        "morning": "自然醒后去青云市场吃豆花。",
+        "afternoon": "水上公交或沿江散步二选一，午后留给休息。",
+        "evening": "窑埠古镇看夜景，回酒店把第二天车充好。",
         "stay": true,
-        "food": "青云豆花，或晚一点吃肥螺庄的鸭脚煲。",
+        "food": "青云豆花或鸭脚煲。",
         "photoId": "gx-liuzhou-night",
-        "travel": "市内以步行和短程打车为主。水上公交随运营公告调整。",
+        "travel": "市内步行和短途打车。",
         "minutes": 70,
-        "rain": "改看柳州工业博物馆，或者喝完豆花就回酒店休息。",
-        "ev": "白天在江边慢走。用晚饭时间在酒店或附近补足次日出发所需的电量。",
-        "chargeStops": [
-          {
-            "name": "柳州市区酒店／公共站",
-            "detail": "出发前确认满电、胎压和导航中的城市备选点。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
+        "rain": "改去工业博物馆或直接留店。",
+        "ev": "晚餐时在酒店或附近公共站补足次日短跨城所需电量。",
+        "chargeStops": [],
         "foodId": "food-guangxi-liuzhou-yangsaodouhua"
       },
       {
         "id": "liuzhou-yangshuo-d3",
         "cityId": "yangshuo",
         "title": "去阳朔，下午只看一处山水",
-        "morning": "柳州早餐后沿阳鹿高速向阳朔走，入住前最多停一次歇脚。",
-        "afternoon": "入住高田／阳朔县城一侧的酒店，下午只选酒店附近河岸或咖啡店。",
-        "evening": "阳朔啤酒鱼或本地家常菜，避开拥堵时段。",
+        "morning": "柳州充足电后出发，沿阳鹿高速方向去阳朔。",
+        "afternoon": "入住后在遇龙河边散步或留在酒店窗前，不叠加远途景点。",
+        "evening": "酒店附近吃一顿桂北菜，早点休息。",
         "stay": true,
-        "food": "阳朔啤酒鱼、桂林米粉或本地小炒；点餐前确认鲜活食材和当日菜单。",
-        "photoId": "guangxi-yangshuo-lijiang",
-        "travel": "柳州到阳朔，优先走阳鹿高速，纯驾驶约 2–2.5 小时。留出午餐和入住时间，总计约 3–4 小时。",
-        "minutes": 180,
-        "rain": "雨天直接入住，取消河岸散步。",
-        "ev": "出发前在柳州充足电。这一段距离较短，按剩余电量决定要不要停，入住后可就近补电。",
-        "chargeStops": [
-          {
-            "name": "阳朔华美达特斯拉超级充电站",
-            "detail": "山水大道 18 号酒店地面停车场有品牌快充站。非特斯拉车辆先查兼容性，也可选附近公共站。",
-            "sourceUrl": "https://www.tesla.cn/findus/location/supercharger/cnsc10399?region=CN"
-          }
-        ],
+        "food": "米粉或桂北家常菜。",
+        "photoId": "gx-yangshuo-li-river",
+        "travel": "走阳鹿高速直达阳朔，按约 150–180 公里、顺畅约 2–2.5 小时计划。具体以当日酒店到酒店的导航为准。",
+        "minutes": 150,
+        "rain": "雨雾大就直接入住。",
+        "ev": "满电直达，不安排途中补能；抵达后在酒店或阳朔县城公共站补电。",
+        "chargeStops": [],
         "foodId": "food-guangxi-yangshuo-shengji-rice-noodles"
       },
       {
         "id": "liuzhou-yangshuo-d4",
         "cityId": "yangshuo",
-        "title": "遇龙河慢体验",
-        "morning": "酒店早餐后前往遇龙河周边，选择竹筏、骑行或河岸散步中的一项。",
-        "afternoon": "回酒店午休；傍晚只在近处看山。",
-        "evening": "阳朔小吃或安静约会餐厅，尽量步行／短接驳。",
+        "title": "遇龙河慢体验，下午喝茶",
+        "morning": "遇龙河边慢走，天气好再骑一小段。",
+        "afternoon": "回酒店午睡、下午茶或看阳台风景。",
+        "evening": "啤酒鱼或桂北家常菜，晚上不跨镇。",
         "stay": true,
-        "food": "桂林米粉、马蹄糕、本地小炒或啤酒鱼；按当日营业选择。",
-        "photoId": "guangxi-yangshuo-yulong",
-        "travel": "短途包车／网约车＋步行",
+        "food": "啤酒鱼。",
+        "photoId": "gx-yangshuo-river",
+        "travel": "短途接驳＋步行。",
         "minutes": 120,
-        "rain": "雨天取消水上活动，改为酒店、咖啡和县城室内店。",
-        "ev": "景区之间不频繁往返；每天结束后回酒店或县城补能，避免把景区停车桩作为必需设施。",
-        "chargeStops": [
-          {
-            "name": "阳朔县城公共站",
-            "detail": "城市站比偏远景区站更适合作为主补能点；实时枪况以运营商 App 为准。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
+        "rain": "取消竹筏，改为酒店热水和下午茶。",
+        "ev": "不把景区充电桩当作必需设施。",
+        "chargeStops": [],
         "foodId": "food-guangxi-yangshuo-dashifu-beerfish"
       },
       {
         "id": "liuzhou-yangshuo-d5",
         "cityId": "yangshuo",
-        "title": "兴坪只去一段，下午留白",
-        "morning": "前往兴坪古镇或漓江观景点，选择一段短线，不安排长距离徒步。",
-        "afternoon": "回酒店午睡、泡茶、看阳台风景；不再塞入十里画廊。",
-        "evening": "酒店或县城晚餐，饭后自由活动。",
+        "title": "兴坪只走一段，下午还给房间",
+        "morning": "自然醒后去兴坪或漓江精华段，选择一段慢慢看。",
+        "afternoon": "回酒店休息，保留午睡与窗景时间。",
+        "evening": "住处附近晚餐，避免长距离排队。",
         "stay": true,
-        "food": "兴坪米粉、漓江鱼或本地家常菜；餐厅营业状态出发前复核。",
-        "photoId": "guangxi-yangshuo-xingping",
-        "travel": "包车／网约车短接驳；不建议一天多次往返县城与兴坪",
+        "food": "烤鹅或桂北小菜。",
+        "photoId": "gx-yangshuo-fuli-karst",
+        "travel": "阳朔县内短途接驳；兴坪方向高峰可能慢行。",
         "minutes": 180,
-        "rain": "雨雾天取消兴坪远行，改为酒店和阳朔县城慢走。",
-        "ev": "当天为短途景区日，不为补能专程长距离绕行；保持回酒店后的电量余量。",
+        "rain": "低云或降雨时改为酒店休闲。",
+        "ev": "保持回酒店后的电量余量。",
         "chargeStops": [],
         "foodId": "food-guangxi-yangshuo-chunji-roastgoose"
       },
@@ -448,81 +425,68 @@
         "id": "liuzhou-yangshuo-d6",
         "cityId": "yangshuo",
         "title": "纯休闲日，把景观交给房间",
-        "morning": "自然醒，酒店慢早餐；可在阳台读书或看雾。",
-        "afternoon": "按摩、午睡、咖啡或泳池／公共休息区，外出完全可取消。",
-        "evening": "选择一次有氛围的晚餐，不安排演出和夜游叠加。",
+        "morning": "睡到自然醒，慢早餐。",
+        "afternoon": "热浴、午睡、下午茶，今天不追景点。",
+        "evening": "走到附近吃饭或直接点酒店餐，提前看返程车况。",
         "stay": true,
-        "food": "酒店餐饮或步行可达餐厅；不为吃网红店打车往返。",
-        "photoId": "guangxi-yangshuo-balcony",
-        "travel": "步行＋酒店内活动",
+        "food": "酒店早餐与步行可达餐厅。",
+        "photoId": "gx-cover-yangshuo-karst",
+        "travel": "步行＋酒店内活动。",
         "minutes": 30,
-        "rain": "雨天照常留店，反而更适合慢住。",
-        "ev": "休闲日不增加驾驶；若车辆停在酒店，确认停车位可充或今晚在县城公共站短补。",
-        "chargeStops": [
-          {
-            "name": "阳朔酒店停车／县城公共站",
-            "detail": "酒店慢充是否开放、收费和插头需直接向酒店确认；不能默认具备。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
-        "foodId": "food-guangxi-yangshuo-pushi"
+        "rain": "整日留店。",
+        "ev": "利用停车时间补电，确认 D8 长途第一站。",
+        "chargeStops": []
       },
       {
         "id": "liuzhou-yangshuo-d7",
         "cityId": "yangshuo",
-        "title": "最后一段山水与返程准备",
-        "morning": "选阳朔县城近处散步或咖啡；不安排跨县长线。",
-        "afternoon": "回酒店整理行李，核对返程道路、天气和充电站。",
-        "evening": "本地家常菜或安静约会餐厅，早睡。",
+        "title": "最后一段山水，慢慢收好行李",
+        "morning": "自然醒后在县城或酒店附近慢走。",
+        "afternoon": "自由活动、咖啡、午睡三选一。",
+        "evening": "吃最后一顿阳朔家常菜，完成车辆检查与主补能。",
         "stay": true,
-        "food": "桂林米粉、阳朔小炒或酒店附近晚餐。",
-        "photoId": "guangxi-yangshuo-lijiang",
-        "travel": "步行＋短途网约车",
+        "food": "桂北家常菜或酒店晚餐。",
+        "photoId": "gx-yangshuo-li-river",
+        "travel": "步行＋短途网约车。",
         "minutes": 60,
-        "rain": "雨天直接留店，取消散步。",
-        "ev": "返程至汕头仍是约 900–1,000 公里 级长途；今晚按实际车型安排 180–280 公里 分段，不把最后一天当作轻松回家日。",
-        "chargeStops": [
-          {
-            "name": "阳朔／桂林市区公共站",
-            "detail": "返程前完成主补能；出发时留约 20% 电量安全余量。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ]
+        "rain": "雨天完全留店。",
+        "ev": "返程是约 760–830 公里长途，今晚确认同向快充和余量。",
+        "chargeStops": []
       },
       {
         "id": "liuzhou-yangshuo-d8",
         "cityId": "yangshuo",
-        "title": "沿汕昆高速，把山水带回家",
-        "morning": "从阳朔经包茂高速接汕昆高速，朝贺州、怀集方向走。早餐后早一点出发。",
-        "afternoon": "在怀集与惠州方向选同向快充，并与午餐合并。按车机导航调整，两成电量前就补。",
-        "evening": "回到汕头就结束行程。开累时沿途休整，晚餐和到家时间不设硬目标。",
+        "title": "沿高速回家，把安全放在到家之前",
+        "morning": "早餐后出发，今天只开车回家。",
+        "afternoon": "按 250–300 公里一段补能、吃饭和休息。",
+        "evening": "到家就休息，疲劳或天气差时改为同向城市中转。",
         "stay": false,
-        "food": "沿途服务区／城市简餐，重点是按时休息。",
+        "food": "同向服务区简餐。",
         "photoId": "gx-cover-yangshuo-karst",
-        "travel": "阳朔到汕头约 821 公里，纯驾驶约 9.2 小时；充电、午餐和休息另计。",
-        "minutes": 900,
-        "rain": "雨天或低能见度时提前中转，取消当天到家硬目标。",
-        "ev": "返程按 70–75% 可用续航分段，每段尽量不超过 250–300 公里 并保留约 20% 电量；充电站故障或排队就改去前一个城市站。",
+        "travel": "阳朔→汕头约 760–830 公里，纯驾驶约 8.5–10 小时；充电、午餐和休息另计。",
+        "minutes": 600,
+        "rain": "雨雾、强风或疲劳时就近中转。",
+        "ev": "按冬季可用续航七至七五折分段，保留约两成电量；站点排队就提前转入同向城市站。",
         "chargeStops": [
           {
-            "name": "白马服务区（汕昆高速，汕头方向）",
-            "detail": "贺州一带备选，怀集前可以提早停车补电。",
-            "sourceUrl": "https://car.southcn.com/node_225cca9b38/5a899a9396.shtml"
+            "name": "贵港服务区（G80）",
+            "detail": "东向补能与午餐候选，实时枪况以出发日导航为准。",
+            "sourceUrl": "https://gx.people.com.cn/n2/2021/1202/c179430-35032364.html"
           },
           {
-            "name": "怀集服务区（汕昆高速，汕头方向）",
-            "detail": "进广东后的备选，与白马二选一。",
-            "sourceUrl": "https://car.southcn.com/node_225cca9b38/5a899a9396.shtml"
+            "name": "建城服务区（G80）",
+            "detail": "同向快充候选，按实际路线确认。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/18918.html"
           },
           {
-            "name": "正果服务区（广河高速，河源方向）",
-            "detail": "若车机走二广转广河，在此休息或补电。",
-            "sourceUrl": "https://www.modiauto.com.cn/fuwuqu/331.html"
+            "name": "石坝服务区（G35）",
+            "detail": "转入粤东方向后的候选站。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/18934.html"
           },
           {
-            "name": "瓦溪服务区（汕湛高速，汕头方向）",
-            "detail": "收尾一段按电量决定是否短补。",
-            "sourceUrl": "https://www.guangzhou315.com/html/web/diaochaticha/23415.html"
+            "name": "棉洋服务区（S14）",
+            "detail": "粤东收尾补能候选，余量足够时可直接回家。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/9999/"
           }
         ]
       }
@@ -531,321 +495,268 @@
       "id": "liuzhou-yangshuo-extra",
       "cityId": "yangshuo",
       "title": "再睡一晚，给漓江一个天气窗口",
-      "morning": "自然醒，观察雾、风和能见度；不为追日出早起。",
-      "afternoon": "若天气好在酒店周边短走，天气不好就泡茶、午睡。",
-      "evening": "最后一顿阳朔家常菜，提前整理返程。",
+      "morning": "自然醒，观察雾、风和能见度。",
+      "afternoon": "天气好在酒店周边短走，天气不好就泡茶和午睡。",
+      "evening": "最后一顿阳朔家常菜，提前整理返程物品。",
       "stay": true,
-      "food": "酒店早餐＋步行可达餐厅。",
-      "photoId": "guangxi-yangshuo-balcony",
-      "travel": "步行／短途接驳",
+      "food": "酒店早餐与步行可达餐厅。",
+      "photoId": "gx-cover-yangshuo-karst",
+      "travel": "步行／短途接驳。",
       "minutes": 30,
       "rain": "雨天完全留店。",
-      "ev": "9 天版增加天气弹性和休息，不增加景点密度；返程前主补能仍需另行确认。",
+      "ev": "9 天版增加休息和天气弹性，不增加景点密度。",
       "chargeStops": []
     },
     "removeDayId": "liuzhou-yangshuo-d5",
     "insertBeforeDayId": "liuzhou-yangshuo-d8",
     "costs": {
       "km": [
-        1950,
+        1900,
         2200
       ],
       "tolls": [
-        930,
-        1300
+        850,
+        1200
       ]
     }
   },
   {
-    "id": "liuzhou-beihai",
-    "city": "北海",
-    "title": "柳州两晚，南宁一晚，北海四晚",
-    "intro": "这是一条更适合“把海边住下来”的沿海环线：柳州两晚、南宁一晚作缓冲、北海四晚。城市移动有明确节奏，抵达海边后把重点放在日光、海风与餐桌。",
-    "mood": "柳江烟火 → 南宁缓冲 → 北部湾慢住",
+    "id": "liuzhou-nanning",
+    "city": "南宁",
+    "title": "柳州＋南宁｜暖冬城市连住，吃喝零压力",
+    "intro": "柳州两晚先用烟火气回血，再去南宁连住五晚。只换一次城，把青秀山、老友粉和一整天酒店留白排在同一条轻松线上。",
+    "mood": "柳州烟火 → 南宁暖阳 → 城市慢住",
     "tags": [
       "柳州2晚",
-      "南宁1晚",
-      "北海4晚",
-      "银滩",
-      "侨港海鲜"
+      "南宁5晚",
+      "一月相对温和",
+      "只换一次城",
+      "纯电短跨城"
     ],
     "highlights": [
-      "柳州小吃与江景",
-      "南宁一晚缓冲降低跨城压力",
-      "北海四晚不频繁换酒店",
-      "银滩日落与侨港夜食"
+      "螺蛳粉与柳江夜景",
+      "青秀山冬日散步",
+      "老友粉、酸嘢与酒店休闲"
     ],
     "cities": [
       "liuzhou",
-      "nanning",
-      "beihai"
+      "nanning"
     ],
-    "coverId": "guangxi-beihai-silver-beach",
+    "coverId": "gx-nanning-qingxiu-view",
+    "shortDrive": "柳州到南宁顺畅约 2.5 小时 · 满电直达",
+    "driveLegs": [
+      {
+        "from": "柳州",
+        "to": "南宁",
+        "distanceKm": [
+          235,
+          250
+        ],
+        "minutes": [
+          150,
+          180
+        ],
+        "time": "顺畅约 2.5 小时；高峰可能接近 3 小时",
+        "note": "沿泉南高速直达。市区进出和拥堵都要另留时间；如果电量预估吃紧，提早停靠。"
+      }
+    ],
+    "climate": "南宁一月通常比桂北温和，约 12–20°C 的体感更适合慢走；寒潮来时仍可能湿冷，酒店制热、停车和充电条件要优先确认。",
     "days": [
       {
-        "id": "liuzhou-beihai-d1",
+        "id": "liuzhou-nanning-d1",
         "cityId": "liuzhou",
-        "title": "开到柳州，喝口热汤",
-        "morning": "早餐后从汕头开车出发，经汕湛、济广、广河和广佛肇高速向广西走。今天只赶路和休息。",
-        "afternoon": "从下方同向站点选合适的一处午餐、补电，入桂前再看电量。若比预期疲劳，就在沿途加住一晚。",
-        "evening": "到了先停车、办理入住。赶得及就去五星街嗦粉，晚到就在住处附近吃一点。",
+        "title": "先把长途开完，再去吃第一碗粉",
+        "morning": "早餐后从汕头出发，今天只把安全抵达柳州当作核心体验。",
+        "afternoon": "按 250–300 公里一段合并补能、午餐和休息；疲劳就近中转。",
+        "evening": "停车、补能、洗澡，晚到就近吃粉。",
         "stay": true,
-        "food": "先分一碗螺蛳粉，酸笋和辣椒少量加。",
+        "food": "螺蛳粉。",
         "photoId": "gx-liuzhou-city-panorama",
-        "travel": "汕头到柳州约 914–972 公里，纯驾驶约 10–11.5 小时。另留充电、用餐和休息时间。",
+        "travel": "汕头→柳州约 900–980 公里，公开路线约 9–11.5 小时纯驾驶；充电、午餐和休息另计。",
         "minutes": 690,
-        "rain": "雨天、低能见度或疲劳时在最近安全服务区／城市中转，不继续硬撑到柳州。",
-        "ev": "从家充满出发。以每 250–300 公里合并用餐和补能为参考，先按标称续航的七到七五折估算冬季高速续航，再留至少两成电量，能走的更短就提早停。",
+        "rain": "低能见度或疲劳时就近中转。",
+        "ev": "从家充满出发，按冬季可用续航七至七五折、余量约两成安排补能。",
         "chargeStops": [
           {
-            "name": "瓦溪服务区（S14，往广州方向）",
-            "detail": "汕头出发后同向补能与午餐候选；公开现场资料记录充电设施，实时枪况请出发前确认。",
+            "name": "瓦溪服务区（S14）",
+            "detail": "同向午餐与补能候选，实时枪况以出发日导航为准。",
             "sourceUrl": "https://www.guangzhou315.com/html/web/diaochaticha/23415.html"
           },
           {
-            "name": "正果服务区（广河高速，广州方向）",
-            "detail": "广河走廊同向补能候选；公开资料有服务区充电信息，若瓦溪至此电量不足应提前在城市站短补。",
+            "name": "正果服务区（广河高速）",
+            "detail": "可把补能和午餐合并。",
             "sourceUrl": "https://www.modiauto.com.cn/fuwuqu/331.html"
           },
           {
-            "name": "播植服务区（广佛肇高速，广西方向）",
-            "detail": "封开前的备选。进站前看同向一侧是否可进和空闲。",
+            "name": "播植服务区（广佛肇高速）",
+            "detail": "进入粤桂方向前候选站。",
             "sourceUrl": "https://car.southcn.com/node_6cbf49b9b1/e2c6a29f50.shtml"
-          },
-          {
-            "name": "封开服务区（广佛肇高速，广西方向）",
-            "detail": "粤桂交界同向候选，2026 年升级后配置新能源充电车位；到站前确认施工、方向和排队。",
-            "sourceUrl": "https://news.dayoo.com/guangdong/202609/16/139996_55004231.htm"
-          },
-          {
-            "name": "龙圩镇综合市场充电站（梧州）",
-            "detail": "粤桂交界后，如下一站车位紧张，可提前下高速在龙圩短补。",
-            "sourceUrl": "https://www.modiauto.com.cn/cdz/h1199667.html"
           }
         ],
         "foodId": "food-guangxi-liuzhou-jubao"
       },
       {
-        "id": "liuzhou-beihai-d2",
+        "id": "liuzhou-nanning-d2",
         "cityId": "liuzhou",
-        "title": "坐水上公交去看柳江",
-        "morning": "睡到自然醒，再去青云民生市场分一碗豆花。附近小吃想吃就停一站。",
-        "afternoon": "午休后，若水上公交当日通航，就从南车渡、窑埠或东堤顺路坐一小段。也可以沿江散步。",
-        "evening": "在窑埠古镇看一会灯。饿了去太平中街吃鸭脚煲，累了就直接回住处。",
+        "title": "柳江边散步，城市慢慢亮起来",
+        "morning": "自然醒后去青云市场吃豆花。",
+        "afternoon": "水上公交或沿江散步二选一，午后留白。",
+        "evening": "窑埠古镇看夜景，回酒店把第二天车充好。",
         "stay": true,
-        "food": "青云豆花，或晚一点吃肥螺庄的鸭脚煲。",
+        "food": "青云豆花或鸭脚煲。",
         "photoId": "gx-liuzhou-night",
-        "travel": "市内以步行和短程打车为主。水上公交随运营公告调整。",
+        "travel": "市内步行和短途打车。",
         "minutes": 70,
-        "rain": "改看柳州工业博物馆，或者喝完豆花就回酒店休息。",
-        "ev": "白天在江边慢走。用晚饭时间在酒店或附近补足次日出发所需的电量。",
-        "chargeStops": [
-          {
-            "name": "柳州市区酒店／公共站",
-            "detail": "主补能＋备选城市站各保留一个；不假设酒店一定可慢充。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
+        "rain": "改去工业博物馆或直接留店。",
+        "ev": "晚餐时在酒店或附近公共站补足次日短跨城所需电量。",
+        "chargeStops": [],
         "foodId": "food-guangxi-liuzhou-yangsaodouhua"
       },
       {
-        "id": "liuzhou-beihai-d3",
+        "id": "liuzhou-nanning-d3",
         "cityId": "nanning",
-        "title": "南宁一晚，作为沿海环线缓冲",
-        "morning": "柳州出发，经 G72／南宁方向前往南宁；途中只安排一次主要休息。",
-        "afternoon": "入住南宁东或交通便利区域，下午在青秀山／城市咖啡中二选一，避免跨区。",
-        "evening": "南宁老友粉或本地小吃，提前查看次日南宁—北海路况。",
+        "title": "去南宁，下午先把脚步放慢",
+        "morning": "柳州充足电后沿 G72 泉南高速出发，避开早高峰。",
+        "afternoon": "抵达后入住，去附近吃一碗老友粉，不安排景点连跑。",
+        "evening": "在酒店周边散步或早睡，为第二天青秀山留体力。",
         "stay": true,
-        "food": "南宁老友粉、卷筒粉或本地小炒；以住宿附近为主。",
-        "photoId": "guangxi-nanning-city",
-        "travel": "自驾：柳州→G72／南宁，约 3–4 小时门到门；公开路网资料列 G72 柳南走廊",
-        "minutes": 230,
-        "rain": "雨天只保留入住和晚餐，取消城市散步。",
-        "ev": "柳州—南宁约 230–260 公里 级，未知车型仍建议在来宾／宾阳东或南宁东前后择一补能，避免进入城市后低电量。",
-        "chargeStops": [
-          {
-            "name": "来宾服务区",
-            "detail": "G72 柳南段候选短补点；按方向与实时枪况核实。",
-            "sourceUrl": "https://gx.people.com.cn/n2/2021/0402/c347802-34656538.html"
-          },
-          {
-            "name": "宾阳东服务区",
-            "detail": "G72 候选站；历史公开资料记录过新能源充电站运营。",
-            "sourceUrl": "https://gx.people.com.cn/n2/2021/0402/c347802-34656538.html"
-          },
-          {
-            "name": "南宁东／伶俐服务区",
-            "detail": "抵达南宁前的备用节点，实时状态以「e路畅通」为准。",
-            "sourceUrl": "https://news.gxtv.cn/article/detail_aaf8b39174804e88880a38fee28985c3.html"
-          }
-        ],
-        "foodId": "food-nanning-shuji-qixing"
+        "food": "老友粉或酸嘢，按酒店位置就近选择。",
+        "foodId": "food-nanning-shuji-qixing",
+        "photoId": "gx-nanning-qingxiu-view",
+        "travel": "柳州→南宁约 235–250 公里；顺畅约 2.5 小时，拥堵可能接近 3 小时。",
+        "minutes": 180,
+        "rain": "车流或雨雾大就直接入住，不追加夜间远行。",
+        "ev": "满电直达，不安排途中补能；到南宁后在酒店或附近公共站补电。若车机预测无法保留余量，改用来宾、宾阳或南宁东附近同向站。",
+        "chargeStops": []
       },
       {
-        "id": "liuzhou-beihai-d4",
-        "cityId": "beihai",
-        "title": "在银滩等一场日落",
-        "morning": "南宁自然醒后出发，经 G75／沿海高速前往北海；不为赶海景早起。",
-        "afternoon": "入住放好行李，傍晚去银滩吹风看日落。阴天就在海边走一小段。",
-        "evening": "去侨港风情街吃越南风味，想吃糖水就留一点肚子。",
+        "id": "liuzhou-nanning-d4",
+        "cityId": "nanning",
+        "title": "青秀山的冬日暖阳",
+        "morning": "自然醒后去青秀山散步，只选一段平缓路线。",
+        "afternoon": "回酒店午睡、下午茶，或在附近找一顿南宁菜。",
+        "evening": "三街两巷慢慢逛，饿了就近吃。",
         "stay": true,
-        "food": "北海海鲜、海鸭蛋、蟹仔粉或侨港小吃；海鲜价格以当日菜单为准。",
-        "photoId": "guangxi-beihai-silver-beach",
-        "travel": "自驾：南宁→G75／沿海高速→北海，约 3–4 小时门到门",
-        "minutes": 240,
-        "rain": "雨天直接入住、海鲜和酒店休息，不把海边能见度当成保证。",
-        "ev": "南宁—北海约 210–230 公里 级；那马／钦州西／合浦候选补能点按实时状态滚动选择，北海市区作为抵达后的主备选。",
-        "chargeStops": [
-          {
-            "name": "那马服务区",
-            "detail": "G75 南宁—北海走廊公开报道中的充电网络节点；不代表特定枪实时可用。",
-            "sourceUrl": "https://www.gxzf.gov.cn/xwzx/gxyw/t27977708.shtml"
-          },
-          {
-            "name": "钦州西服务区",
-            "detail": "沿海高速候选站，按方向和 e路畅通实时结果确认。",
-            "sourceUrl": "https://www.zgjtb.com/zhuanti/2025-04/04/content_459994.html"
-          },
-          {
-            "name": "合浦服务区／北海市区站",
-            "detail": "抵达前后双备选；城市站通常比景区停车场更可控。",
-            "sourceUrl": "https://www.zgjtb.com/zhuanti/2025-04/04/content_459994.html"
-          }
-        ],
-        "foodId": "food-beihai-yuexiang-qiaogang"
+        "food": "南宁本地菜或老友粉。",
+        "photoId": "gx-nanning-qingxiu-banner-2026",
+        "travel": "市内短途打车＋步行。",
+        "minutes": 120,
+        "rain": "改为室内咖啡、商圈散步和酒店休息。",
+        "ev": "今天不为充电长距离绕行，停车时补足电量。",
+        "chargeStops": []
       },
       {
-        "id": "liuzhou-beihai-d5",
-        "cityId": "beihai",
-        "title": "骑楼影子，海边灯塔",
-        "morning": "睡醒去北海老街，在骑楼下走一小段、买点虾饼。",
-        "afternoon": "天气晴、还有精神就去冠头岭看海。风大就回房休息。",
-        "evening": "在侨港吃一顿海鲜，饭后回住处。",
+        "id": "liuzhou-nanning-d5",
+        "cityId": "nanning",
+        "title": "把东南亚风味留给一顿慢饭",
+        "morning": "自然醒，去市场或咖啡馆吃早餐。",
+        "afternoon": "三街两巷、邕江边或酒店下午茶三选一。",
+        "evening": "安排一顿有环境的东南亚风味或约会餐，慢慢吃。",
         "stay": true,
-        "food": "侨港小吃、海鲜或海味粉；避免把社交媒体热度作为唯一选择依据。",
-        "photoId": "gx-beihai-old-street",
-        "travel": "短途网约车＋步行",
+        "food": "法式越南菜可以慢慢吃，想尝酸嘢就到老城夜市找小摊。",
+        "foodId": "food-nanning-huayang-saigon",
+        "photoId": "gx-nanning-old-city-wall",
+        "travel": "步行＋短途网约车。",
         "minutes": 90,
-        "rain": "把冠头岭换成老街骑楼下喝咖啡，风雨大就全留给酒店。",
-        "ev": "市内活动不为充电长距离绕行；住处停车和慢充条件需直接核实。",
-        "chargeStops": [
-          {
-            "name": "北海市区公共站",
-            "detail": "优先选择酒店附近多个运营商的公共站；实时枪况以品牌 App 为准。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
-        "foodId": "food-beihai-wangjie-qiaogang"
+        "rain": "雨天直接把约会餐提前，其他时间留在酒店。",
+        "ev": "保持车辆停放，利用酒店停车时段补电。",
+        "chargeStops": []
       },
       {
-        "id": "liuzhou-beihai-d6",
-        "cityId": "beihai",
-        "title": "海景房里的空白一天",
-        "morning": "睡到自然醒，在住处慢慢吃早餐。",
-        "afternoon": "天好就在背风处晒太阳，或者看一本书。酒店泳池按当天开放安排。",
-        "evening": "在附近吃一顿海鲜，今天不用找第二个景点。",
+        "id": "liuzhou-nanning-d6",
+        "cityId": "nanning",
+        "title": "一整天留在酒店，不赶任何景点",
+        "morning": "睡到自然醒，慢早餐。",
+        "afternoon": "泳池、健身、热水或午睡，按酒店设施自由选择。",
+        "evening": "酒店附近吃饭，确认返程天气、车况和同向充电点。",
         "stay": true,
-        "food": "海鲜、蟹仔粉、虾饼和糖水；以实际菜单和季节供应为准。",
-        "photoId": "gx-cover-beihai-sea",
-        "travel": "酒店内活动和散步，默认不动车。",
-        "minutes": 80,
-        "rain": "今天的书、热茶和海景房都在原处。",
-        "ev": "今天不用开车，利用酒店停车时段补能或提前看好附近公共站。",
-        "chargeStops": [],
-        "foodId": "food-beihai-wangjie-qiaogang"
+        "food": "酒店餐饮或步行可达餐厅。",
+        "photoId": "gx-hotel-nanning-shangri-la-exterior",
+        "travel": "酒店内活动，默认不动车。",
+        "minutes": 20,
+        "rain": "整日留店。",
+        "ev": "利用停车时间补电，确认 D8 长途第一站。",
+        "chargeStops": []
       },
       {
-        "id": "liuzhou-beihai-d7",
-        "cityId": "beihai",
-        "title": "把最后半天留给海风",
-        "morning": "海边走走，或者在床上多赖一会儿。",
-        "afternoon": "找一间咖啡店坐下，再回房慢慢收行李。",
-        "evening": "好好吃晚饭，随后为次日返程补电。",
+        "id": "liuzhou-nanning-d7",
+        "cityId": "nanning",
+        "title": "最后一顿南宁，把行李整理好",
+        "morning": "自然醒后在酒店或附近慢走。",
+        "afternoon": "自由探索、咖啡和午睡三选一，不补景点。",
+        "evening": "吃最后一顿南宁风味，完成车辆检查与主补能。",
         "stay": true,
-        "food": "海鲜或有氛围的海边餐厅；不为排队影响返程休息。",
-        "photoId": "guangxi-beihai-silver-beach",
-        "travel": "酒店内＋短途步行／网约车",
-        "minutes": 40,
-        "rain": "雨天整日留店，取消海边散步。",
-        "ev": "北海返汕头约 941–972 公里 级，D8 若直返通常是 12–14 小时 以上的门到门长途；今晚完成主补能并评估是否在粤西／阳江中转。",
-        "chargeStops": [
-          {
-            "name": "北海市区主补能站",
-            "detail": "出发前按车型确认满电策略和第一段候选站，不把合浦服务区当唯一选择。",
-            "sourceUrl": "https://www.e-chongdian.com/"
-          }
-        ],
-        "foodId": "food-beihai-milo-cafe"
+        "food": "柠檬鸭、酸嘢或东南亚风味。",
+        "photoId": "gx-nanning-qingxiu-view",
+        "travel": "步行＋短途网约车。",
+        "minutes": 50,
+        "rain": "雨天完全留店。",
+        "ev": "返程约 930–1,020 公里，今晚确认同向快充和余量。",
+        "chargeStops": []
       },
       {
-        "id": "liuzhou-beihai-d8",
-        "cityId": "beihai",
-        "title": "返程日：沿海高速分段回家",
-        "morning": "直接返汕头时早起出发；若需要舒适节奏，改在粤西／阳江中转，放弃当天到家。",
-        "afternoon": "沿 G75→G15 向东返程，按电量、天气和实时排队滚动选择同向服务区；不叠加海边游玩。",
-        "evening": "抵达汕头或中转住宿后休息，避免夜驾。",
+        "id": "liuzhou-nanning-d8",
+        "cityId": "nanning",
+        "title": "把暖冬带回汕头",
+        "morning": "早餐后出发，今天只开车回家。",
+        "afternoon": "按 250–300 公里一段补能、午餐和休息。",
+        "evening": "到家就休息；疲劳或天气差时改为同向城市中转。",
         "stay": false,
-        "food": "服务区／城市简餐，规律休息优先。",
-        "photoId": "guangxi-beihai-road",
-        "travel": "从北海经兰海、沈海高速沿海向东回汕头，约 941–972 公里。纯驾驶约 11.8–11.9 小时，充电、午饭和休息另计。",
-        "minutes": 900,
-        "rain": "雨天、强风或低能见度时提前中转，不把收官日期视为硬性到家时间。",
-        "ev": "返程按 70–75% 可用续航分段，每段尽量不超过 250–300 公里 并保留约 20% 电量；服务区无桩或排队就提前转入同向城市站。",
+        "food": "同向服务区简餐。",
+        "travel": "南宁→汕头约 930–1,020 公里，纯驾驶约 9.5–11 小时；充电、午餐和休息另计。",
+        "minutes": 660,
+        "rain": "雨雾、强风或疲劳时就近中转。",
+        "ev": "按冬季可用续航七至七五折分段，保留约两成电量；服务区排队就提前转入同向城市站。",
         "chargeStops": [
           {
-            "name": "铁山服务区（兰海高速，合浦往山口方向）",
-            "detail": "出北海后同向停车备选。先在北海充足电，若准备在此补电，当天确认充电设施和可用车位。",
-            "sourceUrl": "https://www.chts.cn/cms_files/filemanager/1389253025/attach/202412/0f56776e23fa426aaf9bb181076e1f58.pdf"
+            "name": "贵港服务区（G80）",
+            "detail": "东向补能与午餐候选，实时枪况以出发日导航为准。",
+            "sourceUrl": "https://gx.people.com.cn/n2/2021/1202/c179430-35032364.html"
           },
           {
-            "name": "浅水服务区（G15，往广州／汕头方向）",
-            "detail": "进入沈海高速粤西段后的同向候选，按当天方向标识进入；不把服务区历史信息当作空闲保证。",
-            "sourceUrl": "https://www.974.cn/tool/highway/route/g15.html"
+            "name": "建城服务区（G80）",
+            "detail": "同向快充候选，按实际路线确认。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/18918.html"
           },
           {
-            "name": "阳西服务区（G15，往广州／汕头方向）",
-            "detail": "公开资料记录双侧充电站；适合作为午餐与补能候选，实时枪况和施工当天确认。",
-            "sourceUrl": "https://www.icauto.com.cn/cdz/18914.html"
+            "name": "石坝服务区（G35）",
+            "detail": "转入粤东方向后的候选站。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/18934.html"
           },
           {
-            "name": "梁金山服务区（沈海高速，广州方向）",
-            "detail": "广东通驿沿线候选，继续向东进入粤东；若排队则提前转入同向城市站。",
-            "sourceUrl": "https://huacheng.gz-cmc.com/pages/2023/01/20/80b282c4522740fba1e2c2d7d6c6886e.html"
-          },
-          {
-            "name": "深汕服务区（G15，往汕头方向）",
-            "detail": "接近汕头的同向候选；公开服务区资料列有充电设施，最后一段仍按车辆实际电量决定。",
-            "sourceUrl": "https://www.sz.gov.cn/xxgk/sydwxxgk/jt/gsgl/ywxx/fwq/content/mpost_12922877.html"
+            "name": "棉洋服务区（S14）",
+            "detail": "粤东收尾补能候选，余量足够时可直接回家。",
+            "sourceUrl": "https://www.icauto.com.cn/cdz/9999/"
           }
         ]
       }
     ],
     "extraDay": {
-      "id": "liuzhou-beihai-extra",
-      "cityId": "beihai",
-      "title": "海边再住一晚，把返程拆开",
-      "morning": "自然醒、早餐和海边短走，观察风况。",
-      "afternoon": "酒店休闲、按摩、午睡；不补景点。",
-      "evening": "最后一顿海鲜或海味，提前完成车辆检查和返程补能。",
+      "id": "liuzhou-nanning-extra",
+      "cityId": "nanning",
+      "title": "再留一晚，把暖阳和好吃的吃完整",
+      "morning": "自然醒，慢早餐。",
+      "afternoon": "酒店休息、青秀山短走或咖啡三选一。",
+      "evening": "再约一顿南宁风味，提前整理返程。",
       "stay": true,
-      "food": "酒店或步行可达餐厅。",
-      "photoId": "guangxi-beihai-silver-beach",
-      "travel": "步行／酒店内活动",
+      "food": "老友粉或东南亚风味。",
+      "photoId": "gx-nanning-qingxiu-view",
+      "travel": "步行／短途接驳。",
       "minutes": 30,
       "rain": "雨天完全留店。",
-      "ev": "9 天版优先增加北海休息和返程弹性，不增加跨城景点；若直返仍过长，安排粤西中转。",
+      "ev": "9 天版增加酒店休闲，不增加城市移动密度。",
       "chargeStops": []
     },
-    "removeDayId": "liuzhou-beihai-d7",
-    "insertBeforeDayId": "liuzhou-beihai-d8",
+    "removeDayId": "liuzhou-nanning-d5",
+    "insertBeforeDayId": "liuzhou-nanning-d8",
     "costs": {
       "km": [
-        2450,
-        2850
+        2000,
+        2300
       ],
       "tolls": [
-        1100,
-        1500
+        900,
+        1250
       ]
     }
   }

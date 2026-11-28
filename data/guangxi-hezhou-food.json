@@ -1,0 +1,92 @@
+[
+  {
+    "id": "food-hezhou-liyi-niuchang-sour",
+    "cityId": "hezhou",
+    "name": "李姨牛肠酸（远东店）",
+    "area": "八步区·远东国贸",
+    "address": "贺州市八步区灵峰北路远东国贸钟楼旁楼梯底（远东华生超市侧门旁）",
+    "tag": "必吃正餐",
+    "price": [
+      32,
+      80
+    ],
+    "hook": "牛肠、牛肚、牛红、豆腐包和蔬菜自己搭，酸汤与蘸料是贺州烟火气的第一课；两人点一小锅就够。",
+    "menu": "牛肠、牛杂、牛血、豆腐包、脆肠、牛肚、腐竹、萝卜和时蔬",
+    "sourceUrl": "https://you.ctrip.com/food/hezhou707/17877397.html",
+    "reviewUrl": "https://www.amap.com/place/B0FFJCSAYK",
+    "priceBasis": "2026-11-28公开页面人均约14元；按两人多选牛杂、蔬菜与饮品估算，实际按签子和现场菜单计价。",
+    "photoHint": "优先使用店家授权的牛肠酸锅与串签实拍；没有专属授权时使用贺州牛肠酸菜品参考并标注为菜品参考。"
+  },
+  {
+    "id": "food-hezhou-huangyao-jiuhushan",
+    "cityId": "hezhou",
+    "name": "黄姚味道餐厅（酒壶山宾馆内）",
+    "area": "昭平县·黄姚古镇对面",
+    "address": "贺州市昭平县723县道黄姚古镇酒壶山宾馆内",
+    "tag": "氛围约会",
+    "price": [
+      150,
+      280
+    ],
+    "hook": "古典园林环境里吃一顿黄姚豆豉宴，适合把逛古镇后的晚餐安排得慢一点；先问靠园景座位和当日时蔬。",
+    "menu": "豆豉蒸排骨、豆腐酿、黄姚豆豉鸡、瓜花酿、鲜笋炒牛肉和本地时蔬",
+    "sourceUrl": "https://m.tuniu.com/restaurant/3724891/",
+    "reviewUrl": "https://www.amap.com/search?query=%E9%BB%84%E5%A7%9A%E5%91%B3%E9%81%93%E9%A4%90%E5%8E%85",
+    "priceBasis": "2026-11-28公开餐厅资料确认招牌菜和地址；两人按两菜一汤/饮品预留150–280元，现场菜单与时蔬价格为准。",
+    "photoHint": "优先获取餐厅或酒壶山宾馆授权的园林与菜品图；若使用豆豉蒸排骨菜品实拍，应标注菜品参考。"
+  },
+  {
+    "id": "food-hezhou-huangyao-qiugesancha",
+    "cityId": "hezhou",
+    "name": "秋歌三茶饭庄",
+    "area": "昭平县·黄姚古镇仙人古井",
+    "address": "贺州市昭平县黄姚古镇仙人古井旁",
+    "tag": "必吃正餐",
+    "price": [
+      100,
+      220
+    ],
+    "hook": "把恭城油茶／擂茶、豆腐酿、豆豉鱼和野菜放在一桌，适合中午边走边吃，试试桂东一带的茶汤风味。",
+    "menu": "擂茶、油茶煮田螺酿、豆腐酿、豆豉焖鸡、绿茶小河鱼、蒸排骨和野菜汤",
+    "sourceUrl": "https://you.ctrip.com/food/shanghai0/16752332-dianping.html",
+    "reviewUrl": "https://www.amap.com/search?query=%E7%A7%8B%E6%AD%8C%E4%B8%89%E8%8C%B6%E9%A5%AD%E5%BA%84",
+    "priceBasis": "2026-11-28携程公开点评约人均50元；两人按茶饭、两道菜和饮品预留100–220元，油茶是否当天供应需现场询问。",
+    "photoHint": "可用获得许可的擂茶、油茶与黄姚古镇公共环境图；不得把其他油茶店门头当成本店实拍。"
+  },
+  {
+    "id": "food-hezhou-huangyao-mengjingyuan",
+    "cityId": "hezhou",
+    "name": "梦境园酒家",
+    "area": "昭平县·黄姚古镇迎秀街",
+    "address": "贺州市昭平县迎秀街酒壶山宾馆西南侧约220米",
+    "tag": "氛围约会",
+    "price": [
+      110,
+      240
+    ],
+    "hook": "小店里吃豆豉、酿菜和野菜，节奏比景区大店轻；适合两人不想排队时就近慢慢吃一顿。",
+    "menu": "豆豉蒸排骨、豆腐酿、瓜花酿、豆豉焖河鱼仔、黄精鸡煲、酸梅鸭和野菜汤",
+    "sourceUrl": "https://you.ctrip.com/yougourmet/restaurantlist/ctripyouyoustar3067.html",
+    "reviewUrl": "https://www.amap.com/search?query=%E6%A2%A6%E5%A2%83%E5%9B%AD%E9%85%92%E5%AE%B6%20%E9%BB%84%E5%A7%9A",
+    "priceBasis": "2026-11-28携程公开列表人均约52元；按两人两菜一汤/饮品预留110–240元，瓜花酿受季节与供应影响。",
+    "photoHint": "优先使用该店授权的菜品或室内图；若使用黄姚街巷环境，仅作为氛围参考。"
+  },
+  {
+    "id": "food-hezhou-gonghui-sour-cow",
+    "cityId": "hezhou",
+    "name": "公会醉仙楼牛肠酸",
+    "area": "八步区·远东商圈",
+    "address": "贺州市八步区远东文莱苑一带（出发前以高德实时定位为准）",
+    "tag": "小吃甜品",
+    "price": [
+      30,
+      90
+    ],
+    "hook": "把牛肠酸当作夜宵或两人分食的小吃，不必和正餐重复；适合逛完远东商圈后尝第二种酸汤口味。",
+    "menu": "牛肠酸、牛杂、牛血、豆腐包和时蔬",
+    "sourceUrl": "https://you.ctrip.com/travels/hezhou707/3963053.html",
+    "reviewUrl": "https://www.amap.com/search?query=%E5%85%AC%E4%BC%9A%E9%86%89%E4%BB%99%E6%A5%BC%E7%89%9B%E8%82%A0%E9%85%B8",
+    "priceBasis": "2026-11-28携程攻略将其列为贺州牛肠酸餐厅，但没有稳定的实时菜单价；按两人小份和饮品预留30–90元，营业与门牌须临行复核。",
+    "photoHint": "使用牛肠酸菜品参考图时明确标注；门店位置可能有更新，不制作未经核实的门头图。"
+  }
+]
