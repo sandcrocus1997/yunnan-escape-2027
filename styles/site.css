@@ -164,6 +164,33 @@ small {
 .desktop-nav {
   display: none;
 }
+.region-bar {
+  padding-block: 2px 10px;
+  background: var(--paper);
+}
+.region-switch {
+  display: inline-flex;
+  padding: 3px;
+  gap: 3px;
+  max-width: 100%;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+}
+.region-switch button {
+  min-height: 44px;
+  padding: 5px clamp(11px, 3vw, 19px);
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.region-switch button[aria-pressed='true'] {
+  color: var(--white);
+  background: var(--ink);
+}
 .mobile-nav {
   z-index: 5;
   position: fixed;
@@ -207,7 +234,7 @@ small {
   display: flex;
   align-items: end;
   min-height: 33rem;
-  min-height: max(33rem, min(47rem, calc(100svh - 126px)));
+  min-height: max(33rem, min(47rem, calc(100svh - 190px)));
   background: var(--green);
   color: var(--white);
   overflow: hidden;
@@ -221,6 +248,9 @@ small {
   height: 100%;
   object-fit: cover;
   object-position: 50% 57%;
+}
+[data-active-region='guangxi'] .hero-image img {
+  transform: scale(1.025);
 }
 .hero::after {
   content: '';
@@ -566,6 +596,32 @@ small {
   color: var(--muted);
   white-space: nowrap;
 }
+.drive-brief {
+  margin-bottom: 22px;
+}
+.drive-brief .day-details,
+.drive-brief .lede {
+  max-width: 54rem;
+}
+.drive-note {
+  margin: 12px 0;
+  padding: 11px 14px 7px;
+  background: #f2ede3;
+}
+.drive-note strong {
+  color: var(--green);
+}
+.drive-note ul {
+  list-style: none;
+  padding-left: 0;
+}
+.drive-note li {
+  padding: 4px 0 10px;
+}
+.drive-note li p {
+  margin: 0;
+  color: var(--muted);
+}
 
 .page-head + .section {
   padding-top: clamp(16px, 2vw, 30px);
@@ -623,6 +679,25 @@ small {
   color: var(--muted);
   margin-top: 7px;
 }
+.stay-drive-facts {
+  display: grid;
+  gap: 4px;
+  margin-top: 10px;
+  padding-block: 8px;
+  border-block: 1px solid var(--line);
+  font-size: 13px;
+  color: var(--muted);
+}
+.stay-drive-facts div {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px;
+}
+.stay-drive-facts dt {
+  font-weight: 650;
+  color: var(--ink);
+  white-space: nowrap;
+}
 .place-price {
   margin-top: 7px;
 }
@@ -659,6 +734,48 @@ small {
 
 .budget-section {
   padding-top: 10px;
+}
+.region-comparison {
+  margin-block: clamp(24px, 4vw, 44px) clamp(28px, 5vw, 54px);
+}
+.region-comparison h2 {
+  margin-bottom: 15px;
+  font-size: clamp(23px, 4vw, 34px);
+}
+.region-compare-grid {
+  display: grid;
+  gap: 12px;
+}
+.region-compare-grid article {
+  min-width: 0;
+  padding: 20px;
+  background: var(--white);
+  border-top: 1px solid var(--accent);
+}
+.region-compare-grid h3 {
+  font-size: 19px;
+}
+.region-compare-grid article > p {
+  margin-top: 6px;
+  color: var(--muted);
+}
+.comparison-amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 14px;
+}
+.comparison-amount strong {
+  color: var(--ink);
+  white-space: nowrap;
+}
+.comparison-current {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  font-size: 13px;
+  color: var(--muted);
 }
 .budget-tiers {
   display: grid;
@@ -890,6 +1007,9 @@ small {
   .stays-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+  .region-compare-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .hotel-pair ul {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 22px;
@@ -941,7 +1061,7 @@ small {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .hero {
-    min-height: min(765px, calc(100svh - 72px));
+    min-height: min(765px, calc(100svh - 135px));
   }
   .hero-title {
     max-width: 14ch;
@@ -970,6 +1090,7 @@ small {
     font-size: 10pt;
   }
   .site-header,
+  .region-bar,
   .site-footer,
   .mobile-nav,
   .skip,

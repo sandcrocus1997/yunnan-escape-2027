@@ -5,21 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F7F4EE">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="description" content="从揭阳到云南。八天时间，留给湖光、温泉、暖冬和两个人的慢时光。">
-  <meta property="og:title" content="Yunnan Escape 2027｜山野、烟火与慢时光">
-  <meta property="og:description" content="两个人的云南冬日旅行画册。">
+  <meta name="description" content="飞去云南慢游，或从汕头开电车去广西。八天时间，留给两个人。">
+  <meta property="og:title" content="Winter Escape 2027｜山野、烟火与慢时光">
+  <meta property="og:description" content="云南飞去慢游 · 广西纯电自驾 · 两个人的冬日旅行画册">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://sandcrocus1997.github.io/yunnan-escape-2027/assets/images/hero.jpg">
   <meta property="og:url" content="https://sandcrocus1997.github.io/yunnan-escape-2027/">
-  <title>Yunnan Escape 2027｜山野、烟火与慢时光</title>
+  <title>Winter Escape 2027｜山野、烟火与慢时光</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles/site.css?v=2.1.0">
+  <link rel="stylesheet" href="./styles/site.css?v=2.2.0">
 </head>
 <body>
   <a class="skip" href="#main" data-skip>跳到正文</a>
   <header class="site-header">
     <div class="site-header-inner wrap">
-      <a class="wordmark" href="#/home">Yunnan Escape <span>2027</span></a>
+      <a class="wordmark" href="#/home">Winter Escape <span>2027</span></a>
       <nav class="desktop-nav" aria-label="桌面导航">
         <a href="#/home" data-nav="home" aria-current="page">总览</a>
         <a href="#/itinerary" data-nav="itinerary">行程</a>
@@ -28,11 +28,19 @@
       </nav>
     </div>
   </header>
-  <main id="main" tabindex="-1" data-view="home" data-active-plan="dali" aria-busy="true">
+  <div class="region-bar">
+    <div class="wrap">
+      <div class="region-switch" role="group" aria-label="选择旅行目的地">
+        <button type="button" data-region-choice="yunnan" aria-pressed="true">云南 · 飞去慢游</button>
+        <button type="button" data-region-choice="guangxi" aria-pressed="false">广西 · 纯电自驾</button>
+      </div>
+    </div>
+  </div>
+  <main id="main" tabindex="-1" data-view="home" data-active-region="yunnan" data-active-plan="dali" aria-busy="true">
     <section class="hero" aria-labelledby="cover-title">
       <picture class="hero-image"><source type="image/webp" srcset="./assets/images/hero.webp"><img src="./assets/images/hero.jpg" alt="昆明滇池东岸望向西山" width="1600" height="1200" fetchpriority="high"></picture>
       <div class="hero-content wrap">
-        <p class="hero-kicker">Yunnan Escape 2027</p>
+        <p class="hero-kicker">Winter Escape 2027 · 云南</p>
         <h1 class="hero-title" id="cover-title"><span>山野、烟火</span><span>与慢时光</span></h1>
         <p class="hero-copy">想和你去云南。看水、吃饭，午后不用赶路。</p>
         <p class="hero-date"><span>1 月 16 日出发</span><span>8 天 7 晚</span><span>两个人</span></p>
@@ -41,7 +49,7 @@
     </section>
     <section class="wrap section" id="routes"><div class="section-heading"><p class="kicker">云南的三个冬日</p><h2>这一趟，想怎么过？</h2></div></section>
   </main>
-  <footer class="site-footer wrap"><span>Yunnan Escape 2027</span><a class="text-link" href="#/notes">行前备忘与资料来源</a></footer>
+  <footer class="site-footer wrap"><span>Winter Escape 2027</span><a class="text-link" href="#/notes">行前备忘与资料来源</a></footer>
   <nav class="mobile-nav" aria-label="手机导航">
     <a class="nav-item" href="#/home" data-nav="home" aria-current="page">总览</a>
     <a class="nav-item" href="#/itinerary" data-nav="itinerary">行程</a>
@@ -50,6 +58,6 @@
   </nav>
   <p id="notice" class="notice" role="status" hidden></p>
   <dialog id="overlay" aria-labelledby="overlay-title"></dialog>
-  <script type="module" src="./scripts/app.mjs?v=2.1.0"></script>
+  <script type="module" src="./scripts/app.mjs?v=2.2.0"></script>
 </body>
 </html>

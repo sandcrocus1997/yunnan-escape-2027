@@ -1,4 +1,5 @@
 const PLANS = new Set(['dali', 'tengchong', 'xishuangbanna']);
+const GUANGXI_PLANS = new Set(['liuzhou-chongzuo', 'liuzhou-yangshuo', 'liuzhou-beihai']);
 const TIERS = new Set(['value', 'balanced', 'premium']);
 const KEY = 'yunnanEscape2027:album';
 const PREVIOUS_KEY = 'yunnanEscape2027:state:v1';
@@ -6,6 +7,8 @@ const PREVIOUS_KEY = 'yunnanEscape2027:state:v1';
 export function loadAlbumState() {
   const initial = {
     plan: 'dali',
+    guangxiPlan: 'liuzhou-chongzuo',
+    region: 'yunnan',
     days: 8,
     tier: 'balanced',
     favorites: new Set(),
@@ -23,6 +26,8 @@ export function loadAlbumState() {
     }
     const saved = JSON.parse(encoded);
     if (PLANS.has(saved.plan)) initial.plan = saved.plan;
+    if (GUANGXI_PLANS.has(saved.guangxiPlan)) initial.guangxiPlan = saved.guangxiPlan;
+    if (saved.region === 'guangxi') initial.region = 'guangxi';
     if ([7, 8, 9].includes(saved.days)) initial.days = saved.days;
     if (TIERS.has(saved.tier)) initial.tier = saved.tier;
     if (Array.isArray(saved.favorites))

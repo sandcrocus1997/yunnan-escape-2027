@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { createGuangxi } from './guangxi-data.mjs';
 
 const tiers = ['value', 'balanced', 'premium'];
 const keys = ['交通', '住处', '吃饭', '体验', '行前预留'];
@@ -354,10 +355,11 @@ export function createAlbum(root) {
     };
   });
   return {
-    version: '2.1.0',
+    version: '2.2.0',
     heroId,
     plans,
     places: [...displayPlaces.values()],
     photos: [...publicPhotos.values()],
+    guangxi: createGuangxi(root),
   };
 }

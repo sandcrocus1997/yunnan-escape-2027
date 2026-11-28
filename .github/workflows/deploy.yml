@@ -50,6 +50,7 @@ jobs:
         run: |
           node tests/flows.mjs
           node tests/e2e/hotel-budget.mjs
+          npm run test:guangxi
       - name: Upload browser screenshots
         uses: actions/upload-artifact@v7.0.2
         with:

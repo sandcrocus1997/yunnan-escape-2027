@@ -141,6 +141,7 @@ function assertAlbumAssets(rootPath, album) {
     'data/album-south-upgrade-media.json',
     'data/album-extras.json',
     'data/images.json',
+    'data/guangxi-media.json',
   ];
   for (const relative of sourceFiles) {
     const absolute = path.join(rootPath, relative);
@@ -232,7 +233,7 @@ if (fs.existsSync(appEntry)) {
 
 const data = { 'album-public.json': album };
 const mediaFiles = [
-  ...new Set(album.photos.flatMap((photo) => [photo.src, photo.jpeg])),
+  ...new Set([...album.photos, ...album.guangxi.photos].flatMap((photo) => [photo.src, photo.jpeg])),
 ];
 const publicFiles = [
   ...mediaFiles,

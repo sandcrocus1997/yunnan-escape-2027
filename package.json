@@ -1,8 +1,8 @@
 {
   "name": "yunnan-escape-2027",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
-  "description": "Yunnan Escape 2027 travel album",
+  "description": "Winter Escape 2027 travel album",
   "type": "module",
   "scripts": {
     "dev": "npm run build && node tooling/serve.mjs --root dist",
@@ -11,9 +11,10 @@
     "build": "node tooling/build.mjs",
     "test:e2e": "node tests/e2e/smoke.mjs",
     "test:hotel-budget": "node tests/e2e/hotel-budget.mjs",
+    "test:guangxi": "node tests/e2e/guangxi.mjs",
     "artifacts": "node tooling/generate-artifacts.mjs",
     "test": "npm run ci",
-    "ci": "npm run validate && node --test tests/*.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs && npm run test:hotel-budget"
+    "ci": "npm run validate && node --test tests/*.test.mjs && npm run build && npm run artifacts && npm run build && npm run test:e2e && node tests/flows.mjs && npm run test:hotel-budget && npm run test:guangxi"
   },
   "engines": {
     "node": ">=20"

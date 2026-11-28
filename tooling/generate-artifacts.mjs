@@ -25,7 +25,10 @@ function escapeXml(value) {
 }
 
 const album = createAlbum(root);
-const imageRegistry = new Map(album.photos.map((photo) => [photo.id, photo]));
+const plans = [...album.plans, ...album.guangxi.plans];
+const imageRegistry = new Map(
+  [...album.photos, ...album.guangxi.photos].map((photo) => [photo.id, photo]),
+);
 
 function imageData(relativePath) {
   if (!relativePath) return '';
@@ -38,7 +41,7 @@ function imageData(relativePath) {
 }
 
 function coverFor(planId) {
-  const plan = album.plans.find((candidate) => candidate.id === planId);
+  const plan = plans.find((candidate) => candidate.id === planId);
   return imageRegistry.get(plan ? plan.coverId : album.heroId);
 }
 
@@ -90,7 +93,7 @@ async function launchBrowser() {
   }
 }
 
-async function generateRasterAndPdf(plans) {
+async function generateRasterAndPdf() {
   const browser = await launchBrowser();
   try {
     const page = await browser.newPage({
@@ -98,14 +101,14 @@ async function generateRasterAndPdf(plans) {
       deviceScaleFactor: 1,
     });
     const svgFiles = [
-      ...plans.slice(0, 3).map((plan, index) => ({
+      ...plans.map((plan, index) => ({
         source: path.join(
           cards,
-          'plan-' + (index + 1) + '-' + (plan.id || index + 1) + '.svg',
+          'plan-' + (index % 3 + 1) + '-' + plan.id + '.svg',
         ),
         target: path.join(
           cards,
-          'plan-' + (index + 1) + '-' + (plan.id || index + 1) + '.png',
+          'plan-' + (index % 3 + 1) + '-' + plan.id + '.png',
         ),
       })),
       {
@@ -129,30 +132,27 @@ async function generateRasterAndPdf(plans) {
     const offlinePage = pathToFileURL(
       path.join(output, 'Yunnan_Escape_2027_Offline.html'),
     );
-    offlinePage.hash = '/print?days=8';
-    await printPage.goto(offlinePage.href);
-    await printPage
-      .locator('#main[aria-busy=false] .print-cover')
-      .first()
-      .waitFor();
-    await printPage
-      .locator('.print-cover source')
-      .evaluateAll((sources) => sources.forEach((source) => source.remove()));
-    await printPage.locator('.print-cover img').evaluateAll((images) =>
-      Promise.all(
-        images.map((image) => {
+    for (const [region, prefix] of [['yunnan', 'Yunnan'], ['guangxi', 'Guangxi']]) {
+      offlinePage.hash = '/print?region=' + region;
+      await printPage.goto(offlinePage.href);
+      await printPage
+        .locator(`#main[data-active-region="${region}"][aria-busy=false] .print-cover`)
+        .first()
+        .waitFor();
+      await printPage.locator('.print-cover img').evaluateAll((images) =>
+        Promise.all(images.map((image) => {
           image.loading = 'eager';
           return image.decode();
-        }),
-      ),
-    );
-    await printPage.evaluate(() => document.fonts.ready);
-    await printPage.pdf({
-      path: path.join(output, 'Yunnan_Escape_2027_Print.pdf'),
-      format: 'A4',
-      preferCSSPageSize: true,
-      printBackground: true,
-    });
+        })),
+      );
+      await printPage.evaluate(() => document.fonts.ready);
+      await printPage.pdf({
+        path: path.join(output, prefix + '_Escape_2027_Print.pdf'),
+        format: 'A4',
+        preferCSSPageSize: true,
+        printBackground: true,
+      });
+    }
     await printPage.close();
   } finally {
     await browser.close();
@@ -165,14 +165,14 @@ function shareCard(plan, index, isCover = false) {
   const imageCredit = escapeXml(
     `${asset?.title || ''} · ${asset?.author || ''} · ${asset?.license || ''} · 裁切`,
   );
-  const title = escapeXml(plan.title || '云南双城方案');
+  const title = escapeXml(plan.title || '冬日度假计划');
   const city = escapeXml(
-    isCover ? '揭阳 → 昆明 → 云南第二城' : `昆明 ＋ ${plan.city || plan.id}`,
+    isCover ? '云南慢游 · 广西纯电自驾' : plan.routeLabel || `昆明 ＋ ${plan.city}`,
   );
   const theme = escapeXml(plan.tags?.join(' · ') || '山野、烟火与慢时光');
   const highlights = escapeXml(
     isCover
-      ? '滇池、温泉、湖山与热带暖冬'
+      ? '湖光、山水、烟火与慢时光'
       : (plan.highlights || []).slice(0, 3).join(' · '),
   );
   const amount = isCover ? '' : budget(plan);
@@ -186,7 +186,7 @@ function shareCard(plan, index, isCover = false) {
     imageNode,
     '<rect x="0" y="570" width="1080" height="190" fill="#252b28" fill-opacity=".48"/>',
     '<rect x="0" y="760" width="1080" height="590" fill="#f7f5f0"/>',
-    '<text x="72" y="95" fill="#f7f5f0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="24" letter-spacing="5">YUNNAN ESCAPE 2027</text>',
+    '<text x="72" y="95" fill="#f7f5f0" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="24" letter-spacing="5">WINTER ESCAPE 2027</text>',
     '<text x="72" y="675" fill="#ffffff" font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, Arial, sans-serif" font-size="52" font-weight="700">' +
       title +
       '</text>',
@@ -227,21 +227,20 @@ function shareCard(plan, index, isCover = false) {
   );
 }
 
-const plans = album.plans;
-if (!plans.length) throw new Error('data/itineraries.json contains no plans');
-plans.slice(0, 3).forEach((plan, index) => {
+plans.forEach((plan, index) => {
+  const rank = index % 3;
   fs.writeFileSync(
     path.join(
       cards,
-      'plan-' + (index + 1) + '-' + (plan.id || index + 1) + '.svg',
+      'plan-' + (rank + 1) + '-' + plan.id + '.svg',
     ),
-    shareCard(plan, index),
+    shareCard(plan, rank),
   );
 });
 
 const first = plans[0];
 const cover = shareCard(
-  { ...first, title: '山野、烟火与慢时光', tags: ['我们的云南双城度假计划'] },
+  { ...first, title: '山野、烟火与慢时光', tags: ['我们的冬日度假计划'] },
   0,
   true,
 );
@@ -273,5 +272,5 @@ if (siteUrl && verified) {
     );
 }
 
-await generateRasterAndPdf(plans);
+await generateRasterAndPdf();
 console.log('artifacts: PNG cards, cover PNG and printable PDF generated');
