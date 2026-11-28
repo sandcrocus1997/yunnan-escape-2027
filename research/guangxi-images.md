@@ -67,7 +67,6 @@
 |---|---|---|---|---|---|
 | `gx-hezhou-huangyao-gate` | Hezhou | 黄姚古镇水榭、古树与山影；2026 年实景，不外推为温泉酒店或 2027 年 1 月天气 | [20260216 Huangyao](https://commons.wikimedia.org/wiki/File:20260216_Huangyao.jpg)，Yumeto，CC BY-SA 4.0 | 2026-02-16 | `hezhou-huangyao-gate.jpg/.webp` |
 | `gx-hezhou-huangyao-houses` | Hezhou | 黄姚古镇石街与传统建筑；2026 年实景，不代表当前商户营业状态 | [20260216 Houses in Huangyao](https://commons.wikimedia.org/wiki/File:20260216_Houses_in_Huangyao.jpg)，Yumeto，CC BY-SA 4.0 | 2026-02-16 | `hezhou-huangyao-houses.jpg/.webp` |
-| `gx-hezhou-hakka-roundhouse` | Hezhou | 贺州客家围屋人文建筑；可用于贺州人文段，不冒充酒店或温泉物业 | [贺州客家围屋 4090](https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E5%B7%9E%E5%AE%A2%E5%AE%B6%E5%9B%B4%E5%B1%8B_4090.jpg)，Cangminzho，CC BY-SA 4.0 | 2018-04-18 | `hezhou-hakka-roundhouse.jpg/.webp` |
 | `gx-hezhou-thermal-vicinity` | Hezhou | 黄姚周边喀斯特山野；仅作为贺州目的地山林氛围参考，明确不是西溪、天沐或任何温泉酒店实景 | [Hills of Huangyao](https://commons.wikimedia.org/wiki/File:Hills_of_Huangyao.jpg)，tak.wing，CC BY-SA 2.0 | 2006-03-06 | `hezhou-huangyao-hills.jpg/.webp` |
 | `gx-nanning-qingxiu-banner-2026` | Nanning | 青秀山与城市绿意横幅；真实青秀山区域摄影，不代表三街两巷或任何酒店实景 | [Qingxiu Mt., Nanning banner](https://commons.wikimedia.org/wiki/File:Qingxiu_Mt.,_Nanning_banner.jpg)，归零者，CC BY-SA 4.0 | 2016-01-03 | `nanning-qingxiu-banner.jpg/.webp` |
 | `gx-nanning-qingxiu-skyline` | Nanning | 从青秀山远眺南宁天际线；真实城市景观，不代表当前楼宇灯光或能见度 | [Nanning seen from Qingxiu Mountain](https://commons.wikimedia.org/wiki/File:Nanning_seen_from_Qingxiu_Mountain.jpg)，EditQ，CC BY-SA 4.0 | 2022-10-05 | `nanning-qingxiu-skyline.jpg/.webp` |
@@ -144,11 +143,11 @@
 | `hezhou-huangyao-gate.webp` | `76c5384e89bf024d37280b08a5b0b406ff870b998448fcf733da85837a7226d9` |
 | `hezhou-huangyao-houses.jpg` | `1326f75333da2a27296d2625ba21a6b22ef1ff86e76a716eef48ed19bf51ae36` |
 | `hezhou-huangyao-houses.webp` | `90d1e87807cff85f53dd431a5619e20f3f3ca7fbc77d2bc2f48400cab1b78cea` |
-| `hezhou-hakka-roundhouse.jpg` | `52500b716015a50f060ff2726faddac2f3dbf7e03d98387e73a3b6cca790edee` |
-| `hezhou-hakka-roundhouse.webp` | `a2180da49f01dc6172f28da2e8710331dd19332e818abc96154eda83b87709aa` |
 | `hezhou-huangyao-hills.jpg` | `d7b2d639abfffefe5ce5ebb921012738b87330a1ed320a0f1accfa6b83f4a976` |
 | `hezhou-huangyao-hills.webp` | `29297ea61bbcbe53acc36cf4ed3809c615359ccce7879383c38c2049df11ba88` |
 | `nanning-qingxiu-banner.jpg` | `e4d38418c2ba3e3eb65298f6a6e787234ef9e1fbadd5d02252210763696ec56a` |
 | `nanning-qingxiu-banner.webp` | `2051a8c548980d864b189a722ff4202c6d337762f0cb614ff050e47d2b7537ec` |
 | `nanning-qingxiu-skyline.jpg` | `a9e2c229d65766460ff1b660cb84dc599a93f30394e5dfcf2b636d9c6e510808` |
 | `nanning-qingxiu-skyline.webp` | `799e8cb5f4b5f3db2d83b486f7121cebab62f1d05842959df42f50a4c68e7aa3` |
+
+2026-11-28 公网复查确认原客家围屋候选照片的拍摄对象为博物馆模型。v2.3.1 将它撤出画册，改用经目视核对的黄姚山水或古镇实拍，并继续用氛围标签区分酒店实景。

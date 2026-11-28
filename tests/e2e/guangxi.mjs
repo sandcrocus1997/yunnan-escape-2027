@@ -178,7 +178,7 @@ async function ensureLocalImages(page, base, label) {
     window.scrollTo(0, 0);
   });
   try {
-    await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: 10000 });
+    await page.waitForFunction(() => [...document.images].every((image) => image.complete && image.naturalWidth > 0), null, { timeout: qaUrl ? 35000 : 10000 });
   } catch {
     fail(label + ': local pictures did not all decode');
   }

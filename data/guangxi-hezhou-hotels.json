@@ -44,7 +44,8 @@
     "ctripUrl": "https://hotels.ctrip.com/hotels/131305176.html",
     "officialUrl": "https://www.gpsdjq.com.cn/hotel/detail?id=30",
     "sourceUrl": "https://www.gpsdjq.com.cn/hotel",
-    "priceBasis": "2026-11-28规划价：参考携程新酒店公开评价与同片区温泉房价带；2027年1月房型、温泉权益、早餐及取消政策以预订页为准。"
+    "priceBasis": "2026-11-28规划价：参考携程新酒店公开评价与同片区温泉房价带；2027年1月房型、温泉权益、早餐及取消政策以预订页为准。",
+    "photoId": "gx-hezhou-thermal-vicinity"
   },
   {
     "id": "hotel-hezhou-jiuhushan",
@@ -67,7 +68,8 @@
     "reviewNote": "近期评价集中在位置、园林、早餐、停车与古镇入口便利；店内没有温泉泡池，泡汤需另去温泉片区。物业较成熟，2026年有装修改造工程，需确认所订楼栋是否已完成。",
     "ctripUrl": "https://m.ctrip.com/html5/hotel/hoteldetail/1289432.html",
     "sourceUrl": "https://hotels.ctrip.com/hotels/1289432.html",
-    "priceBasis": "2026-11-28规划价：参考携程冬季公开价格带；改造期楼栋、1月周末价、房态及充电规则需在预订前确认。"
+    "priceBasis": "2026-11-28规划价：参考携程冬季公开价格带；改造期楼栋、1月周末价、房态及充电规则需在预订前确认。",
+    "photoId": "gx-hezhou-huangyao-houses"
   },
   {
     "id": "hotel-hezhou-xixi-forest-hot-spring",

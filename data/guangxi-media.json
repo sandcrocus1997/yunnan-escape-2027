@@ -334,7 +334,9 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "season": "2023-09-22",
     "photoRole": "property-exact",
-    "placeIds": ["hotel-nanning-shangri-la"]
+    "placeIds": [
+      "hotel-nanning-shangri-la"
+    ]
   },
   {
     "id": "gx-hotel-nanning-shangri-la-bedroom",
@@ -351,7 +353,9 @@
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "season": "2023-09-21",
     "photoRole": "property-exact",
-    "placeIds": ["hotel-nanning-shangri-la"]
+    "placeIds": [
+      "hotel-nanning-shangri-la"
+    ]
   },
   {
     "id": "gx-liuzhou-luosifen",
@@ -431,22 +435,6 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
     "season": "2026-02-16",
-    "photoRole": "landmark"
-  },
-  {
-    "id": "gx-hezhou-hakka-roundhouse",
-    "cityId": "hezhou",
-    "src": "assets/images/guangxi/hezhou-hakka-roundhouse.webp",
-    "jpeg": "assets/images/guangxi/hezhou-hakka-roundhouse.jpg",
-    "title": "贺州客家围屋",
-    "alt": "贺州客家围屋真实建筑摄影，适合作为贺州人文风景参考",
-    "width": 1600,
-    "height": 1000,
-    "author": "Cangminzho",
-    "sourceUrl": "https://commons.wikimedia.org/wiki/File:%E8%B4%BA%E5%B7%9E%E5%AE%A2%E5%AE%B6%E5%9B%B4%E5%B1%8B_4090.jpg",
-    "license": "CC BY-SA 4.0",
-    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
-    "season": "2018-04-18",
     "photoRole": "landmark"
   },
   {
